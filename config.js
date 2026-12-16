@@ -23,5 +23,9 @@ window.CONFIG = {
   clePublique: "",
 
   // Mode démo : permet d'essayer le contenu Premium depuis l'espace parents (à mettre à false avant la vente).
-  demo: true
+  demo: true,
+
+  // Mode créateur : tout le contenu Premium est débloqué pour que vous puissiez tout vérifier avant de publier.
+  // Une carte « Mode créateur » apparaît dans l'espace parents. À mettre à false avant la vente.
+  modeCreateur: true
 };

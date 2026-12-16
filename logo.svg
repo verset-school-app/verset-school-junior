@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5CC6FF"/><stop offset=".65" stop-color="#9FE0FF"/><stop offset="1" stop-color="#C9EEFF"/></linearGradient>
+<linearGradient id="colline" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6EDB7E"/><stop offset="1" stop-color="#2FAE55"/></linearGradient>
+<linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFEFD9"/></linearGradient>
+<radialGradient id="soleil" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFF2A8"/><stop offset="1" stop-color="#FFC21A"/></radialGradient>
+<linearGradient id="aile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4DCFF"/></linearGradient>
+<clipPath id="cadre"><rect width="512" height="512"/></clipPath>
+</defs>
+<g clip-path="url(#cadre)">
+<rect width="512" height="512" fill="url(#ciel)"/>
+<!-- arc-en-ciel -->
+<g fill="none" stroke-width="22" stroke-linecap="round" opacity=".95">
+<path d="M46 372 A210 210 0 0 1 466 372" stroke="#FF5A5F"/>
+<path d="M68 372 A188 188 0 0 1 444 372" stroke="#FF9F1C"/>
+<path d="M90 372 A166 166 0 0 1 422 372" stroke="#FFD93D"/>
+<path d="M112 372 A144 144 0 0 1 400 372" stroke="#5BD36B"/>
+<path d="M134 372 A122 122 0 0 1 378 372" stroke="#4FA8FF"/>
+<path d="M156 372 A100 100 0 0 1 356 372" stroke="#9B7BFF"/>
+</g>
+<!-- soleil souriant -->
+<g transform="translate(92 92)">
+<g stroke="#FFC21A" stroke-width="9" stroke-linecap="round">
+<path d="M0 -66 V-50"/><path d="M0 50 V66"/><path d="M-66 0 H-50"/><path d="M50 0 H66"/>
+<path d="M-47 -47 L-36 -36"/><path d="M36 36 L47 47"/><path d="M-47 47 L-36 36"/><path d="M36 -36 L47 -47"/>
+</g>
+<circle r="40" fill="url(#soleil)"/>
+<circle cx="-13" cy="-6" r="4.5" fill="#5A3A1A"/><circle cx="13" cy="-6" r="4.5" fill="#5A3A1A"/>
+<path d="M-13 9 Q0 21 13 9" fill="none" stroke="#5A3A1A" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="-24" cy="8" r="6" fill="#FF9AA8" opacity=".7"/><circle cx="24" cy="8" r="6" fill="#FF9AA8" opacity=".7"/>
+</g>
+<!-- nuages -->
+<g fill="#fff">
+<path d="M352 118 a26 26 0 0 1 48 -14 a32 32 0 0 1 60 12 a22 22 0 0 1 4 44 h-104 a22 22 0 0 1 -8 -42z"/>
+<path d="M22 222 a18 18 0 0 1 34 -10 a22 22 0 0 1 42 8 a15 15 0 0 1 2 30 h-72 a15 15 0 0 1 -6 -28z" opacity=".9"/>
+</g>
+<!-- colline -->
+<path d="M-20 420 Q130 352 256 384 Q390 350 532 412 V540 H-20Z" fill="url(#colline)"/>
+<g fill="#FFFFFF" opacity=".9"><circle cx="70" cy="440" r="6"/><circle cx="452" cy="448" r="6"/></g>
+<g fill="#FF6FA8"><circle cx="70" cy="440" r="2.5"/><circle cx="452" cy="448" r="2.5"/></g>
+<!-- livre ouvert -->
+<g transform="translate(256 400)">
+<path d="M-176 -20 Q-90 -52 0 -18 Q90 -52 176 -20 L176 52 Q90 22 0 58 Q-90 22 -176 52Z" fill="#FF7A2F"/>
+<path d="M-164 -32 Q-84 -66 0 -30 L0 46 Q-84 8 -164 40Z" fill="url(#page)"/>
+<path d="M164 -32 Q84 -66 0 -30 L0 46 Q84 8 164 40Z" fill="url(#page)"/>
+<g stroke="#E8CFAF" stroke-width="6" stroke-linecap="round" fill="none">
+<path d="M-140 -22 Q-84 -44 -26 -20"/><path d="M-140 -2 Q-84 -24 -26 0"/><path d="M-140 18 Q-84 -4 -26 20"/>
+<path d="M140 -22 Q84 -44 26 -20"/><path d="M140 -2 Q84 -24 26 0"/><path d="M140 18 Q84 -4 26 20"/>
+</g>
+<path d="M0 -30 L0 46" stroke="#E2B98C" stroke-width="5"/>
+<path d="M40 -38 L40 34 L52 24 L64 34 L64 -40Z" fill="#F0504F"/>
+</g>
+<!-- colombe -->
+<g transform="translate(250 268)">
+<ellipse cx="0" cy="96" rx="78" ry="10" fill="#000" opacity=".08"/>
+<path d="M-62 28 Q-112 -6 -122 14 Q-134 34 -114 44 Q-132 62 -110 74 Q-88 78 -60 58Z" fill="#F1ECFF" stroke="#D9D0F5" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="0" cy="40" rx="80" ry="58" fill="#fff" stroke="#D9D0F5" stroke-width="5"/>
+<circle cx="58" cy="-14" r="48" fill="#fff" stroke="#D9D0F5" stroke-width="5"/>
+<ellipse cx="0" cy="44" rx="78" ry="56" fill="#fff"/>
+<circle cx="58" cy="-14" r="45.5" fill="#fff"/>
+<path d="M-58 24 Q-34 -50 34 6 Q8 62 -58 24Z" fill="url(#aile)" stroke="#D9D0F5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M-40 18 Q-24 -10 6 6" fill="none" stroke="#D9D0F5" stroke-width="4" stroke-linecap="round"/>
+<path d="M100 -18 L132 -6 L100 6Z" fill="#FFA62B" stroke="#F08A10" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="72" cy="-22" rx="10" ry="12" fill="#2B2147"/><circle cx="75" cy="-27" r="4" fill="#fff"/><circle cx="68" cy="-17" r="2" fill="#fff"/>
+<ellipse cx="60" cy="8" rx="13" ry="8" fill="#FF9AB8" opacity=".75"/>
+<!-- rameau d'olivier -->
+<path d="M118 -2 Q146 2 168 -16" fill="none" stroke="#3F8F3A" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="146" cy="-12" rx="13" ry="6" fill="#4CC25A" transform="rotate(-38 146 -12)"/>
+<ellipse cx="156" cy="6" rx="13" ry="6" fill="#4CC25A" transform="rotate(22 156 6)"/>
+<ellipse cx="172" cy="-22" rx="12" ry="6" fill="#4CC25A" transform="rotate(-62 172 -22)"/>
+<path d="M-14 96 v10 M14 96 v10" stroke="#FFA62B" stroke-width="7" stroke-linecap="round"/>
+</g>
+<!-- étincelles -->
+<g fill="#FFE45C" stroke="#FFB800" stroke-width="2" stroke-linejoin="round">
+<path d="M376 164 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8z"/>
+<path d="M60 304 l6 13 13 6 -13 6 -6 13 -6 -13 -13 -6 13 -6z"/>
+<path d="M200 168 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5z"/>
+</g>
+</g>
+</svg>
