@@ -1,0 +1,3 @@
+# Clé privée des licences : ne jamais la publier
+*.pem
+.verset-junior/
