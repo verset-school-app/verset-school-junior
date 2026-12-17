@@ -387,7 +387,7 @@ function grogne() {
 
 /* ============ Voix : conteur enregistré quand il existe, sinon voix de l'appareil ============ */
 // Histoires lues par le conteur (fichiers audio/<id>/<n>.mp3 : 0 = titre et page 1, puis une page par fichier, le dernier = verset).
-const VOIX_CONTEUR = ["creation", "noe", "david", "noel", "enfants"];
+const VOIX_CONTEUR = window.HISTOIRES.map(x => x.id); // les 25 histoires ont leur voix de conteur
 let voixFr = null, audioEnCours = null;
 function chargeVoix() { const v = speechSynthesis.getVoices(); voixFr = v.find(x => /fr[-_]FR/i.test(x.lang) && /google|amelie|thomas|audrey|marie/i.test(x.name)) || v.find(x => /^fr/i.test(x.lang)) || null; }
 if ("speechSynthesis" in window) { chargeVoix(); speechSynthesis.onvoiceschanged = chargeVoix; }

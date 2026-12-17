@@ -9,8 +9,8 @@ Adresse une fois publiée sur GitHub Pages : `https://verset-school-app.github.i
 
 | Partie | Contenu | Gratuit | Premium |
 |---|---|---|---|
-| Ouverture | Des animaux apportent les lettres et construisent « VERSET SCHOOL JUNIOR » (le O qui roule, la tortue en retard, le lion qui rugit, la colombe), puis message de bienvenue lu à voix haute | ✔ | ✔ |
-| Histoires | 25 récits animés (ciel étoilé, pluie et éclairs, vagues, vent, feu, bulles…) avec bruitages et onomatopées façon BD, lus à voix haute, avec un verset à retenir (Louis Segond 1910) et un quiz de 3 questions | 5 histoires (voix du conteur) | les 25 |
+| Ouverture | Dès l'ouverture, des animaux apportent les lettres et construisent « VERSET SCHOOL JUNIOR » (le O qui roule, la tortue en retard, le lapin qui saute sur le I), environ 12 secondes, avec un bouton « Passer » | ✔ | ✔ |
+| Histoires | 25 récits animés (ciel étoilé, pluie et éclairs, vagues, vent, feu, bulles…) avec bruitages, lus par un conteur, avec un verset à retenir (Louis Segond 1910) et un quiz de 3 questions | 5 histoires | les 25 |
 | Memory | Retrouver les paires d'images | niveau facile | niveau difficile |
 | L'arche de Noé | Faire monter les animaux deux par deux | 4 paires | 6 et 8 paires |
 | La brebis perdue | Labyrinthe : ramener la brebis au berger (Luc 15) | petit chemin | grands chemins |
@@ -32,9 +32,9 @@ Dans `config.js`, `modeCreateur: true` débloque tout le contenu Premium et affi
 
 ## Voix du conteur (ElevenLabs)
 
-Les 5 histoires gratuites et le message de bienvenue sont lus par une voix naturelle (ElevenLabs, voix « Florian - Le Narrateur »). Les fichiers sont dans `audio/` : `audio/<id>/0.mp3` = titre et page 1, puis une page par fichier, le dernier = le verset. Les histoires sans fichier utilisent la voix de l'appareil. Pour ajouter une histoire enregistrée : créer ses fichiers, puis ajouter son `id` dans `VOIX_CONTEUR` (index.html).
+Les 25 histoires sont lues par une voix naturelle (ElevenLabs, voix « Florian - Le Narrateur »). Les fichiers sont dans `audio/` : `audio/<id>/0.mp3` = titre et page 1, puis une page par fichier, le dernier = le verset. Toute nouvelle histoire doit avoir ses fichiers dans `audio/<id>/` (sinon l'application utilise la voix de l'appareil).
 
-⚠️ Les fichiers actuels ont été créés avec l'offre gratuite d'ElevenLabs, qui **n'autorise pas l'usage commercial**. Avant de vendre, prenez une offre payante (Starter ou plus) et régénérez-les avec cette offre.
+Les fichiers ont été créés avec l'offre Starter d'ElevenLabs (licence commerciale), en décembre 2026.
 
 Pas de publicité, pas de compte, pas de traceur : c'est un argument de vente fort auprès des parents, et cela simplifie le respect du RGPD pour les enfants.
 
@@ -89,7 +89,6 @@ Chaque lien est signé : personne ne peut en fabriquer un faux. Un lien doit êt
 ### 4. Avant d'ouvrir la vente
 
 - Dans `config.js`, mettez `demo: false` (sinon le bouton « Essayer Premium » reste visible) et `modeCreateur: false`.
-- Régénérez les voix du conteur avec une offre ElevenLabs commerciale (voir plus haut).
 - Complétez `conditions.html` et `confidentialite.html` (identité du vendeur, SIRET, médiateur de la consommation).
 - Testez un achat complet avec le mode test de votre plateforme de paiement.
 
