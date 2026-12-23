@@ -486,6 +486,42 @@ window.HISTOIRES = [
     { q: "Que faisait Marthe ?", choix: ["Elle préparait tout", "Elle chantait", "Elle jouait dehors"], bon: 0 },
     { q: "Qui a choisi la bonne part ?", choix: ["Marie", "Marthe", "Les disciples"], bon: 0 }
   ]
+},
+{
+  id: "babel", titre: "La tour de Babel", emoji: "🗼", ref: "Genèse 11:1-9", gratuit: false,
+  ciel: ["#7C3AED", "#C4B5FD"],
+  pages: [
+    { scene: "👥 🗣️ 🌍", anim: "soleil", son: ["", "pas"], texte: "Il y a très longtemps, tous les hommes parlaient la même langue. Ils se comprenaient tous." },
+    { scene: "🧱 🔥 👷", anim: "feu", son: ["", "toc"], texte: "Ils se sont dit : « Allons ! Faisons des briques et cuisons-les au feu. »" },
+    { scene: "🗼 ☁️ 😤", anim: "vent", son: ["", "toc"], texte: "« Bâtissons une ville et une tour qui touche le ciel. Faisons-nous un nom ! » Ils voulaient être grands et importants, sans Dieu." },
+    { scene: "✨ 👀 🗼", anim: "eclat", son: ["", "magie"], texte: "L'Éternel est descendu pour voir la ville et la tour que les hommes bâtissaient." },
+    { scene: "🗣️ ❓ 🤷", anim: "bulles", son: ["", "cloche"], texte: "Alors Dieu a mélangé leurs langues. Plus personne ne comprenait son voisin ! « Quoi ? » « Hein ? » Impossible de continuer à construire." },
+    { scene: "🚶 🌍 🚶", anim: "soleil", son: ["", "pas"], texte: "Ils ont arrêté de bâtir la ville et ils sont partis sur toute la terre. Cet endroit s'appelle Babel. Ce n'est pas en se croyant plus grands que Dieu qu'on réussit !" }
+  ],
+  verset: { ref: "Psaume 127:1", texte: "Si l'Éternel ne bâtit la maison, Ceux qui la bâtissent travaillent en vain" },
+  quiz: [
+    { q: "Que voulaient construire les hommes ?", choix: ["Une tour jusqu'au ciel", "Un grand bateau", "Un pont"], bon: 0 },
+    { q: "Qu'a fait Dieu ?", choix: ["Il a mélangé leurs langues", "Il a fait tomber la pluie", "Il leur a donné des briques"], bon: 0 },
+    { q: "Comment s'appelle cet endroit ?", choix: ["Babel", "Bethléem", "Jéricho"], bon: 0 }
+  ]
+},
+{
+  id: "jacob", titre: "Jacob et l'échelle", emoji: "🪜", ref: "Genèse 28:10-22", gratuit: false,
+  ciel: ["#1E3A8A", "#818CF8"],
+  pages: [
+    { scene: "🚶 🏜️ 🌅", anim: "soleil", son: ["", "pas"], texte: "Jacob, le petit-fils d'Abraham, était parti de chez lui pour un très long voyage." },
+    { scene: "🌙 🪨 😴", anim: "nuit", son: ["", "zzz"], texte: "Quand le soleil s'est couché, il a pris une pierre pour oreiller et il s'est endormi dehors." },
+    { scene: "🪜 👼 ✨", anim: "etoiles", son: ["", "harpe"], texte: "Il a fait un rêve : une échelle allait de la terre jusqu'au ciel. Les anges de Dieu montaient et descendaient." },
+    { scene: "✨ 🗣️ 💛", anim: "eclat", son: ["", "magie"], texte: "L'Éternel était au-dessus et lui a dit : « Je suis avec toi, je te garderai partout où tu iras, et je te ramènerai dans ce pays. »" },
+    { scene: "😲 🌅 🙏", anim: "soleil", son: ["", "cloche"], texte: "Jacob s'est réveillé : « L'Éternel est en ce lieu, et moi, je ne le savais pas ! »" },
+    { scene: "🪨 🫒 🏠", anim: "coeurs", son: ["", "harpe"], texte: "Au matin, il a dressé la pierre comme un monument et il a appelé ce lieu Béthel : la maison de Dieu." }
+  ],
+  verset: { ref: "Genèse 28:15", texte: "Voici, je suis avec toi, je te garderai partout où tu iras" },
+  quiz: [
+    { q: "Qu'a utilisé Jacob comme oreiller ?", choix: ["Une pierre", "Un coussin", "Son sac"], bon: 0 },
+    { q: "Qu'a-t-il vu dans son rêve ?", choix: ["Une échelle jusqu'au ciel", "Un grand bateau", "Une tour"], bon: 0 },
+    { q: "Qu'a promis Dieu à Jacob ?", choix: ["D'être avec lui partout", "De lui donner un chameau", "De le rendre roi"], bon: 0 }
+  ]
 }
 ];
 
@@ -508,5 +544,6 @@ window.PERSONNAGES = [
   { nom: "Pierre", emoji: "🛶", indices: ["J'étais pêcheur.", "J'étais un ami de Jésus.", "J'ai marché sur l'eau."] },
   { nom: "Josué", emoji: "🎺", indices: ["J'ai conduit le peuple après Moïse.", "Nous avons fait sept fois le tour d'une ville.", "Les murailles de Jéricho sont tombées."] },
   { nom: "Marthe", emoji: "🍲", indices: ["J'ai reçu Jésus dans ma maison.", "Ma sœur s'appelle Marie.", "Je courais partout pour tout préparer."] },
+  { nom: "Jacob", emoji: "🪜", indices: ["Je suis le petit-fils d'Abraham.", "J'ai dormi avec une pierre pour oreiller.", "J'ai rêvé d'une échelle jusqu'au ciel."] },
   { nom: "Bartimée", emoji: "👀", indices: ["J'étais assis au bord de la route.", "On me disait de me taire, mais je criais plus fort.", "J'étais aveugle et Jésus m'a guéri."] }
 ];

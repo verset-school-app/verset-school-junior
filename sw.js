@@ -1,7 +1,7 @@
 // Verset School Junior : fonctionne hors connexion (en voiture, en avion…) et se met à jour dès qu'internet revient.
 // Les voix du conteur (audio/) sont gardées dans un cache à part, au fur et à mesure qu'elles sont écoutées
 // (ou toutes d'un coup depuis l'espace parents). Ce cache n'est pas effacé à chaque nouvelle version.
-const CACHE = "vs-junior-v8";
+const CACHE = "vs-junior-v9";
 const AUDIO = "vs-junior-audio-1";
 const FILES = ["./", "./index.html", "./config.js", "./histoires.js", "./manifest.json", "./logo.svg", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./confidentialite.html", "./conditions.html"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });

@@ -280,6 +280,13 @@ a{color:var(--violet-d)}
 .ordre-c .num{position:absolute;top:-10px;left:-8px;min-width:40px;height:40px;border-radius:50%;background:var(--vert);color:#fff;font-weight:900;font-size:1.3rem;display:none;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--vert-d)}
 .ordre-c.ok{outline:4px solid var(--vert)}
 .ordre-c.ok .num{display:flex}
+.prieres{display:flex;flex-direction:column;gap:12px;width:100%;max-width:640px}
+.priere{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-radius:var(--r);color:#fff;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.priere .em{font-size:2.4rem;line-height:1}
+.priere .col{display:flex;flex-direction:column;gap:6px}
+.priere .t{font-size:1.3rem;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.28)}
+.priere .txt{display:none;font-size:1.15rem;font-weight:800;line-height:1.45;background:rgba(255,255,255,.95);color:var(--fg);border-radius:16px;padding:12px 14px}
+.priere.ouverte .txt{display:block}
 /* ---- Finitions du 23/12 : paysage, lisibilité, accessibilité ---- */
 .lecteur{overflow-y:auto}
 .corps:has(.choix){flex-direction:column!important}
@@ -442,7 +449,7 @@ const pluriel = (n, un, plusieurs) => n + " " + (n > 1 ? (plusieurs || un + "s")
 // Espaces insécables fines avant ! ? : ; » et après « (évite un « ! » seul en début de ligne)
 const typo = t => t.replace(/ ([!?:;»])/g, "\u202F$1").replace(/« /g, "«\u202F");
 // Histoires enregistrées par le conteur (ElevenLabs). Les autres sont lues par la voix de l'appareil.
-const SANS_VOIX = ["jericho", "peche", "marthe"]; // à enregistrer à la recharge des crédits (14/01/2027)
+const SANS_VOIX = ["jericho", "peche", "marthe", "babel", "jacob"]; // à enregistrer à la recharge des crédits (14/01/2027)
 const VOIX_CONTEUR = window.HISTOIRES.map(x => x.id).filter(id => !SANS_VOIX.includes(id)); // les 25 histoires ont leur voix de conteur
 // Pages corrigées en attente d'un nouvel enregistrement (crédits ElevenLabs recharge le 14/01) : voix de l'appareil en attendant.
 // Index : 0 = titre et page 1, n = numéro de page (le verset = nombre de pages).
@@ -671,6 +678,7 @@ function vueHistoires() {
   const lus = HIST.filter(x => p.lus[x.id]).length;
   return [
     carteDuJour(p),
+    h("button", { class: "btn blanc large", style: "width:100%;margin-bottom:18px", onclick: () => { sfx.tap(); ecranPrieres(); } }, "🙏 Mes petites prières"),
     h("div", { class: "row between wrap" }, h("h2", {}, "📖 Choisis une histoire"), h("span", { class: "muted small" }, `${lus} / ${HIST.length} lues`)),
     h("div", { class: "grille" }, [...HIST].sort((a, b) => ouvert(b) - ouvert(a)).map(x => {
       const ok = ouvert(x);
@@ -702,6 +710,31 @@ function bonusDuJour(hist) {
   p.jour = { date: d, serie: p.jour && p.jour.date === h2 ? p.jour.serie + 1 : 1 };
   gagne(2); save();
   setTimeout(() => toast(p.jour.serie > 1 ? `Histoire du jour : +2 ⭐ · 🔥 ${p.jour.serie} jours de suite !` : "Histoire du jour : +2 ⭐"), 600);
+}
+
+// Petites prières à dire avec l'enfant (texte original, pas un verset biblique : relu par le pasteur, voir PASTEUR.md).
+const PRIERES = [
+  { id: "matin", em: "🌅", titre: "Le matin", c: ["#F59E0B", "#FDE68A"], texte: "Merci Seigneur pour cette nouvelle journée. Garde-moi aujourd'hui, et aide-moi à être gentil avec tout le monde. Amen." },
+  { id: "repas", em: "🍽️", titre: "Avant de manger", c: ["#22B573", "#9BE8B8"], texte: "Merci Seigneur pour ce bon repas, et pour ceux qui l'ont préparé. Pense à ceux qui n'ont pas assez à manger. Amen." },
+  { id: "merci", em: "💛", titre: "Merci", c: ["#E0539A", "#FFB3CF"], texte: "Merci Seigneur pour ma famille, pour mes amis, et pour tout ce que tu me donnes. Tu es si bon ! Amen." },
+  { id: "pardon", em: "🤗", titre: "Pardon", c: ["#7B5CFF", "#C4B5FD"], texte: "Seigneur, aujourd'hui je n'ai pas toujours été sage. Pardonne-moi, et aide-moi à faire mieux demain. Amen." },
+  { id: "soir", em: "🌙", titre: "Le soir", c: ["#1E3A8A", "#818CF8"], texte: "Merci Seigneur pour cette journée. Garde ceux que j'aime, et veille sur moi pendant que je dors. Amen." }
+];
+function ecranPrieres() {
+  const zone = h("div", { class: "corps", style: "justify-content:flex-start" });
+  coucheJeu("🙏 Mes petites prières", ["#0EA5E9", "#BAE6FD"], zone);
+  zone.append(h("div", { class: "texte center" }, h("p", {}, "Touche une prière pour l'écouter, puis dis-la avec papa ou maman."), h("p", { class: "muted small" }, "Tu peux aussi parler à Dieu avec tes propres mots !")),
+    h("div", { class: "prieres" }, PRIERES.map(x => {
+      const b = h("button", { class: "priere", style: `background:${grad(x.c)}`, "aria-expanded": "false" },
+        h("span", { class: "em" }, x.em), h("span", { class: "col" }, h("span", { class: "t" }, x.titre), h("span", { class: "txt" }, x.texte)));
+      b.onclick = () => {
+        zone.querySelectorAll(".priere").forEach(o => { if (o !== b) { o.classList.remove("ouverte"); o.setAttribute("aria-expanded", "false"); } });
+        const ouv = !b.classList.contains("ouverte"); b.classList.toggle("ouverte", ouv); b.setAttribute("aria-expanded", String(ouv));
+        if (ouv) { SONS.harpe(); dire(x.texte, null, true); const p = P(); p.prieres = p.prieres || {}; if (!p.prieres[x.id]) { p.prieres[x.id] = 1; gagne(1); toast("+1 ⭐"); } save(); } else tais();
+      };
+      return b;
+    })));
+  dire("Mes petites prières. Touche une prière pour l'écouter.");
 }
 
 function lireHistoire(hist) {
