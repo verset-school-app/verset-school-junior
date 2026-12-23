@@ -552,6 +552,44 @@ window.HISTOIRES = [
     { q: "Qu'a-t-il vu dans son rêve ?", choix: ["Une échelle jusqu'au ciel", "Un grand bateau", "Une tour"], bon: 0 },
     { q: "Qu'a promis Dieu à Jacob ?", choix: ["D'être avec lui partout", "De lui donner un chameau", "De le rendre roi"], bon: 0 }
   ]
+},
+{
+  id: "pentecote", titre: "Le jour de la Pentecôte", emoji: "🔥", ref: "Actes 1:8 et 2:1-41", gratuit: false,
+  ciel: ["#B91C1C", "#FCA5A5"],
+  pages: [
+    { scene: "🧔 ☁️ 👥", anim: "eclat", son: ["", "magie"], texte: "Avant de remonter au ciel, Jésus avait promis à ses amis : « Vous recevrez une puissance, le Saint-Esprit viendra sur vous. »" },
+    { scene: "🏠 👥 🙏", anim: "soleil", son: ["", "chut"], texte: "Le jour de la Pentecôte, ils étaient tous ensemble dans la même maison, à Jérusalem." },
+    { scene: "💨 🌪️ 🏠", anim: "vent", son: ["", "vent"], texte: "Tout à coup, un bruit est venu du ciel, comme un vent très fort, et il a rempli toute la maison !" },
+    { scene: "🔥 🔥 👥 ✨", anim: "feu", son: ["", "feu"], texte: "Des petites flammes, comme des langues de feu, se sont posées sur chacun d'eux. Ils ont tous été remplis du Saint-Esprit." },
+    { scene: "🗣️ 🌍 😲", anim: "eclat", son: ["", "cloche"], texte: "Ils se sont mis à parler d'autres langues ! Des gens venus de pays lointains les entendaient parler de Dieu dans leur propre langue." },
+    { scene: "🧔 📣 👥👥👥", anim: "fete", son: ["", "hourra"], texte: "Pierre a parlé de Jésus à la foule. Ce jour-là, environ trois mille personnes ont cru et ont été baptisées. L'Église était née !" }
+  ],
+  verset: { ref: "Actes 1:8", texte: "Mais vous recevrez une puissance, le Saint-Esprit survenant sur vous, et vous serez mes témoins" },
+  famille: "Le Saint-Esprit a donné du courage aux disciples pour parler de Jésus. À qui aimerais-tu parler de Jésus ?",
+  quiz: [
+    { q: "Quel bruit ont-ils entendu ?", choix: ["Comme un vent très fort", "Le tonnerre", "Des trompettes"], bon: 0 },
+    { q: "Qu'est-ce qui s'est posé sur chacun d'eux ?", choix: ["Des flammes, comme des langues de feu", "Des colombes", "Des étoiles"], bon: 0 },
+    { q: "Qui a parlé de Jésus à la foule ?", choix: ["Pierre", "Moïse", "David"], bon: 0 }
+  ]
+},
+{
+  id: "prison", titre: "Paul et Silas en prison", emoji: "⛓️", ref: "Actes 16:22-34", gratuit: false,
+  ciel: ["#334155", "#94A3B8"],
+  pages: [
+    { scene: "🧔 🧔 ⛓️", anim: "nuit", son: ["", "boum"], texte: "Paul et Silas parlaient de Jésus. Mais des gens se sont fâchés : on les a battus et jetés en prison, les pieds attachés." },
+    { scene: "🌙 🎶 🙏", anim: "etoiles", son: ["", "harpe"], texte: "Vers le milieu de la nuit, Paul et Silas priaient et chantaient les louanges de Dieu. Les autres prisonniers les écoutaient." },
+    { scene: "💥 🏚️ 🔓", anim: "orage", son: ["", "boum"], texte: "Tout à coup, un grand tremblement de terre ! Toutes les portes de la prison se sont ouvertes et les chaînes sont tombées." },
+    { scene: "😱 🗡️ 🧔", anim: "nuit", son: ["", "pas"], texte: "Le gardien s'est réveillé. Il croyait que tout le monde s'était enfui et il allait se faire du mal. Paul a crié : « Ne te fais point de mal, nous sommes tous ici ! »" },
+    { scene: "🙇 ❓ 🧔", anim: "eclat", son: ["", "cloche"], texte: "Le gardien, tout tremblant, a demandé : « Que faut-il que je fasse pour être sauvé ? » Ils ont répondu : « Crois au Seigneur Jésus, et tu seras sauvé, toi et ta famille. »" },
+    { scene: "🏠 🍲 🎉", anim: "fete", son: ["", "hourra"], texte: "Le gardien a soigné leurs blessures, il a été baptisé avec toute sa famille, et il leur a servi à manger. Quelle joie dans sa maison !" }
+  ],
+  verset: { ref: "Actes 16:31", texte: "Crois au Seigneur Jésus, et tu seras sauvé, toi et ta famille." },
+  famille: "Paul et Silas chantaient même en prison ! Quelle chanson aimes-tu chanter pour Dieu ?",
+  quiz: [
+    { q: "Que faisaient Paul et Silas au milieu de la nuit ?", choix: ["Ils priaient et chantaient", "Ils dormaient", "Ils pleuraient"], bon: 0 },
+    { q: "Qu'est-il arrivé à la prison ?", choix: ["Un tremblement de terre a ouvert les portes", "Elle a pris feu", "Elle s'est envolée"], bon: 0 },
+    { q: "Paul et Silas se sont-ils enfuis ?", choix: ["Non, ils sont restés", "Oui, très vite", "Ils se sont cachés"], bon: 0 }
+  ]
 }
 ];
 
@@ -575,5 +613,6 @@ window.PERSONNAGES = [
   { nom: "Josué", emoji: "🎺", indices: ["J'ai conduit le peuple après Moïse.", "Nous avons fait sept fois le tour d'une ville.", "Les murailles de Jéricho sont tombées."] },
   { nom: "Marthe", emoji: "🍲", indices: ["J'ai reçu Jésus dans ma maison.", "Ma sœur s'appelle Marie.", "Je courais partout pour tout préparer."] },
   { nom: "Jacob", emoji: "🪜", indices: ["Je suis le petit-fils d'Abraham.", "J'ai dormi avec une pierre pour oreiller.", "J'ai rêvé d'une échelle jusqu'au ciel."] },
+  { nom: "Paul", emoji: "⛓️", indices: ["J'ai voyagé très loin pour parler de Jésus.", "Avec mon ami Silas, j'ai chanté en prison.", "Les portes se sont ouvertes avec un tremblement de terre."] },
   { nom: "Bartimée", emoji: "👀", indices: ["J'étais assis au bord de la route.", "On me disait de me taire, mais je criais plus fort.", "J'étais aveugle et Jésus m'a guéri."] }
 ];

@@ -1,6 +1,6 @@
 # Feuille de route – livraison du 25/12/2026
 
-Un tour d'amélioration toutes les 2 h, mis en ligne à chaque tour (accord du propriétaire du 23/12 ; il valide au réveil). Points pour le pasteur : `PASTEUR.md`.
+Un tour d'amélioration toutes les heures (depuis le 23/12 à 11 h 45 UTC, avant toutes les 2 h), mis en ligne à chaque tour (accord du propriétaire du 23/12 ; il valide au réveil). Points pour le pasteur : `PASTEUR.md`.
 
 ## Audits (faits le 23/12)
 - [x] Contenu biblique : corrections appliquées (tour 1)
@@ -8,19 +8,17 @@ Un tour d'amélioration toutes les 2 h, mis en ligne à chaque tour (accord du p
 - [x] Expérience enfants/parents : bloquants et importants corrigés (tour 2)
 
 ## À faire – qualité (reste des audits)
-- [ ] Fenêtres : rendre la page derrière inerte (lecteur d'écran) ; focus déjà placé, Échap ferme
-- [ ] Service worker : servir l'appli depuis le cache tout de suite quand le réseau est lent
 - [ ] Changer d'enfant derrière le code parent quand une limite de temps est active (le temps est déjà compté pour tout l'appareil)
 - [ ] À tester sur un vrai iPhone : lecture automatique du conteur
 
 ## À faire – enrichissement
-- [ ] Nouvelles histoires (fidèles à la Bible, verset vérifié) : Néhémie, la Pentecôte, Paul et Silas
+- [ ] Nouvelles histoires (fidèles à la Bible, verset vérifié) : Néhémie, Daniel et ses amis dans la fournaise, Naaman, Josias le jeune roi, Jésus à 12 ans au Temple, le figuier / la veuve et ses deux pièces
 - [ ] Nouveaux jeux : rythme / chanson, mots à relier pour les lecteurs
 - [ ] Album : nouveaux autocollants liés aux nouvelles histoires
 
 ## Attend la recharge ElevenLabs (14/01/2027) ou des crédits en plus
 - [ ] Réenregistrer les 27 passages corrigés (liste `A_REENREGISTRER` dans index.html, texte prêt dans `outils/a_reenregistrer.txt`, ordre dans `outils/a_reenregistrer_ordre.json`) puis vider la liste
-- [ ] Voix des nouvelles histoires : jericho, peche, marthe, babel, jacob (liste `SANS_VOIX` dans index.html ; d'ici là : voix de l'appareil)
+- [ ] Voix des nouvelles histoires : jericho, peche, marthe, babel, jacob, pentecote, prison (liste `SANS_VOIX` dans index.html ; d'ici là : voix de l'appareil)
 
 ## Attend le propriétaire
 - [ ] Liens de paiement, `demo: false`, `modeCreateur: false`
@@ -28,6 +26,7 @@ Un tour d'amélioration toutes les 2 h, mis en ligne à chaque tour (accord du p
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Tour 7 : 2 nouvelles histoires Premium (Le jour de la Pentecôte, Paul et Silas en prison), versets vérifiés (Actes 1:8, Actes 16:31), Paul dans « Qui suis-je ? », questions « en famille » ; ouverture rapide quand le réseau est lent (copie gardée après 3 s) ; page derrière les fenêtres rendue inerte (lecteur d'écran, clavier)
 - Tour 6 : « Pour en parler en famille » : une question par histoire (30, fichier `outils/famille.json`) à la fin du quiz ; espace parents : résumé des 7 derniers jours par enfant (temps par jour en barres, histoires lues, question à poser) ; boutons orange plus foncés pour mieux lire le texte blanc
 - Tour 5 : mode « Histoire du soir » (lumière tamisée, sans bruitages, pages qui tournent seules quand le conteur a fini, prière du soir et « Bonne nuit » à la fin, sans quiz) ; boutons « Prières » et « Histoire du soir » côte à côte sur l'accueil ; ligne pour les parents sur l'écran de bienvenue (sans publicité, sans compte, aucune donnée envoyée, ce qui est gratuit)
 - Tour 4 : 2 nouvelles histoires Premium (La tour de Babel, Jacob et l'échelle), versets vérifiés (Psaume 127:1, Genèse 28:15), Jacob dans « Qui suis-je ? » ; écran « Mes petites prières » (matin, repas, merci, pardon, soir), lues à voix haute, +1 ⭐ la première fois ; points 10 et 11 ajoutés pour le pasteur
