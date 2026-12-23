@@ -1727,7 +1727,7 @@ function ouvrirParents(section) {
   ouvrirCouche(c);
   function maj() {
     page.innerHTML = "";
-    page.append(...(CFG.modeCreateur ? [carteCreateur(maj)] : []), carteAbonnement(maj), carteEnfants(maj), carteReglages(maj), carteInfos(maj));
+    page.append(...(CFG.modeCreateur ? [carteCreateur(maj)] : []), carteAbonnement(maj), carteEnfants(maj), carteReglages(maj), carteHorsLigne(), carteInfos(maj));
   }
   maj();
   if (section === "abonnement") setTimeout(() => $("#abonnement", c)?.scrollIntoView({ behavior: "smooth" }), 50);
@@ -1822,6 +1822,37 @@ function carteReglages(maj) {
       h("div", { class: "seg", style: "margin-top:8px" }, [0, 15, 30, 45, 60].map(m => h("button", { "aria-pressed": String(S.reglages.limite === m), onclick: () => { S.reglages.limite = m; save(); maj(); } }, m ? m + " min" : "Aucune")))),
     h("div", {}, h("p", { style: "font-weight:800" }, "Code parent"), h("p", { class: "muted small" }, "Il protège cet espace, les achats et la limite de temps d'écran."),
       h("button", { class: "btn blanc", style: "margin-top:8px", onclick: () => nouveauCode(() => maj()) }, "🔑 Changer le code")));
+}
+/* Voix du conteur hors connexion : on peut tout garder sur l'appareil avant un trajet */
+function fichiersVoix() {
+  const l = [];
+  for (const x of HIST) if (ouvert(x)) for (let k = 0; k <= x.pages.length; k++) { const f = fichierConteur(x.id, k); if (f) l.push(f); }
+  return l;
+}
+function carteHorsLigne() {
+  const etat = h("p", { class: "small", "aria-live": "polite" }, "…");
+  const bouton = h("button", { class: "btn violet", disabled: true }, "📥 Garder les voix sur cet appareil");
+  const sec = h("section", { class: "carte" }, h("h2", {}, "✈️ Sans internet"),
+    h("p", { class: "small" }, "L'application marche sans internet. Pour que le conteur lise aussi toutes les histoires en voiture ou en avion, gardez ses voix sur cet appareil (moins de 10 Mo, une seule fois, de préférence en wifi)."),
+    etat, bouton);
+  const fichiers = fichiersVoix();
+  if (!("caches" in window) || !navigator.serviceWorker?.controller) { etat.textContent = "Disponible quand l'application est installée ou ouverte depuis son adresse internet."; return sec; }
+  const compte = async () => { const c = await caches.open("vs-junior-audio-1"); let n = 0; for (const f of fichiers) if (await c.match(new URL(f, location.href).href)) n++; return n; };
+  const affiche = n => { etat.textContent = n >= fichiers.length ? `✅ Toutes les voix sont gardées (${n} / ${fichiers.length}).` : `Voix gardées : ${n} / ${fichiers.length}.`; bouton.disabled = n >= fichiers.length; bouton.textContent = n >= fichiers.length ? "✅ Prêt pour le voyage" : "📥 Garder les voix sur cet appareil"; };
+  compte().then(affiche).catch(() => { etat.textContent = ""; });
+  bouton.onclick = async () => {
+    bouton.disabled = true; let fait = await compte(), rate = 0;
+    const c = await caches.open("vs-junior-audio-1");
+    for (const f of fichiers) {
+      if (!sec.isConnected) return;
+      if (await c.match(new URL(f, location.href).href)) continue;
+      try { const rep = await fetch(f); if (rep.ok) { await rep.arrayBuffer(); fait++; } else rate++; } catch { rate++; }
+      etat.textContent = `Téléchargement… ${fait} / ${fichiers.length}`;
+    }
+    affiche(await compte());
+    if (rate) { etat.textContent += " Certaines voix n'ont pas pu être téléchargées : réessayez avec internet."; bouton.disabled = false; }
+  };
+  return sec;
 }
 function carteInfos(maj) {
   return h("section", { class: "carte" }, h("h2", {}, "ℹ️ Informations"),
