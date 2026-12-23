@@ -287,6 +287,15 @@ a{color:var(--violet-d)}
 .priere .t{font-size:1.3rem;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.28)}
 .priere .txt{display:none;font-size:1.15rem;font-weight:800;line-height:1.45;background:rgba(255,255,255,.95);color:var(--fg);border-radius:16px;padding:12px 14px}
 .priere.ouverte .txt{display:block}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.duo .btn{padding:10px 12px;font-size:1.05rem}
+.soir-btn{background:linear-gradient(135deg,#1E1B4B,#4338CA);box-shadow:0 6px 0 #1E1B4B}
+.lecteur.soir::after{content:"";position:fixed;inset:0;background:rgba(10,10,40,.45);pointer-events:none;z-index:0}
+.lecteur.soir>*{position:relative;z-index:1}
+.lecteur.soir .fx{position:absolute;z-index:0}
+.lecteur.soir .scene{animation-duration:6s}
+.lecteur.soir .texte,.lecteur.soir .verset{background:rgba(255,248,235,.92)}
+.parent-info{font-size:.85rem;color:var(--muted);font-weight:700;max-width:440px;line-height:1.4;margin-top:6px}
 /* ---- Finitions du 23/12 : paysage, lisibilité, accessibilité ---- */
 .lecteur{overflow-y:auto}
 .corps:has(.choix){flex-direction:column!important}
@@ -458,23 +467,27 @@ const fichierConteur = (id, k) => VOIX_CONTEUR.includes(id) && !(A_REENREGISTRER
 let voixFr = null, audioEnCours = null;
 function chargeVoix() { const v = speechSynthesis.getVoices(); voixFr = v.find(x => /fr[-_]FR/i.test(x.lang) && /google|amelie|thomas|audrey|marie/i.test(x.name)) || v.find(x => /^fr/i.test(x.lang)) || null; }
 if ("speechSynthesis" in window) { chargeVoix(); speechSynthesis.onvoiceschanged = chargeVoix; }
-function direSynthese(txt) {
-  if (!("speechSynthesis" in window)) return;
+// fin : appelée quand la phrase est entièrement dite (mode « Histoire du soir »), jamais si une autre parole l'a coupée.
+let paroleId = 0;
+function direSynthese(txt, fin) {
+  if (!("speechSynthesis" in window)) { if (fin) setTimeout(fin, 1500 + txt.length * 55); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(txt.replace(/«|»/g, ""));
   u.lang = "fr-FR"; if (voixFr) u.voice = voixFr; u.rate = .9; u.pitch = 1.1;
+  if (fin) u.onend = fin;
   speechSynthesis.speak(u);
 }
-function dire(txt, fichier, force) {
+function dire(txt, fichier, force, fin) {
   tais();
+  const id = paroleId, f = fin && (() => { if (id === paroleId) fin(); });
   if (S.reglages.voix === false && !force) return;
-  if (!fichier) return direSynthese(txt);
+  if (!fichier) return direSynthese(txt, f);
   const a = new Audio(fichier); audioEnCours = a;
-  const secours = () => { if (audioEnCours === a) { audioEnCours = null; direSynthese(txt); } };
-  a.onerror = secours;
+  const secours = () => { if (audioEnCours === a) { audioEnCours = null; direSynthese(txt, f); } };
+  a.onerror = secours; if (f) a.onended = f;
   a.play().catch(e => { if (e && e.name === "NotAllowedError") { audioEnCours = null; return; } secours(); });
 }
-function tais() { if (audioEnCours) { audioEnCours.pause(); audioEnCours = null; } if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+function tais() { paroleId++; if (audioEnCours) { audioEnCours.pause(); audioEnCours = null; } if ("speechSynthesis" in window) speechSynthesis.cancel(); }
 
 /* ============ Ambiances animées des pages ============ */
 const alea = (a, b) => a + Math.random() * (b - a);
@@ -566,7 +579,8 @@ function ecranBienvenue() {
     h("h1", {}, "Bienvenue dans Verset School Junior !"),
     h("p", { class: "muted" }, "Des histoires de la Bible, des jeux et des surprises. Comment tu t'appelles ?"),
     nom, h("p", { class: "muted small" }, "Choisis ton animal :"), avs,
-    h("button", { class: "btn vert large", onclick: () => { sfx.bravo(); nouveauProfil(nom.value.trim(), avatar); rendre(); setTimeout(() => dire("Bonjour " + P().nom + " ! Choisis une histoire."), 300); } }, "C'est parti ! 🚀"));
+    h("button", { class: "btn vert large", onclick: () => { sfx.bravo(); nouveauProfil(nom.value.trim(), avatar); rendre(); setTimeout(() => dire("Bonjour " + P().nom + " ! Choisis une histoire."), 300); } }, "C'est parti ! 🚀"),
+    h("p", { class: "parent-info" }, "👨‍👩‍👧 Pour les parents : sans publicité, sans compte, aucune donnée envoyée. ", HIST.filter(x => x.gratuit).length + " histoires et plusieurs jeux gratuits ; le reste avec Premium."));
 }
 function choisirProfil() {
   sfx.tap();
@@ -678,7 +692,9 @@ function vueHistoires() {
   const lus = HIST.filter(x => p.lus[x.id]).length;
   return [
     carteDuJour(p),
-    h("button", { class: "btn blanc large", style: "width:100%;margin-bottom:18px", onclick: () => { sfx.tap(); ecranPrieres(); } }, "🙏 Mes petites prières"),
+    h("div", { class: "duo" },
+      h("button", { class: "btn blanc large", onclick: () => { sfx.tap(); ecranPrieres(); } }, "🙏 Prières"),
+      h("button", { class: "btn large soir-btn", onclick: () => { sfx.tap(); choisirSoir(); } }, "🌙 Histoire du soir")),
     h("div", { class: "row between wrap" }, h("h2", {}, "📖 Choisis une histoire"), h("span", { class: "muted small" }, `${lus} / ${HIST.length} lues`)),
     h("div", { class: "grille" }, [...HIST].sort((a, b) => ouvert(b) - ouvert(a)).map(x => {
       const ok = ouvert(x);
@@ -720,6 +736,15 @@ const PRIERES = [
   { id: "pardon", em: "🤗", titre: "Pardon", c: ["#7B5CFF", "#C4B5FD"], texte: "Seigneur, aujourd'hui je n'ai pas toujours été sage. Pardonne-moi, et aide-moi à faire mieux demain. Amen." },
   { id: "soir", em: "🌙", titre: "Le soir", c: ["#1E3A8A", "#818CF8"], texte: "Merci Seigneur pour cette journée. Garde ceux que j'aime, et veille sur moi pendant que je dors. Amen." }
 ];
+// « Histoire du soir » : lumière douce, pas de bruitages, pages qui tournent seules, prière du soir à la fin.
+function choisirSoir() {
+  const dispo = shuffle(HIST.filter(ouvert)).slice(0, 3);
+  boite(h("div", { class: "center", style: "font-size:3rem" }, "🌙"), h("h2", { class: "center" }, "Quelle histoire ce soir ?"),
+    h("p", { class: "center muted small" }, "Le conteur lit doucement et tourne les pages tout seul. Installe-toi bien !"),
+    ...dispo.map(x => h("button", { class: "btn blanc large", onclick: () => { fermerBoite(); lireHistoire(x, true); } }, x.emoji + " " + x.titre)),
+    h("button", { class: "btn blanc", onclick: fermerBoite }, "Plus tard"));
+  dire("Quelle histoire ce soir ?", null);
+}
 function ecranPrieres() {
   const zone = h("div", { class: "corps", style: "justify-content:flex-start" });
   coucheJeu("🙏 Mes petites prières", ["#0EA5E9", "#BAE6FD"], zone);
@@ -737,12 +762,12 @@ function ecranPrieres() {
   dire("Mes petites prières. Touche une prière pour l'écouter.");
 }
 
-function lireHistoire(hist) {
-  sfx.tap();
+function lireHistoire(hist, soir = false) {
+  if (!soir) sfx.tap();
   const p = P();
   const n = hist.pages.length;
   let i = 0, minuteur = null;
-  const lect = h("div", { class: "lecteur", style: `background:${grad(hist.ciel)}` });
+  const lect = h("div", { class: "lecteur" + (soir ? " soir" : ""), style: `background:${grad(hist.ciel)}` });
   const progres = h("div", { class: "progress" }, [...Array(n + 2)].map(() => h("i")));
   const corps = h("div", { class: "corps" });
   const bas = h("div", { class: "bas" });
@@ -751,7 +776,8 @@ function lireHistoire(hist) {
     h("button", { class: "rond", "aria-label": "Écouter", onclick: () => { sfx.tap(); lireAVoix(); } }, "🔊")), corps, bas);
 
   let texteCourant = "", fichier = null;
-  const lireAVoix = () => dire(texteCourant, fichier, true);
+  // Le soir, les pages tournent toutes seules quand le conteur a fini (2 secondes de calme entre deux pages).
+  const lireAVoix = () => dire(texteCourant, fichier, true, soir && i <= n ? () => apres(2000, () => { i++; maj(); }) : null);
   const changeFx = type => { const nv = ambiance(type); fx.replaceWith(nv); fx = nv; };
   function maj() {
     clearTimeout(minuteur);
@@ -770,7 +796,7 @@ function lireHistoire(hist) {
       corps.append(sc, h("p", { class: "texte" }, typo(pg.texte)));
       texteCourant = (i === 0 ? hist.titre + ". " : "") + pg.texte;
       fichier = fichierConteur(hist.id, i);
-      if (pg.son) {
+      if (pg.son && !soir) {
         minuteur = apres(300, jouerSon);
         delai = 1100;
       }
@@ -782,11 +808,20 @@ function lireHistoire(hist) {
         h("div", { class: "verset" }, h("p", { class: "muted small" }, "Le verset à retenir"), h("q", {}, hist.verset.texte), h("p", { class: "ref" }, hist.verset.ref)));
       texteCourant = "Le verset à retenir. " + hist.verset.texte + " " + hist.verset.ref.replace(":", ", verset ");
       fichier = fichierConteur(hist.id, n);
-      SONS.magie();
+      if (!soir) SONS.magie();
       if (!p.lus[hist.id]) { p.lus[hist.id] = true; gagne(1); }
       bonusDuJour(hist);
       bas.append(h("button", { class: "btn blanc", "aria-label": "Page précédente", onclick: () => { sfx.page(); i--; maj(); } }, "⬅️"),
         h("button", { class: "btn violet", onclick: () => { sfx.page(); i++; maj(); } }, "Le quiz ! ❓"));
+    } else if (soir) {
+      changeFx("nuit");
+      const pr = PRIERES.find(x => x.id === "soir");
+      corps.append(h("div", { class: "scene", "aria-hidden": "true" }, "🌙 😴 ⭐"),
+        h("div", { class: "verset" }, h("p", { class: "muted small" }, "Petite prière du soir"), h("q", {}, pr.texte)),
+        h("p", { class: "texte" }, "Bonne nuit, " + p.nom + " ! 💤"));
+      texteCourant = "Avant de dormir, disons ensemble la petite prière du soir. " + pr.texte + " Bonne nuit, " + p.nom + " !";
+      fichier = null;
+      bas.append(h("span"), h("button", { class: "btn violet", onclick: () => fermerCouche() }, "Bonne nuit 🌙"));
     } else {
       changeFx("");
       fichier = null;
@@ -794,7 +829,7 @@ function lireHistoire(hist) {
       return;
     }
     tais();
-    if (S.reglages.voix) { const ici = i; setTimeout(() => { if (ici === i && couche === lect) lireAVoix(); }, delai); }
+    if (S.reglages.voix || soir) { const ici = i; setTimeout(() => { if (ici === i && couche === lect) lireAVoix(); }, soir ? 900 : delai); }
   }
   ouvrirCouche(lect); maj();
 }
