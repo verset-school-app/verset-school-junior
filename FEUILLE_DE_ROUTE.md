@@ -1,6 +1,6 @@
 # Feuille de route – livraison du 25/12/2026
 
-Un tour d'amélioration toutes les 2 h. Rien ne va sur `main` (le site) sans l'accord du propriétaire.
+Un tour d'amélioration toutes les 2 h, mis en ligne à chaque tour (accord du propriétaire du 23/12 ; il valide au réveil). Points pour le pasteur : `PASTEUR.md`.
 
 ## En cours
 - [ ] Audit bugs (code + tous les parcours, téléphone et tablette)
@@ -22,14 +22,13 @@ Un tour d'amélioration toutes les 2 h. Rien ne va sur `main` (le site) sans l'a
 - [ ] Espace parents : résumé de la semaine, conseils pour parler de l'histoire en famille
 
 ## Attend la recharge ElevenLabs (14/01/2027)
-- [ ] Réenregistrer les 27 passages corrigés (liste `A_REENREGISTRER` dans index.html, texte prêt dans le dossier de travail) puis vider la liste
+- [ ] Réenregistrer les 27 passages corrigés (liste `A_REENREGISTRER` dans index.html, texte prêt dans `outils/a_reenregistrer.txt`, ordre dans `outils/a_reenregistrer_ordre.json`) puis vider la liste
 - [ ] Voix des nouvelles histoires (d'ici là : voix de l'appareil)
 
 ## Attend le propriétaire
 - [ ] Liens de paiement, `demo: false`, `modeCreateur: false`
 - [ ] Pages légales complétées (identité, SIRET, médiateur)
 - [ ] Relecture par le pasteur (liste fournie à la fin)
-- [ ] Accord pour mettre en ligne
 
 ## Fait
 - Tour 1 : 21 histoires corrigées pour coller au texte biblique (Esther, Création, Noé, Pâques, Élie, Dix malades…), quiz et « Qui suis-je ? » sans réponses ambiguës, autocollant toujours donné en fin de quiz, accords « 1 étoile », typographie française
