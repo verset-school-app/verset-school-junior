@@ -308,9 +308,15 @@ a{color:var(--violet-d)}
 .relie-o{min-height:58px;font-size:2rem;padding:6px}
 .relie .choisi{outline:4px solid var(--violet);transform:scale(1.03)}
 .relie .ok{background:#DCFCE7;box-shadow:0 6px 0 var(--vert);opacity:.9}
+.filtre{margin:4px 0 14px;flex-wrap:wrap}
+.filtre button{flex:1 1 auto}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:420px}
+.pad{aspect-ratio:1;border-radius:28px;background:#fff;font-size:clamp(3rem,14vw,4.5rem);box-shadow:0 8px 0 var(--c);border:5px solid var(--c);transition:transform .1s,background .1s}
+.pad.allume{background:var(--c);transform:scale(1.06)}
+@media (orientation:landscape) and (max-height:600px){.pads{grid-template-columns:repeat(4,1fr);max-width:620px;gap:12px}.pad{font-size:2.6rem}}
 /* ---- Finitions du 23/12 : paysage, lisibilité, accessibilité ---- */
 .lecteur{overflow-y:auto}
-.corps:has(.choix),.corps:has(.relie),.corps:has(.ordre-g),.corps:has(.prieres),.corps:has(.famille){flex-direction:column!important}
+.corps:has(.choix),.corps:has(.relie),.corps:has(.ordre-g),.corps:has(.prieres),.corps:has(.famille),.corps:has(.pads){flex-direction:column!important}
 .corps .scene{white-space:nowrap}
 .lecteur .haut,.bas{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .choix .rep{justify-content:space-between;text-align:left}
@@ -471,7 +477,7 @@ const pluriel = (n, un, plusieurs) => n + " " + (n > 1 ? (plusieurs || un + "s")
 // Espaces insécables fines avant ! ? : ; » et après « (évite un « ! » seul en début de ligne)
 const typo = t => t.replace(/ ([!?:;»])/g, "\u202F$1").replace(/« /g, "«\u202F");
 // Histoires enregistrées par le conteur (ElevenLabs). Les autres sont lues par la voix de l'appareil.
-const SANS_VOIX = ["jericho", "peche", "marthe", "babel", "jacob", "pentecote", "prison", "fournaise", "temple", "naaman", "veuve"]; // à enregistrer à la recharge des crédits (14/01/2027)
+const SANS_VOIX = ["jericho", "peche", "marthe", "babel", "jacob", "pentecote", "prison", "fournaise", "temple", "naaman", "veuve", "nehemie"]; // à enregistrer à la recharge des crédits (14/01/2027)
 const VOIX_CONTEUR = window.HISTOIRES.map(x => x.id).filter(id => !SANS_VOIX.includes(id)); // les 25 histoires ont leur voix de conteur
 // Pages corrigées en attente d'un nouvel enregistrement (crédits ElevenLabs recharge le 14/01) : voix de l'appareil en attendant.
 // Index : 0 = titre et page 1, n = numéro de page (le verset = nombre de pages).
@@ -701,6 +707,8 @@ function verrouille() {
 }
 
 /* ============ Histoires ============ */
+let filtreH = "tout";
+const testament = x => /^(Matthieu|Marc|Luc|Jean|Actes)/.test(x.ref) ? "nt" : "at";
 function vueHistoires() {
   const p = P();
   const lus = HIST.filter(x => p.lus[x.id]).length;
@@ -710,7 +718,9 @@ function vueHistoires() {
       h("button", { class: "btn blanc large", onclick: () => { sfx.tap(); ecranPrieres(); } }, "🙏 Prières"),
       h("button", { class: "btn large soir-btn", onclick: () => { sfx.tap(); choisirSoir(); } }, "🌙 Histoire du soir")),
     h("div", { class: "row between wrap" }, h("h2", {}, "📖 Choisis une histoire"), h("span", { class: "muted small" }, `${lus} / ${HIST.length} lues`)),
-    h("div", { class: "grille" }, [...HIST].sort((a, b) => ouvert(b) - ouvert(a)).map(x => {
+    h("div", { class: "seg filtre", role: "group", "aria-label": "Trier les histoires" }, [["tout", "Toutes"], ["at", "📜 Ancien Testament"], ["nt", "✝️ Nouveau Testament"]].map(([k, t]) =>
+      h("button", { "aria-pressed": String(filtreH === k), onclick: () => { filtreH = k; sfx.tap(); rendre(); } }, t))),
+    h("div", { class: "grille" }, [...HIST].filter(x => filtreH === "tout" || testament(x) === filtreH).sort((a, b) => ouvert(b) - ouvert(a)).map(x => {
       const ok = ouvert(x);
       return h("button", { class: "tuile" + (ok ? "" : " verrou"), style: `background:${grad(x.ciel)}`, "aria-label": x.titre + (ok ? "" : ", verrouillée"), onclick: () => ok ? lireHistoire(x) : verrouille() },
         h("span", { class: "em" }, x.emoji), h("span", { class: "t" }, x.titre),
@@ -896,6 +906,7 @@ const JEUX = [
   { id: "vraifaux", nom: "Vrai ou faux ?", em: "👍", s: "Teste ce que tu sais", c: ["#22B573", "#8FE0B0"], f: jeuVraiFaux, premium: true },
   { id: "ordre", nom: "Dans l'ordre !", em: "🎞️", s: "Remets l'histoire en images", c: ["#F59E0B", "#FCD34D"], f: jeuOrdre },
   { id: "relie", nom: "Qui va avec quoi ?", em: "🔗", s: "Relie chaque personnage à son objet", c: ["#0D9488", "#5EEAD4"], f: jeuRelie },
+  { id: "orchestre", nom: "L'orchestre de David", em: "🎵", s: "Répète la mélodie", c: ["#DB2777", "#F9A8D4"], f: jeuOrchestre },
   { id: "qui", nom: "Qui suis-je ?", em: "🕵️", s: "Devine le personnage", c: ["#1E88E5", "#64B5F6"], f: jeuQui },
   { id: "coloriage", nom: "Coloriage", em: "🖍️", s: "Colorie les dessins", c: ["#E0539A", "#FF9FC6"], f: jeuColoriage }
 ];
@@ -1154,6 +1165,65 @@ function jeuRelie() {
   choix();
 }
 const NOMS_OBJETS = { "🚢": "un bateau", "🪨": "une pierre", "🌊": "la mer", "🐋": "un grand poisson", "🦁": "un lion", "🌳": "un arbre", "👑": "une couronne", "🧥": "une tunique", "👶": "un bébé", "⭐": "une étoile", "👂": "une oreille", "🌾": "du blé", "🐦": "un oiseau", "🎺": "une trompette", "🛶": "une barque", "🍲": "une marmite", "🪜": "une échelle", "⛓️": "des chaînes", "👀": "des yeux" };
+
+/* L'orchestre de David : les instruments jouent une mélodie de plus en plus longue, l'enfant la répète. */
+const INSTRUMENTS = [
+  { em: "🎺", nom: "la trompette", f: 392, type: "square", c: "#F59E0B" },
+  { em: "🥁", nom: "le tambour", f: 147, type: "triangle", c: "#EF4444" },
+  { em: "🪕", nom: "la harpe", f: 523, type: "sine", c: "#8B5CF6" },
+  { em: "🔔", nom: "la cloche", f: 784, type: "sine", c: "#10B981" }
+];
+function jeuOrchestre() {
+  const zone = h("div", { class: "corps", style: "justify-content:flex-start" });
+  coucheJeu("🎵 L'orchestre de David", ["#DB2777", "#FBCFE8"], zone);
+  function choix() {
+    zone.innerHTML = "";
+    zone.append(h("div", { class: "texte center" }, h("p", {}, "Le roi David aimait jouer de la musique pour Dieu !"), h("p", { class: "muted small" }, "Écoute les instruments, puis rejoue la mélodie dans le même ordre.")),
+      h("div", { class: "choix" },
+        h("button", { class: "btn blanc large", onclick: () => partie(4) }, "🐣 Mélodie de 4 notes"),
+        h("button", { class: "btn blanc large", onclick: () => premium() ? partie(7) : verrouille() }, "🦁 Mélodie de 7 notes", premium() ? "" : " 🔒")));
+  }
+  function partie(but) {
+    const suite = [Math.floor(Math.random() * 4)];
+    let pos = 0, ecoute = false, erreurs = 0;
+    zone.innerHTML = "";
+    const info = h("div", { class: "texte center" }, "");
+    const pads = INSTRUMENTS.map((x, k) => {
+      const b = h("button", { class: "pad", style: `--c:${x.c}`, "aria-label": x.nom }, x.em);
+      b.onclick = () => {
+        if (!ecoute) return;
+        joue(k);
+        if (k === suite[pos]) {
+          if (++pos === suite.length) {
+            ecoute = false;
+            if (suite.length === but) return apres(700, () => finJeu("orchestre", erreurs === 0 ? 3 : erreurs < 3 ? 2 : 1, () => partie(but)));
+            info.textContent = "Bravo ! On ajoute une note…"; sfx.bon();
+            suite.push(Math.floor(Math.random() * 4)); apres(1100, montre);
+          }
+        } else {
+          ecoute = false; erreurs++; sfx.faux(); b.classList.add("secoue"); apres(420, () => b.classList.remove("secoue"));
+          info.textContent = "Oups ! Écoute bien encore une fois…"; dire("Oups ! Écoute encore une fois.");
+          apres(1600, montre);
+        }
+      };
+      return b;
+    });
+    function joue(k) {
+      const x = INSTRUMENTS[k], b = pads[k];
+      ton(x.f, .35, { type: x.type, vol: .2 }); if (x.em === "🥁") bruit(.15, { f: 400, vol: .25 });
+      b.classList.add("allume"); apres(320, () => b.classList.remove("allume"));
+    }
+    function montre() {
+      ecoute = false; pos = 0;
+      info.textContent = `🎶 Écoute… (${suite.length} / ${but})`;
+      suite.forEach((k, j) => apres(650 * j + 400, () => joue(k)));
+      apres(650 * suite.length + 500, () => { ecoute = true; info.textContent = "À toi de jouer ! 👉"; });
+    }
+    zone.append(info, h("div", { class: "pads" }, pads));
+    montre();
+  }
+  choix();
+}
 
 function jeuVraiFaux() {
   const zone = h("div", { class: "corps", style: "justify-content:flex-start" });

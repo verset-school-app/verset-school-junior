@@ -666,6 +666,25 @@ window.HISTOIRES = [
     { q: "Qui, d'après Jésus, a donné le plus ?", choix: ["La pauvre veuve", "Les gens riches", "Les disciples"], bon: 0 },
     { q: "Qu'est-ce qui compte pour Dieu ?", choix: ["Le cœur avec lequel on donne", "Donner beaucoup d'argent", "Être riche"], bon: 0 }
   ]
+},
+{
+  id: "nehemie", titre: "Néhémie rebâtit la muraille", emoji: "🏗️", ref: "Néhémie 1, 2, 4, 6 et 8", gratuit: false,
+  ciel: ["#92400E", "#FCD34D"],
+  pages: [
+    { scene: "🏰 💥 😢", anim: "vent", son: ["", "vent"], texte: "Néhémie travaillait au palais d'un grand roi, loin de chez lui. Un jour, il a appris que les murailles de Jérusalem étaient en ruines et ses portes brûlées." },
+    { scene: "🧔 😢 🙏", anim: "nuit", son: ["", "chut"], texte: "Néhémie a pleuré. Pendant plusieurs jours, il a jeûné et il a prié le Dieu des cieux." },
+    { scene: "👑 ❓ 🧔", anim: "eclat", son: ["", "cloche"], texte: "Le roi lui a demandé : « Que demandes-tu ? » Néhémie a prié Dieu dans son cœur, puis il a répondu : « Envoie-moi là-bas, pour que je rebâtisse la ville. » Et le roi a dit oui !" },
+    { scene: "🧱 👷👷👷 💪", anim: "soleil", son: ["", "toc"], texte: "À Jérusalem, Néhémie a dit au peuple : « Venez, rebâtissons la muraille ! » Ils ont répondu : « Levons-nous, et bâtissons ! » Chacun a pris sa part du travail." },
+    { scene: "😠 🧔 🛡️", anim: "orage", son: ["", "tonnerre"], texte: "Des ennemis se moquaient d'eux et voulaient les arrêter. Néhémie a dit : « Ne les craignez pas ! Souvenez-vous du Seigneur. » Et ils ont continué à bâtir." },
+    { scene: "🏰 ✅ 5️⃣2️⃣", anim: "fete", son: ["", "hourra"], texte: "La muraille a été finie en cinquante-deux jours seulement ! Tout le monde a compris que c'était grâce à Dieu. Quelle grande fête de joie !" }
+  ],
+  verset: { ref: "Néhémie 8:10", texte: "ne vous affligez pas, car la joie de l'Éternel sera votre force." },
+  famille: "Néhémie a prié avant de parler au roi. Avant quoi pourrais-tu faire une petite prière, toi aussi ?",
+  quiz: [
+    { q: "Qu'est-ce qui était en ruines à Jérusalem ?", choix: ["Les murailles", "Le palais du roi", "Le grand bateau"], bon: 0 },
+    { q: "Qu'a fait Néhémie avant de répondre au roi ?", choix: ["Il a prié Dieu", "Il s'est caché", "Il a chanté"], bon: 0 },
+    { q: "En combien de jours la muraille a-t-elle été finie ?", choix: ["Cinquante-deux jours", "Un jour", "Dix ans"], bon: 0 }
+  ]
 }
 ];
 
