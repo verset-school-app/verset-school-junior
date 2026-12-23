@@ -13,3 +13,4 @@ Relevés lors de la relecture du 23/12/2026 (textes vérifiés sur la Segond 191
 9. **Ruth** : l'appli écrit « Noémi » et « Bethléem », la Segond 1910 « Naomi » et « Bethléhem ». Garder l'usage courant ?
 10. **Nouvelles histoires (tours 3 et 4)** : Jéricho (Josué 6, verset Hébreux 11:30), la pêche extraordinaire (Luc 5:1-11), Marthe et Marie (Luc 10:38-42), la tour de Babel (Genèse 11:1-9, verset Psaume 127:1, application « ce n'est pas en se croyant plus grands que Dieu qu'on réussit »), Jacob et l'échelle (Genèse 28:10-22, verset Genèse 28:15 : promesse faite à Jacob, présentée dans son contexte). À relire.
 11. **Petites prières** (écran « Mes petites prières ») : 5 prières écrites pour l'appli (matin, repas, merci, pardon, soir). Ce ne sont pas des versets. À valider.
+12. **Questions « Pour en parler en famille »** (30, une par histoire, dans `outils/famille.json` et `histoires.js`) : à relire.

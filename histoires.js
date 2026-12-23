@@ -14,6 +14,7 @@ window.HISTOIRES = [
     { scene: "😴 ☁️", anim: "nuit", son: ["ZZZ…", "zzz"], texte: "Le septième jour, Dieu s'est reposé. Ce jour-là est un jour spécial." }
   ],
   verset: { ref: "Genèse 1:1", texte: "Au commencement, Dieu créa les cieux et la terre." },
+  famille: "Qu'est-ce que tu préfères dans tout ce que Dieu a créé ? Pourquoi ?",
   quiz: [
     { q: "Qu'a fait Dieu le premier jour ?", choix: ["La lumière", "Les animaux", "Les arbres"], bon: 0 },
     { q: "Qu'a fait Dieu le septième jour ?", choix: ["Il s'est reposé", "Il a fait la mer", "Il a fait la lune"], bon: 0 },
@@ -32,6 +33,7 @@ window.HISTOIRES = [
     { scene: "🌈 🚢 🐾", anim: "arcenciel", son: ["WAOUH !", "magie"], texte: "Tout le monde est sorti de l'arche. Dieu a mis un arc-en-ciel dans le ciel. C'est le signe de sa promesse : il n'y aura plus jamais de déluge pour détruire la terre." }
   ],
   verset: { ref: "Genèse 9:13", texte: "j'ai placé mon arc dans la nue, et il servira de signe d'alliance entre moi et la terre." },
+  famille: "Noé a obéi à Dieu même quand c'était difficile. Quand est-ce que c'est difficile pour toi d'obéir ?",
   quiz: [
     { q: "Qu'est-ce que Noé a construit ?", choix: ["Une arche", "Une tour", "Un château"], bon: 0 },
     { q: "Comment les animaux sont-ils entrés ?", choix: ["Deux par deux", "Tout seuls", "Dix par dix"], bon: 0 },
@@ -49,6 +51,7 @@ window.HISTOIRES = [
     { scene: "👶 😄 💛", anim: "coeurs", son: ["HI HI HI !", "hourra"], texte: "Et Dieu a tenu sa promesse : Sara a eu un bébé ! Ils l'ont appelé Isaac, ce qui veut dire « il rit »." }
   ],
   verset: { ref: "Genèse 15:5", texte: "Regarde vers le ciel, et compte les étoiles, si tu peux les compter. Et il lui dit: Telle sera ta postérité." },
+  famille: "Essaie de compter les étoiles ce soir à la fenêtre. Qu'est-ce que Dieu avait promis à Abraham ?",
   quiz: [
     { q: "Qu'est-ce que Dieu a demandé à Abraham de compter ?", choix: ["Les étoiles", "Les moutons", "Les pierres"], bon: 0 },
     { q: "Comment s'appelait la femme d'Abraham ?", choix: ["Sara", "Marie", "Ruth"], bon: 0 },
@@ -67,6 +70,7 @@ window.HISTOIRES = [
     { scene: "🤗 👨‍👦‍👦 💛", anim: "coeurs", son: ["CÂLIN !", "coeur"], texte: "Un jour, ses frères sont venus acheter du blé. Joseph leur a pardonné et les a serrés dans ses bras." }
   ],
   verset: { ref: "Genèse 37:3", texte: "il lui fit une tunique de plusieurs couleurs." },
+  famille: "Les frères de Joseph étaient jaloux. Est-ce que ça t'arrive d'être jaloux ? Que peut-on faire ?",
   quiz: [
     { q: "Quel cadeau Joseph a-t-il reçu ?", choix: ["Une tunique de couleurs", "Un chameau", "Une couronne"], bon: 0 },
     { q: "Pourquoi les frères étaient-ils méchants ?", choix: ["Ils étaient jaloux", "Ils avaient faim", "Ils étaient malades"], bon: 0 },
@@ -85,6 +89,7 @@ window.HISTOIRES = [
     { scene: "🚶 🚶‍♀️ 🎉", anim: "fete", son: ["HOURRA !", "hourra"], texte: "Le peuple a traversé à pied sec. De l'autre côté, tout le monde a chanté pour remercier Dieu." }
   ],
   verset: { ref: "Exode 14:14", texte: "L'Éternel combattra pour vous; et vous, gardez le silence." },
+  famille: "As-tu déjà eu peur, comme le peuple devant la mer ? Qu'est-ce qui t'aide quand tu as peur ?",
   quiz: [
     { q: "Où Moïse bébé a-t-il été caché ?", choix: ["Dans un panier", "Dans une grotte", "Dans un arbre"], bon: 0 },
     { q: "D'où Dieu a-t-il parlé à Moïse ?", choix: ["D'un buisson en feu", "D'un nuage noir", "D'un puits"], bon: 0 },
@@ -102,6 +107,7 @@ window.HISTOIRES = [
     { scene: "🪨 💨 💥", anim: "eclat", son: ["BAM !", "boum"], texte: "Il a lancé une seule pierre… et le géant est tombé par terre ! Avec Dieu, le petit berger a gagné." }
   ],
   verset: { ref: "Romains 8:31", texte: "Si Dieu est pour nous, qui sera contre nous?" },
+  famille: "Quel est ton « géant », la chose qui te fait peur ? Comment David a-t-il eu du courage ?",
   quiz: [
     { q: "Quel était le métier de David ?", choix: ["Berger", "Pêcheur", "Boulanger"], bon: 0 },
     { q: "Combien de pierres David a-t-il choisies ?", choix: ["Cinq", "Deux", "Dix"], bon: 0 },
@@ -120,6 +126,7 @@ window.HISTOIRES = [
     { scene: "👑 😃 🧑", anim: "soleil", son: ["HOURRA !", "hourra"], texte: "Au matin, le roi a couru voir Daniel. Il était vivant ! Le roi a dit à tout le monde de respecter le Dieu de Daniel." }
   ],
   verset: { ref: "Psaume 56:4", texte: "Quand je suis dans la crainte, En toi je me confie." },
+  famille: "Daniel priait tous les jours. À quel moment de la journée aimerais-tu prier ?",
   quiz: [
     { q: "Combien de fois par jour Daniel priait-il ?", choix: ["Trois fois", "Une fois", "Jamais"], bon: 0 },
     { q: "Où a-t-on jeté Daniel ?", choix: ["Dans la fosse aux lions", "Dans la mer", "Dans un puits"], bon: 0 },
@@ -138,6 +145,7 @@ window.HISTOIRES = [
     { scene: "🏙️ 🙏 💛", anim: "coeurs", son: ["PARDON !", "coeur"], texte: "Les gens de Ninive ont écouté. Ils ont demandé pardon, et Dieu leur a pardonné. Dieu aime tout le monde !" }
   ],
   verset: { ref: "Jonas 2:2", texte: "Jonas, dans le ventre du poisson, pria l'Éternel, son Dieu." },
+  famille: "Jonas s'est enfui au lieu d'obéir. Que s'est-il passé ensuite ? Dieu lui a-t-il donné une deuxième chance ?",
   quiz: [
     { q: "Où Dieu voulait-il envoyer Jonas ?", choix: ["À Ninive", "En Égypte", "À Bethléem"], bon: 0 },
     { q: "Qui a avalé Jonas ?", choix: ["Un grand poisson", "Un lion", "Un crocodile"], bon: 0 },
@@ -155,6 +163,7 @@ window.HISTOIRES = [
     { scene: "👑 🤝 🎉", anim: "fete", son: ["HOURRA !", "hourra"], texte: "Le roi l'a bien accueillie. Esther lui a tout raconté, et son peuple a été sauvé ! Dieu s'est servi de son courage." }
   ],
   verset: { ref: "Josué 1:9", texte: "Ne t'effraie point et ne t'épouvante point, car l'Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras." },
+  famille: "Esther a été courageuse pour aider son peuple. Qui pourrais-tu aider cette semaine ?",
   quiz: [
     { q: "Qui s'occupait d'Esther ?", choix: ["Son cousin Mardochée", "Le roi", "Haman"], bon: 0 },
     { q: "Qu'est devenue Esther ?", choix: ["Une reine", "Une bergère", "Une pêcheuse"], bon: 0 },
@@ -172,6 +181,7 @@ window.HISTOIRES = [
     { scene: "⭐ 🐪 🎁", anim: "etoiles", son: ["UNE ÉTOILE !", "magie"], texte: "Des mages venus de loin ont suivi une étoile. Ils ont apporté des cadeaux à Jésus : de l'or, de l'encens et de la myrrhe." }
   ],
   verset: { ref: "Luc 2:11", texte: "c'est qu'aujourd'hui, dans la ville de David, il vous est né un Sauveur, qui est le Christ, le Seigneur." },
+  famille: "Pourquoi fête-t-on Noël ? Quel cadeau Dieu nous a-t-il fait ?",
   quiz: [
     { q: "Dans quelle ville Jésus est-il né ?", choix: ["Bethléem", "Ninive", "Babylone"], bon: 0 },
     { q: "Où Marie a-t-elle couché Jésus ?", choix: ["Dans une mangeoire", "Dans un palais", "Dans un bateau"], bon: 0 },
@@ -189,6 +199,7 @@ window.HISTOIRES = [
     { scene: "👧 👦 ❤️", anim: "coeurs", son: ["JE T'AIME !", "coeur"], texte: "Pour Jésus, chaque enfant est important. Toi aussi, il t'aime et tu peux toujours venir à lui !" }
   ],
   verset: { ref: "Marc 10:14", texte: "Laissez venir à moi les petits enfants, et ne les en empêchez pas" },
+  famille: "Les disciples voulaient renvoyer les enfants, mais Jésus a dit « Laissez-les venir ». Qu'est-ce que tu aimerais dire à Jésus ?",
   quiz: [
     { q: "Qui voulait empêcher les enfants de venir ?", choix: ["Les disciples", "Les mamans", "Les soldats"], bon: 0 },
     { q: "Qu'a fait Jésus avec les enfants ?", choix: ["Il les a bénis", "Il les a renvoyés", "Il les a grondés"], bon: 0 },
@@ -206,6 +217,7 @@ window.HISTOIRES = [
     { scene: "🌤️ ⛵ 😮", anim: "soleil", son: ["CHUUUT…", "chut"], texte: "Et tout est devenu calme. Les disciples se sont dit : « Qui est-il ? Même le vent et la mer lui obéissent ! »" }
   ],
   verset: { ref: "Ésaïe 41:10", texte: "Ne crains rien, car je suis avec toi" },
+  famille: "Les disciples avaient peur dans la tempête. Que fais-tu quand tu as peur ?",
   quiz: [
     { q: "Que faisait Jésus pendant la tempête ?", choix: ["Il dormait", "Il pêchait", "Il nageait"], bon: 0 },
     { q: "Comment se sentaient les disciples ?", choix: ["Ils avaient peur", "Ils riaient", "Ils dormaient"], bon: 0 },
@@ -223,6 +235,7 @@ window.HISTOIRES = [
     { scene: "😋 🧺 🧺 🧺", anim: "fete", son: ["MIAM MIAM !", "miam"], texte: "Plus de cinq mille personnes ont mangé ! Et on a rempli douze paniers avec les restes." }
   ],
   verset: { ref: "Jean 6:35", texte: "Je suis le pain de vie." },
+  famille: "Un garçon a donné son petit repas. Qu'est-ce que tu pourrais partager ?",
   quiz: [
     { q: "Qu'avait le petit garçon ?", choix: ["5 pains et 2 poissons", "Un gâteau", "3 pommes"], bon: 0 },
     { q: "Qu'a fait Jésus avant de partager ?", choix: ["Il a remercié Dieu", "Il a dormi", "Il est parti"], bon: 0 },
@@ -240,6 +253,7 @@ window.HISTOIRES = [
     { scene: "🏠 🍽️ 😊", anim: "coeurs", son: ["YOUPI !", "hourra"], texte: "Zachée était tout content. Son cœur a changé : il a donné la moitié de ses biens aux pauvres, et il a rendu quatre fois plus à ceux à qui il avait fait du tort." }
   ],
   verset: { ref: "Luc 19:10", texte: "Car le Fils de l'homme est venu chercher et sauver ce qui était perdu." },
+  famille: "Zachée a changé après avoir rencontré Jésus. Qu'a-t-il fait de son argent ?",
   quiz: [
     { q: "Pourquoi Zachée est-il monté dans l'arbre ?", choix: ["Il était petit", "Il cueillait des fruits", "Il se cachait"], bon: 0 },
     { q: "Où Jésus est-il allé ensuite ?", choix: ["Chez Zachée", "Au temple", "Sur le lac"], bon: 0 },
@@ -257,6 +271,7 @@ window.HISTOIRES = [
     { scene: "🏠 🪙 💛", anim: "coeurs", son: ["MERCI !", "cloche"], texte: "Il l'a conduit dans une auberge et a payé pour qu'on s'occupe de lui. Jésus a dit : « Va, et toi, fais de même. »" }
   ],
   verset: { ref: "Matthieu 22:39", texte: "Tu aimeras ton prochain comme toi-même." },
+  famille: "Qui est ton « prochain » ? Comment peux-tu être gentil avec quelqu'un aujourd'hui ?",
   quiz: [
     { q: "Qu'est-il arrivé à l'homme sur la route ?", choix: ["Des voleurs l'ont attaqué", "Il s'est perdu", "Il a gagné un prix"], bon: 0 },
     { q: "Qui s'est arrêté pour l'aider ?", choix: ["Le Samaritain", "Le prêtre", "Personne"], bon: 0 },
@@ -274,6 +289,7 @@ window.HISTOIRES = [
     { scene: "🎉 🥳 🐑", anim: "fete", son: ["HOURRA !", "hourra"], texte: "Il a appelé ses amis pour faire la fête. Jésus est comme ce berger : il cherche chacun de nous parce qu'il nous aime." }
   ],
   verset: { ref: "Jean 10:11", texte: "Je suis le bon berger. Le bon berger donne sa vie pour ses brebis." },
+  famille: "Le berger a cherché sa brebis jusqu'à la retrouver. As-tu déjà perdu quelque chose de précieux ?",
   quiz: [
     { q: "Combien de brebis avait le berger ?", choix: ["Cent", "Dix", "Mille"], bon: 0 },
     { q: "Qu'a fait le berger quand une brebis manquait ?", choix: ["Il est parti la chercher", "Il a dormi", "Il en a acheté une autre"], bon: 0 },
@@ -291,6 +307,7 @@ window.HISTOIRES = [
     { scene: "🧔 ✨ 😃", anim: "eclat", son: ["IL EST VIVANT !", "hourra"], texte: "Jésus est apparu à ses amis. Il était vivant ! Il a vaincu la mort, et il est toujours vivant aujourd'hui." }
   ],
   verset: { ref: "Jean 11:25", texte: "Je suis la résurrection et la vie." },
+  famille: "Pourquoi les amis de Jésus étaient-ils si tristes, puis si joyeux ?",
   quiz: [
     { q: "Sur quel animal Jésus est-il entré à Jérusalem ?", choix: ["Un ânon", "Un cheval", "Un chameau"], bon: 0 },
     { q: "Qu'y avait-il devant le tombeau ?", choix: ["Une grosse pierre", "Une porte en bois", "Un arbre"], bon: 0 },
@@ -308,6 +325,7 @@ window.HISTOIRES = [
     { scene: "👂 ✨ 🙏", anim: "eclat", son: ["J'ÉCOUTE !", "magie"], texte: "La fois suivante, Samuel a répondu : « Parle, car ton serviteur écoute. » Dieu lui a parlé, et Samuel l'a écouté toute sa vie." }
   ],
   verset: { ref: "1 Samuel 3:10", texte: "Parle, car ton serviteur écoute." },
+  famille: "Samuel a répondu « Parle, ton serviteur écoute ». Comment peut-on écouter Dieu ?",
   quiz: [
     { q: "Qui appelait Samuel pendant la nuit ?", choix: ["Dieu", "Éli", "Un copain"], bon: 0 },
     { q: "Combien de fois Samuel a-t-il couru vers Éli ?", choix: ["Trois fois", "Une fois", "Dix fois"], bon: 0 },
@@ -325,6 +343,7 @@ window.HISTOIRES = [
     { scene: "💍 👶 💛", anim: "fete", son: ["HOURRA !", "hourra"], texte: "Booz a épousé Ruth. Ils ont eu un bébé, Obed. Et l'arrière-petit-fils de Ruth, c'est… le roi David !" }
   ],
   verset: { ref: "Ruth 1:16", texte: "ton peuple sera mon peuple, et ton Dieu sera mon Dieu" },
+  famille: "Ruth est restée fidèle à Noémi. Qu'est-ce que ça veut dire, être un ami fidèle ?",
   quiz: [
     { q: "Qui n'a pas voulu quitter Noémi ?", choix: ["Ruth", "Orpa", "Booz"], bon: 0 },
     { q: "Que ramassait Ruth dans le champ ?", choix: ["Des épis d'orge", "Des pommes", "Des fleurs"], bon: 0 },
@@ -342,6 +361,7 @@ window.HISTOIRES = [
     { scene: "🏺 ✨ 🏺", anim: "eclat", son: ["MIRACLE !", "magie"], texte: "Et là, miracle : la farine du pot n'a pas manqué, et l'huile de la cruche n'a pas diminué, jusqu'au retour de la pluie, comme Dieu l'avait promis ! Dieu prenait soin d'eux." }
   ],
   verset: { ref: "1 Rois 17:6", texte: "Les corbeaux lui apportaient du pain et de la viande le matin, et du pain et de la viande le soir" },
+  famille: "Dieu a pris soin d'Élie avec des corbeaux ! Comment Dieu prend-il soin de nous ?",
   quiz: [
     { q: "Qui apportait à manger à Élie ?", choix: ["Des corbeaux", "Des lions", "Des poissons"], bon: 0 },
     { q: "Qu'est-ce que la veuve avait encore ?", choix: ["Un peu de farine et d'huile", "Beaucoup d'or", "Un grand jardin"], bon: 0 },
@@ -359,6 +379,7 @@ window.HISTOIRES = [
     { scene: "🎺 💥 🔥", anim: "feu", son: ["TUUUT ! CRAC !", "trompette"], texte: "Tous ensemble, ils ont soufflé dans les trompettes, cassé les cruches et crié très fort ! Les ennemis se sont enfuis. Dieu leur a donné la victoire !" }
   ],
   verset: { ref: "Juges 6:12", texte: "L'Éternel est avec toi, vaillant héros!" },
+  famille: "Gédéon se sentait tout petit, mais Dieu l'a choisi. Est-ce que tu te sens parfois trop petit ?",
   quiz: [
     { q: "Comment l'ange a-t-il appelé Gédéon ?", choix: ["Vaillant héros", "Petit paresseux", "Grand roi"], bon: 0 },
     { q: "Combien d'hommes sont restés avec Gédéon ?", choix: ["Trois cents", "Trois", "Trois mille"], bon: 0 },
@@ -377,6 +398,7 @@ window.HISTOIRES = [
     { scene: "⛵ 🙇 ✨", anim: "eclat", son: ["CALME", "magie"], texte: "Ils sont remontés dans le bateau, et le vent s'est arrêté. Les disciples ont dit à Jésus : « Tu es vraiment le Fils de Dieu ! »" }
   ],
   verset: { ref: "Matthieu 14:27", texte: "Rassurez-vous, c'est moi; n'ayez pas peur!" },
+  famille: "Pierre a commencé à couler quand il a eu peur du vent. Qu'a fait Jésus ?",
   quiz: [
     { q: "Sur quoi Jésus marchait-il ?", choix: ["Sur l'eau", "Sur un pont", "Sur le sable"], bon: 0 },
     { q: "Qui est sorti du bateau ?", choix: ["Pierre", "Jean", "Zachée"], bon: 0 },
@@ -394,6 +416,7 @@ window.HISTOIRES = [
     { scene: "👀 ✨ 😃", anim: "soleil", son: ["JE VOIS ! JE VOIS !", "hourra"], texte: "Jésus a dit : « Va, ta foi t'a sauvé. » Aussitôt, Bartimée a vu ! Tout joyeux, il a suivi Jésus sur la route." }
   ],
   verset: { ref: "Marc 10:52", texte: "Va, ta foi t'a sauvé." },
+  famille: "Bartimée a crié encore plus fort quand on lui disait de se taire. Que demandait-il à Jésus ?",
   quiz: [
     { q: "Qui était Bartimée ?", choix: ["Un homme aveugle", "Un roi", "Un pêcheur"], bon: 0 },
     { q: "Que disaient les gens à Bartimée ?", choix: ["Tais-toi !", "Bravo !", "Viens manger !"], bon: 0 },
@@ -411,6 +434,7 @@ window.HISTOIRES = [
     { scene: "🙇 🧔 💛", anim: "coeurs", son: ["MERCI, JÉSUS !", "cloche"], texte: "Un seul est revenu. Il remerciait Dieu à haute voix et s'est jeté aux pieds de Jésus pour lui dire merci. Jésus lui a dit : « Lève-toi, va ; ta foi t'a sauvé. »" }
   ],
   verset: { ref: "1 Thessaloniciens 5:18", texte: "Rendez grâces en toutes choses" },
+  famille: "Un seul malade est revenu dire merci. Pour quoi as-tu envie de dire merci aujourd'hui ?",
   quiz: [
     { q: "Combien d'hommes étaient malades ?", choix: ["Dix", "Deux", "Cent"], bon: 0 },
     { q: "Combien sont revenus dire merci ?", choix: ["Un seul", "Tous", "Aucun"], bon: 0 },
@@ -428,6 +452,7 @@ window.HISTOIRES = [
     { scene: "🎉 🍖 🎶", anim: "fete", son: ["HOURRA !", "hourra"], texte: "Le père a fait une grande fête : « Mon fils était perdu, et il est retrouvé ! » Dieu nous aime comme ce papa." }
   ],
   verset: { ref: "Luc 15:20", texte: "son père le vit et fut ému de compassion, il courut se jeter à son cou et le baisa." },
+  famille: "Le père a couru serrer son fils dans ses bras. Comment te sens-tu quand on te pardonne ?",
   quiz: [
     { q: "Qu'a fait le fils loin de chez lui ?", choix: ["Il a dépensé tout son argent", "Il a construit une arche", "Il a pêché"], bon: 0 },
     { q: "De quels animaux s'occupait-il ?", choix: ["Des cochons", "Des lions", "Des chameaux"], bon: 0 },
@@ -446,6 +471,7 @@ window.HISTOIRES = [
     { scene: "🙌 💛 🏰", anim: "fete", son: ["", "hourra"], texte: "Le peuple avait obéi à Dieu, même si son plan semblait étrange. Et Dieu a tenu sa parole." }
   ],
   verset: { ref: "Hébreux 11:30", texte: "C'est par la foi que les murailles de Jéricho tombèrent, après qu'on en eut fait le tour pendant sept jours." },
+  famille: "Le plan de Dieu semblait étrange, mais le peuple a obéi. Que s'est-il passé ?",
   quiz: [
     { q: "Combien de fois ont-ils fait le tour de la ville le septième jour ?", choix: ["Sept fois", "Une fois", "Cent fois"], bon: 0 },
     { q: "De quel instrument jouaient les prêtres ?", choix: ["De la trompette", "Du tambour", "De la guitare"], bon: 0 },
@@ -464,6 +490,7 @@ window.HISTOIRES = [
     { scene: "🛶 🚶 🚶 🧔", anim: "soleil", son: ["", "pas"], texte: "Ils ont ramené les barques sur la plage, ils ont tout laissé, et ils ont suivi Jésus." }
   ],
   verset: { ref: "Luc 5:10", texte: "Ne crains point; désormais tu seras pêcheur d'hommes." },
+  famille: "Simon était fatigué, mais il a fait confiance à Jésus. Qu'est-ce que ça veut dire, faire confiance ?",
   quiz: [
     { q: "Combien de poissons Simon avait-il pris pendant la nuit ?", choix: ["Aucun", "Cent", "Un seul"], bon: 0 },
     { q: "Qu'est-il arrivé au filet ?", choix: ["Il se déchirait tant il y avait de poissons", "Il s'est envolé", "Il est resté vide"], bon: 0 },
@@ -481,6 +508,7 @@ window.HISTOIRES = [
     { scene: "👩 👂 💛", anim: "coeurs", son: ["", "coeur"], texte: "« Une seule chose est nécessaire. Marie a choisi la bonne part. » Prendre du temps pour écouter Jésus, c'est précieux !" }
   ],
   verset: { ref: "Luc 10:42", texte: "Une seule chose est nécessaire. Marie a choisi la bonne part, qui ne lui sera point ôtée." },
+  famille: "Marthe était très occupée, Marie écoutait Jésus. Quand peut-on prendre un moment calme avec Dieu ?",
   quiz: [
     { q: "Que faisait Marie ?", choix: ["Elle écoutait Jésus", "Elle faisait la cuisine", "Elle dormait"], bon: 0 },
     { q: "Que faisait Marthe ?", choix: ["Elle préparait tout", "Elle chantait", "Elle jouait dehors"], bon: 0 },
@@ -499,6 +527,7 @@ window.HISTOIRES = [
     { scene: "🚶 🌍 🚶", anim: "soleil", son: ["", "pas"], texte: "Ils ont arrêté de bâtir la ville et ils sont partis sur toute la terre. Cet endroit s'appelle Babel. Ce n'est pas en se croyant plus grands que Dieu qu'on réussit !" }
   ],
   verset: { ref: "Psaume 127:1", texte: "Si l'Éternel ne bâtit la maison, Ceux qui la bâtissent travaillent en vain" },
+  famille: "Les hommes voulaient être plus grands que Dieu. Pourquoi est-ce important de rester humble ?",
   quiz: [
     { q: "Que voulaient construire les hommes ?", choix: ["Une tour jusqu'au ciel", "Un grand bateau", "Un pont"], bon: 0 },
     { q: "Qu'a fait Dieu ?", choix: ["Il a mélangé leurs langues", "Il a fait tomber la pluie", "Il leur a donné des briques"], bon: 0 },
@@ -517,6 +546,7 @@ window.HISTOIRES = [
     { scene: "🪨 🫒 🏠", anim: "coeurs", son: ["", "harpe"], texte: "Au matin, il a dressé la pierre comme un monument et il a appelé ce lieu Béthel : la maison de Dieu." }
   ],
   verset: { ref: "Genèse 28:15", texte: "Voici, je suis avec toi, je te garderai partout où tu iras" },
+  famille: "Dieu a promis à Jacob d'être avec lui partout. Où aimerais-tu que Dieu soit avec toi ?",
   quiz: [
     { q: "Qu'a utilisé Jacob comme oreiller ?", choix: ["Une pierre", "Un coussin", "Son sac"], bon: 0 },
     { q: "Qu'a-t-il vu dans son rêve ?", choix: ["Une échelle jusqu'au ciel", "Un grand bateau", "Une tour"], bon: 0 },
