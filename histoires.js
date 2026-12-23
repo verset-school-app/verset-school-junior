@@ -685,6 +685,25 @@ window.HISTOIRES = [
     { q: "Qu'a fait Néhémie avant de répondre au roi ?", choix: ["Il a prié Dieu", "Il s'est caché", "Il a chanté"], bon: 0 },
     { q: "En combien de jours la muraille a-t-elle été finie ?", choix: ["Cinquante-deux jours", "Un jour", "Dix ans"], bon: 0 }
   ]
+},
+{
+  id: "josias", titre: "Josias, le roi de 8 ans", emoji: "📜", ref: "2 Rois 22 et 23", gratuit: false,
+  ciel: ["#6D28D9", "#DDD6FE"],
+  pages: [
+    { scene: "👦 👑 8️⃣", anim: "eclat", son: ["", "trompette"], texte: "Josias avait seulement huit ans quand il est devenu roi de Jérusalem ! Et il faisait ce qui est droit aux yeux de l'Éternel." },
+    { scene: "🏛️ 🔨 👷", anim: "soleil", son: ["", "toc"], texte: "Quand il a grandi, le roi Josias a fait réparer la maison de l'Éternel, le Temple, qui était abîmé." },
+    { scene: "👴 📜 ✨", anim: "eclat", son: ["", "magie"], texte: "Pendant les travaux, le prêtre Hilkija a fait une découverte : « J'ai trouvé le livre de la loi dans la maison de l'Éternel ! » C'était la Parole de Dieu, oubliée depuis longtemps." },
+    { scene: "📜 👂 👑 😢", anim: "nuit", son: ["", "chut"], texte: "On a lu le livre au roi. En entendant les paroles de Dieu, Josias a été très touché : son peuple n'obéissait plus à Dieu depuis longtemps. Il a pleuré devant l'Éternel." },
+    { scene: "👑 📜 👥👥👥", anim: "coeurs", son: ["", "cloche"], texte: "Alors Josias a réuni tout le peuple, du plus petit jusqu'au plus grand, et il a lu à voix haute toutes les paroles du livre." },
+    { scene: "🙌 💛 📜", anim: "fete", son: ["", "harpe"], texte: "Le roi a promis de suivre l'Éternel de tout son cœur, et tout le peuple a fait la même promesse. La Parole de Dieu avait été retrouvée !" }
+  ],
+  verset: { ref: "Psaume 119:105", texte: "Ta parole est une lampe à mes pieds, Et une lumière sur mon sentier." },
+  famille: "Le livre de Dieu avait été oublié, puis retrouvé. Où est ta Bible à la maison ? Quand pourrais-tu la lire avec papa ou maman ?",
+  quiz: [
+    { q: "Quel âge avait Josias quand il est devenu roi ?", choix: ["Huit ans", "Trente ans", "Deux ans"], bon: 0 },
+    { q: "Qu'a-t-on trouvé dans le Temple ?", choix: ["Le livre de la loi", "Un trésor en or", "Une couronne"], bon: 0 },
+    { q: "Qu'a fait Josias avec le livre ?", choix: ["Il l'a lu à tout le peuple", "Il l'a caché", "Il l'a vendu"], bon: 0 }
+  ]
 }
 ];
 
@@ -709,5 +728,6 @@ window.PERSONNAGES = [
   { nom: "Marthe", emoji: "🍲", indices: ["J'ai reçu Jésus dans ma maison.", "Ma sœur s'appelle Marie.", "Je courais partout pour tout préparer."] },
   { nom: "Jacob", emoji: "🪜", indices: ["Je suis le petit-fils d'Abraham.", "J'ai dormi avec une pierre pour oreiller.", "J'ai rêvé d'une échelle jusqu'au ciel."] },
   { nom: "Paul", emoji: "⛓️", indices: ["J'ai voyagé très loin pour parler de Jésus.", "Avec mon ami Silas, j'ai chanté en prison.", "Les portes se sont ouvertes avec un tremblement de terre."] },
+  { nom: "Josias", emoji: "📜", indices: ["Je suis devenu roi quand j'étais encore un enfant.", "On a retrouvé un livre très important dans le Temple.", "J'avais huit ans quand je suis devenu roi."] },
   { nom: "Bartimée", emoji: "👀", indices: ["J'étais assis au bord de la route.", "On me disait de me taire, mais je criais plus fort.", "J'étais aveugle et Jésus m'a guéri."] }
 ];

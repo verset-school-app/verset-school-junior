@@ -11,12 +11,11 @@ Un tour d'amélioration toutes les heures (depuis le 23/12 à 11 h 45 UTC, avant
 - [ ] À tester sur un vrai iPhone : lecture automatique du conteur
 
 ## À faire – enrichissement
-- [ ] Nouvelles histoires (fidèles à la Bible, verset vérifié) : Josias le jeune roi
-- [ ] Album : nouveaux autocollants liés aux nouvelles histoires
+- [ ] Nouvelles histoires (fidèles à la Bible, verset vérifié) : 
 
 ## Attend la recharge ElevenLabs (14/01/2027) ou des crédits en plus
 - [ ] Réenregistrer les 27 passages corrigés (liste `A_REENREGISTRER` dans index.html, texte prêt dans `outils/a_reenregistrer.txt`, ordre dans `outils/a_reenregistrer_ordre.json`) puis vider la liste
-- [ ] Voix des nouvelles histoires : jericho, peche, marthe, babel, jacob, pentecote, prison, fournaise, temple, naaman, veuve, nehemie (liste `SANS_VOIX` dans index.html ; d'ici là : voix de l'appareil)
+- [ ] Voix des nouvelles histoires : jericho, peche, marthe, babel, jacob, pentecote, prison, fournaise, temple, naaman, veuve, nehemie, josias (liste `SANS_VOIX` dans index.html ; d'ici là : voix de l'appareil)
 
 ## Attend le propriétaire
 - [ ] Liens de paiement, `demo: false`, `modeCreateur: false`
@@ -24,6 +23,7 @@ Un tour d'amélioration toutes les heures (depuis le 23/12 à 11 h 45 UTC, avant
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Tour 11 : nouvelle histoire Premium « Josias, le roi de 8 ans » (verset Psaume 119:105 vérifié), Josias dans « Qui suis-je ? » ; 12 médailles à gagner dans « Mes trésors » (lecture, quiz parfaits, jeux, versets, prières, fidélité, histoire du soir) ; 2 titres de plus (Grand cèdre, Jardin de Dieu) ; nouvel audit qualité des nouveautés lancé
 - Tour 10 : nouvelle histoire Premium « Néhémie rebâtit la muraille » (verset Néhémie 8:10 vérifié) ; filtre Toutes / Ancien Testament / Nouveau Testament sur la liste des 37 histoires ; nouveau jeu « L'orchestre de David » (répéter une mélodie qui s'allonge, 4 notes gratuit, 7 en Premium)
 - Tour 9 : 2 nouvelles histoires Premium (Naaman et la petite servante, Les deux petites pièces), versets vérifiés (2 Rois 5:15, Marc 12:43) ; page 4 d'Esther raccourcie (bouton visible sur les plus petits téléphones : 0 écran bloquant sur 269, 5 tailles) ; écarté : code parent pour changer d'enfant (inutile, le temps d'écran est déjà compté pour l'appareil)
 - Tour 8 : 2 nouvelles histoires Premium (Trois amis dans la fournaise, Jésus à 12 ans au Temple), versets vérifiés (Daniel 3:17, Luc 2:52) ; nouveau jeu « Qui va avec quoi ? » (relier un personnage à l'objet de son histoire, 4 gratuit, 6 en Premium) ; jeux récents bien disposés en paysage

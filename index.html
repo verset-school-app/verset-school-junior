@@ -314,6 +314,11 @@ a{color:var(--violet-d)}
 .pad{aspect-ratio:1;border-radius:28px;background:#fff;font-size:clamp(3rem,14vw,4.5rem);box-shadow:0 8px 0 var(--c);border:5px solid var(--c);transition:transform .1s,background .1s}
 .pad.allume{background:var(--c);transform:scale(1.06)}
 @media (orientation:landscape) and (max-height:600px){.pads{grid-template-columns:repeat(4,1fr);max-width:620px;gap:12px}.pad{font-size:2.6rem}}
+.medailles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.medaille{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:18px;background:#FFF7E6;border:3px solid #FCD34D;min-height:96px}
+.medaille .em{font-size:2.2rem;line-height:1}
+.medaille .nm{font-size:.8rem;font-weight:800;text-align:center;line-height:1.2}
+.medaille.vide{background:#F3F4F6;border-color:var(--line);opacity:.75}
 /* ---- Finitions du 23/12 : paysage, lisibilité, accessibilité ---- */
 .lecteur{overflow-y:auto}
 .corps:has(.choix),.corps:has(.relie),.corps:has(.ordre-g),.corps:has(.prieres),.corps:has(.famille),.corps:has(.pads){flex-direction:column!important}
@@ -477,7 +482,7 @@ const pluriel = (n, un, plusieurs) => n + " " + (n > 1 ? (plusieurs || un + "s")
 // Espaces insécables fines avant ! ? : ; » et après « (évite un « ! » seul en début de ligne)
 const typo = t => t.replace(/ ([!?:;»])/g, "\u202F$1").replace(/« /g, "«\u202F");
 // Histoires enregistrées par le conteur (ElevenLabs). Les autres sont lues par la voix de l'appareil.
-const SANS_VOIX = ["jericho", "peche", "marthe", "babel", "jacob", "pentecote", "prison", "fournaise", "temple", "naaman", "veuve", "nehemie"]; // à enregistrer à la recharge des crédits (14/01/2027)
+const SANS_VOIX = ["jericho", "peche", "marthe", "babel", "jacob", "pentecote", "prison", "fournaise", "temple", "naaman", "veuve", "nehemie", "josias"]; // à enregistrer à la recharge des crédits (14/01/2027)
 const VOIX_CONTEUR = window.HISTOIRES.map(x => x.id).filter(id => !SANS_VOIX.includes(id)); // les 25 histoires ont leur voix de conteur
 // Pages corrigées en attente d'un nouvel enregistrement (crédits ElevenLabs recharge le 14/01) : voix de l'appareil en attendant.
 // Index : 0 = titre et page 1, n = numéro de page (le verset = nombre de pages).
@@ -846,6 +851,7 @@ function lireHistoire(hist, soir = false) {
         h("p", { class: "texte" }, "Bonne nuit, " + p.nom + " ! 💤"));
       texteCourant = "Avant de dormir, disons ensemble la petite prière du soir. " + pr.texte + " Bonne nuit, " + p.nom + " !";
       fichier = null;
+      p.soirs = (p.soirs || 0) + 1; save();
       bas.append(h("span"), h("button", { class: "btn violet", onclick: () => fermerCouche() }, "Bonne nuit 🌙"));
     } else {
       changeFx("");
@@ -1435,6 +1441,7 @@ function vueTresors() {
   return [
     h("h2", {}, "🏆 Mes trésors"),
     h("div", { class: "carte row" }, h("span", { style: "font-size:3rem" }, "⭐"), h("div", {}, h("h1", {}, pluriel(p.etoiles, "étoile")), h("p", { class: "muted small" }, prochainTitre(p.etoiles)))),
+    carteMedailles(p),
     h("div", { class: "carte col" }, h("h2", {}, "Mon album d'autocollants"),
       h("p", { class: "muted small" }, "Termine le quiz d'une histoire pour gagner son autocollant."),
       h("div", { class: "album" }, HIST.map(x => h("button", { class: "sticker" + (p.quiz[x.id] != null ? "" : " vide"), "aria-label": x.titre, onclick: () => { sfx.tap(); if (p.quiz[x.id] != null) dire(x.titre); else toast("Termine le quiz de « " + x.titre + " » pour le gagner !"); } }, x.emoji)))),
@@ -1444,8 +1451,34 @@ function vueTresors() {
         : h("p", { class: "muted" }, "Lis ta première histoire pour découvrir ton premier verset !"))
   ];
 }
+// Médailles : calculées à partir de la progression (rien à stocker, sauf les soirées).
+function medailles(p) {
+  const lus = HIST.filter(x => p.lus[x.id]).length, jeux = JEUX.filter(j => p.jeux[j.id]).length;
+  const pr = Object.keys(p.prieres || {}).length, serie = (p.jour && p.jour.serie) || 0, versets = Object.keys(p.versets).length;
+  const parfaits = HIST.filter(x => p.quiz[x.id] === 3).length;
+  return [
+    ["📖", "Petit lecteur", "Lis 3 histoires", lus >= 3],
+    ["📚", "Grand lecteur", "Lis 15 histoires", lus >= 15],
+    ["👑", "Champion de la Bible", "Lis toutes les histoires", lus >= HIST.length],
+    ["🌟", "Quiz parfait", "Réponds juste à tout un quiz", parfaits >= 1],
+    ["🧠", "Petit savant", "Fais 10 quiz parfaits", parfaits >= 10],
+    ["🎮", "Joueur", "Termine 3 jeux différents", jeux >= 3],
+    ["🕹️", "As des jeux", "Termine tous les jeux", jeux >= JEUX.length],
+    ["🏅", "Mémoire d'or", "Reconstitue 5 versets", versets >= 5],
+    ["🙏", "Cœur qui prie", "Écoute toutes les petites prières", pr >= PRIERES.length],
+    ["🔥", "Fidèle", "Lis l'histoire du jour 3 jours de suite", serie >= 3],
+    ["🌈", "Super fidèle", "Lis l'histoire du jour 7 jours de suite", serie >= 7],
+    ["🌙", "Bonne nuit", "Écoute une histoire du soir jusqu'au bout", (p.soirs || 0) >= 1]
+  ];
+}
+function carteMedailles(p) {
+  const M = medailles(p), n = M.filter(m => m[3]).length;
+  return h("div", { class: "carte col" }, h("div", { class: "row between" }, h("h2", {}, "Mes médailles"), h("span", { class: "muted small" }, `${n} / ${M.length}`)),
+    h("div", { class: "medailles" }, M.map(([em, nom, comment, ok]) => h("button", { class: "medaille" + (ok ? "" : " vide"), "aria-label": nom + (ok ? ", gagnée" : ", pas encore : " + comment), onclick: () => { sfx.tap(); if (ok) { dire("Médaille " + nom + " !"); toast(em + " " + nom); } else { toast(comment + " pour la gagner !"); dire(comment + " pour gagner cette médaille !"); } } },
+      h("span", { class: "em" }, ok ? em : "🔒"), h("span", { class: "nm" }, nom)))));
+}
 function prochainTitre(n) {
-  const paliers = [[0, "Petite graine 🌱"], [10, "Jeune pousse 🌿"], [30, "Bel arbre 🌳"], [60, "Arbre en fleurs 🌸"], [100, "Arbre plein de fruits 🍎"]];
+  const paliers = [[0, "Petite graine 🌱"], [10, "Jeune pousse 🌿"], [30, "Bel arbre 🌳"], [60, "Arbre en fleurs 🌸"], [100, "Arbre plein de fruits 🍎"], [160, "Grand cèdre 🌲"], [250, "Jardin de Dieu 🏞️"]];
   let titre = paliers[0][1], suivant = null;
   for (const [s, t] of paliers) { if (n >= s) titre = t; else { suivant = s; break; } }
   return "Titre : " + titre + (suivant ? ` · encore ${suivant - n} ⭐ pour le prochain` : "");
