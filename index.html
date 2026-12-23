@@ -412,6 +412,17 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 /* Dans l'ordre : cartes plus grandes et lisibles */
 .ordre-c{background:linear-gradient(180deg,#fff,#FFF6E8);min-height:130px}
 .ordre-c .sc{font-size:clamp(2.2rem,10vw,3.4rem);display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+/* Verset en désordre : liste illustrée, aide après 2 erreurs */
+.mot.indice{animation:indiceMot 1.1s ease-in-out infinite;box-shadow:0 0 0 4px #FFD66B,0 4px 0 rgba(0,0,0,.12)}
+@keyframes indiceMot{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.liste-versets{gap:10px}
+.ligne-verset{justify-content:flex-start!important;gap:14px;text-align:left;padding:10px 14px!important;min-height:72px}
+.lv-em{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.8rem;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.lv-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.lv-t b{font-size:1.02rem;line-height:1.2}
+.lv-t small{font-size:.82rem;color:var(--muted);font-weight:800}
+.lv-ok{flex:none;font-size:1.3rem}
+.relie-son{font-size:.8em;opacity:.55;margin-right:6px}
 /* Choix du niveau : cartes */
 .choix.niveaux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,40vw),1fr));gap:14px;width:100%;max-width:640px}
 .choix.niveaux .btn{position:relative;flex-direction:column;justify-content:center;gap:6px;min-height:124px;padding:16px 10px;border-radius:24px;background:linear-gradient(180deg,#fff,#FFF6E8)}
@@ -1169,7 +1180,10 @@ function jeuPuzzle() {
     zone.innerHTML = "";
     zone.append(h("div", { class: "corps", style: "justify-content:flex-start" },
       h("div", { class: "texte center" }, "Quel verset veux-tu reconstruire ?"),
-      h("div", { class: "choix" }, dispo.map(x => h("button", { class: "btn blanc large", onclick: () => partie(x) }, x.emoji, " ", x.verset.ref, p.versets[x.id] ? " ✅" : ""))),
+      h("div", { class: "choix liste-versets" }, dispo.map(x => h("button", { class: "btn blanc large ligne-verset", "aria-label": x.titre + ", " + x.verset.ref + (p.versets[x.id] ? ", déjà réussi" : ""), onclick: () => partie(x) },
+        h("span", { class: "lv-em", style: `background:${grad(x.ciel)}` }, x.emoji),
+        h("span", { class: "lv-t" }, h("b", {}, x.titre), h("small", {}, x.verset.ref)),
+        p.versets[x.id] ? h("span", { class: "lv-ok", "aria-hidden": "true" }, "⭐") : null))),
       premium() ? null : h("button", { class: "btn violet", onclick: verrouille }, "🔒 Plus de versets")));
   }
   function partie(x) {
@@ -1177,17 +1191,18 @@ function jeuPuzzle() {
     const mots = x.verset.texte.split(/\s+/);
     const taille = Math.ceil(mots.length / 8);
     const morceaux = []; for (let k = 0; k < mots.length; k += taille) morceaux.push(mots.slice(k, k + taille).join(" "));
-    let pos = 0, erreurs = 0;
+    let pos = 0, erreurs = 0, rates = 0;
     const cible = h("div", { class: "puzzle-zone", "aria-live": "polite" });
+    const aide = () => { tas.querySelectorAll(".mot").forEach(o => o.classList.toggle("indice", rates >= 2 && o.textContent === morceaux[pos])); };
     const tas = h("div", { class: "mots" });
     shuffle(morceaux.map((m, k) => ({ m, k }))).forEach(({ m, k }) => {
       const b = h("button", { class: "mot" }, m);
       b.onclick = () => {
         dire(m);
         if (morceaux[pos] === m) {
-          sfx.bon(); b.remove(); cible.append(h("span", { class: "mot place" }, m)); pos++;
+          sfx.bon(); b.remove(); cible.append(h("span", { class: "mot place" }, m)); pos++; rates = 0; aide();
           if (pos === morceaux.length) { if (!p.versets[x.id]) p.versets[x.id] = true; save(); apres(500, () => { dire(x.verset.texte); finJeu("puzzle", erreurs === 0 ? 3 : erreurs < 3 ? 2 : 1, () => partie(x)); }); }
-        } else { sfx.faux(); erreurs++; b.classList.add("secoue"); setTimeout(() => b.classList.remove("secoue"), 420); }
+        } else { sfx.faux(); erreurs++; rates++; b.classList.add("secoue"); setTimeout(() => b.classList.remove("secoue"), 420); aide(); }
       };
       tas.append(b);
     });
@@ -1196,6 +1211,7 @@ function jeuPuzzle() {
       h("div", { class: "texte center" }, x.emoji, " Touche les mots dans le bon ordre", h("br"), h("span", { class: "muted small" }, x.verset.ref)),
       h("button", { class: "btn blanc", onclick: () => dire(x.verset.texte, null, true) }, "🔊 Écouter le verset"),
       cible, tas));
+    dire("Écoute le verset, puis touche les mots dans le bon ordre. " + x.verset.texte);
   }
   choix();
 }
@@ -1334,7 +1350,7 @@ function jeuRelie() {
     const gauche = h("div", { class: "relie-col" }), droite = h("div", { class: "relie-col" });
     const fini = (a, b) => { a.classList.add("ok"); b.classList.add("ok"); a.disabled = b.disabled = true; };
     lot.forEach(x => {
-      const b = h("button", { class: "btn blanc relie-n" }, x.nom);
+      const b = h("button", { class: "btn blanc relie-n" }, h("span", { class: "relie-son", "aria-hidden": "true" }, "🔊"), x.nom);
       b.onclick = () => { zone.querySelectorAll(".relie-n").forEach(o => o.classList.remove("choisi")); b.classList.add("choisi"); choisi = x; sfx.tap(); dire(x.nom); };
       b.dataset.nom = x.nom; gauche.append(b);
     });
