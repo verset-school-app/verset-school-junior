@@ -311,6 +311,8 @@ a{color:var(--violet-d)}
 .filtre{margin:4px 0 14px;flex-wrap:wrap}
 .filtre button{flex:1 1 auto}
 .hasard{width:100%;margin:0 0 14px}
+.coeur-fav.pop{animation:popc .4s}
+@keyframes popc{50%{transform:scale(1.35)}}
 .pads{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:420px}
 .pad{aspect-ratio:1;border-radius:28px;background:#fff;font-size:clamp(3rem,14vw,4.5rem);box-shadow:0 8px 0 var(--c);border:5px solid var(--c);transition:transform .1s,background .1s}
 .pad.allume{background:var(--c);transform:scale(1.06)}
@@ -392,6 +394,18 @@ function normalise(x) {
 let S = normalise((() => { try { return JSON.parse(localStorage.getItem(CLE)); } catch { return null; } })());
 const save = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch {} };
 const P = () => S.profils.find(p => p.id === S.actif) || S.profils[0];
+// Histoires préférées (cœur dans le lecteur, filtre « ❤️ » dans la liste)
+const estFav = id => !!(P() && P().fav && P().fav[id]);
+function boutonCoeur(hist) {
+  const b = h("button", { class: "rond coeur-fav", "aria-label": "Mettre dans mes histoires préférées", "aria-pressed": String(estFav(hist.id)) }, estFav(hist.id) ? "❤️" : "🤍");
+  b.onclick = () => {
+    const p = P(); p.fav = p.fav || {};
+    if (p.fav[hist.id]) { delete p.fav[hist.id]; b.textContent = "🤍"; sfx.tap(); }
+    else { p.fav[hist.id] = 1; b.textContent = "❤️"; sfx.bravo(); toast("❤️ Dans tes histoires préférées"); b.classList.add("pop"); setTimeout(() => b.classList.remove("pop"), 400); }
+    b.setAttribute("aria-pressed", String(!!p.fav[hist.id])); save();
+  };
+  return b;
+}
 function nouveauProfil(nom, avatar) {
   const p = { id: Date.now().toString(36), nom: nom || "Petit lecteur", avatar, etoiles: 0, lus: {}, quiz: {}, versets: {}, jeux: {}, coloriages: {}, temps: { jour: today(), min: 0 }, totalMin: 0 };
   S.profils.push(p); if (S.profils.length === 1 || !S.actif) S.actif = p.id; save(); return p;
@@ -487,7 +501,7 @@ const pluriel = (n, un, plusieurs) => n + " " + (n > 1 ? (plusieurs || un + "s")
 // Espaces insécables fines avant ! ? : ; » et après « (évite un « ! » seul en début de ligne)
 const typo = t => t.replace(/ ([!?:;»])/g, "\u202F$1").replace(/« /g, "«\u202F");
 // Histoires enregistrées par le conteur (ElevenLabs). Les autres sont lues par la voix de l'appareil.
-const SANS_VOIX = ["jericho", "peche", "marthe", "babel", "jacob", "pentecote", "prison", "fournaise", "temple", "naaman", "veuve", "nehemie", "josias", "ethiopien", "emmaus"]; // à enregistrer à la recharge des crédits (14/01/2027)
+const SANS_VOIX = ["jericho", "peche", "marthe", "babel", "jacob", "pentecote", "prison", "fournaise", "temple", "naaman", "veuve", "nehemie", "josias", "ethiopien", "emmaus", "toit", "magdala"]; // à enregistrer à la recharge des crédits (14/01/2027)
 const VOIX_CONTEUR = window.HISTOIRES.map(x => x.id).filter(id => !SANS_VOIX.includes(id)); // les 25 histoires ont leur voix de conteur
 // Pages corrigées en attente d'un nouvel enregistrement (crédits ElevenLabs recharge le 14/01) : voix de l'appareil en attendant.
 // Index : 0 = titre et page 1, n = numéro de page (le verset = nombre de pages).
@@ -740,15 +754,16 @@ function vueHistoires() {
       h("button", { class: "btn blanc large", onclick: () => { sfx.tap(); ecranPrieres(); } }, "🙏 Prières"),
       h("button", { class: "btn large soir-btn", onclick: () => { sfx.tap(); choisirSoir(); } }, "🌙 Histoire du soir")),
     h("div", { class: "row between wrap" }, h("h2", {}, "📖 Choisis une histoire"), h("span", { class: "muted small" }, `${lus} / ${HIST.length} lues`)),
-    h("div", { class: "seg filtre", role: "group", "aria-label": "Trier les histoires" }, [["tout", "Toutes"], ["at", "📜 Ancien Testament"], ["nt", "✝️ Nouveau Testament"]].map(([k, t]) =>
+    h("div", { class: "seg filtre", role: "group", "aria-label": "Trier les histoires" }, [["tout", "Toutes"], ["at", "📜 Ancien Testament"], ["nt", "✝️ Nouveau Testament"]].concat(Object.keys(P().fav || {}).length || filtreH === "fav" ? [["fav", "❤️ Mes préférées"]] : []).map(([k, t]) =>
       h("button", { "aria-pressed": String(filtreH === k), onclick: () => { filtreH = k; sfx.tap(); const y = scrollY; rendre(); scrollTo(0, y); } }, t))),
-    h("button", { class: "btn blanc hasard", onclick: () => { sfx.tap(); const P0 = P(), dispo = HIST.filter(x => ouvert(x) && (filtreH === "tout" || testament(x) === filtreH)), pasLues = dispo.filter(x => !P0.lus[x.id]); const pool = pasLues.length ? pasLues : dispo; lireHistoire(pool[Math.floor(Math.random() * pool.length)]); } }, "🎲 Une histoire au hasard"),
-    h("div", { class: "grille" }, [...HIST].filter(x => filtreH === "tout" || testament(x) === filtreH).sort((a, b) => ouvert(b) - ouvert(a)).map(x => {
+    h("button", { class: "btn blanc hasard", onclick: () => { sfx.tap(); const P0 = P(), dispo = HIST.filter(x => ouvert(x) && (filtreH === "tout" || (filtreH === "fav" ? estFav(x.id) : testament(x) === filtreH))), pasLues = dispo.filter(x => !P0.lus[x.id]); const pool = pasLues.length ? pasLues : dispo; if (!pool.length) return toast("Aucune histoire ici pour l'instant"); lireHistoire(pool[Math.floor(Math.random() * pool.length)]); } }, "🎲 Une histoire au hasard"),
+    h("div", { class: "grille" }, [...HIST].filter(x => filtreH === "tout" || (filtreH === "fav" ? estFav(x.id) : testament(x) === filtreH)).sort((a, b) => ouvert(b) - ouvert(a)).map(x => {
       const ok = ouvert(x);
       return h("button", { class: "tuile" + (ok ? "" : " verrou"), style: `background:${grad(x.ciel)}`, "aria-label": x.titre + (ok ? "" : ", verrouillée"), onclick: () => ok ? lireHistoire(x) : verrouille() },
         h("span", { class: "em" }, x.emoji), h("span", { class: "t" }, x.titre),
         !ok ? h("span", { class: "badge" }, "🔒") : p.lus[x.id] ? h("span", { class: "badge" }, p.quiz[x.id] === 3 ? "🌟" : "✅") : null);
-    }))
+    })),
+    filtreH === "fav" && !HIST.some(x => estFav(x.id)) ? h("p", { class: "muted center" }, "Touche le cœur 🤍 en haut d'une histoire pour la garder ici !") : null
   ];
 }
 
@@ -826,7 +841,7 @@ function lireHistoire(hist, soir = false) {
   const bas = h("div", { class: "bas" });
   let fx = h("div", { class: "fx" });
   lect.append(fx, h("div", { class: "haut" }, h("button", { class: "rond", "aria-label": "Fermer", onclick: () => fermerCouche() }, "✖"), progres,
-    h("button", { class: "rond", "aria-label": "Écouter", onclick: () => { sfx.tap(); lireAVoix(); } }, "🔊")), corps, bas);
+    boutonCoeur(hist), h("button", { class: "rond", "aria-label": "Écouter", onclick: () => { sfx.tap(); lireAVoix(); } }, "🔊")), corps, bas);
 
   let texteCourant = "", fichier = null;
   // Le soir, les pages tournent toutes seules quand le conteur a fini (2 secondes de calme entre deux pages).

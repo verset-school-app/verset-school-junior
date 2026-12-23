@@ -21,3 +21,5 @@ Relevés lors de la relecture du 23/12/2026 (textes vérifiés sur la Segond 191
 17. **Josias** (2 Rois 22 et 23) : le verset choisi n'est pas tiré du récit mais du Psaume 119:105 (« Ta parole est une lampe à mes pieds »), en lien avec le livre retrouvé. À valider.
 18. **Philippe et le voyageur d'Éthiopie** (Actes 8:26-39) : le mot « eunuque » est remplacé par « un grand ministre de la reine d'Éthiopie » pour les enfants ; le baptême est raconté sans la phrase du verset 37 (absente de certains manuscrits). À valider.
 19. **Sur le chemin d'Emmaüs** (Luc 24:13-35) : verset Luc 24:34 coupé (« Le Seigneur est réellement ressuscité »). À relire.
+20. **Quatre amis et un toit** (Marc 2:1-12) : la discussion avec les scribes sur le pardon des péchés n'est pas racontée (trop abstraite pour 3-9 ans) ; le pardon reste dans le récit et le verset. À valider.
+21. **Marie au jardin du tombeau** (Jean 20:1-18) : « Ne me touche pas… » (v. 17) n'est pas raconté. À relire.

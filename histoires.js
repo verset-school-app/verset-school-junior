@@ -744,6 +744,46 @@ window.HISTOIRES = [
     { q: "Quand ont-ils reconnu Jésus ?", choix: ["Quand il a rompu le pain", "Quand il a chanté", "Quand il a crié leur nom"], bon: 0 },
     { q: "Qu'ont-ils fait ensuite ?", choix: ["Ils ont couru à Jérusalem", "Ils sont allés dormir", "Ils sont partis en bateau"], bon: 0 }
   ]
+},
+{
+  id: "toit", titre: "Quatre amis et un toit", emoji: "🏠", ref: "Marc 2:1-12", gratuit: false,
+  ciel: ["#0E7490", "#A5F3FC"],
+  pages: [
+    { scene: "🏠 👥👥👥 👥👥", anim: "soleil", son: ["", "pas"], texte: "Jésus était dans une maison, à Capernaüm. Il y avait tellement de monde que plus personne ne pouvait entrer, même pas devant la porte !" },
+    { scene: "🧑‍🤝‍🧑 🛏️ 🧑‍🤝‍🧑", anim: "vent", son: ["", "pas"], texte: "Quatre hommes sont arrivés. Ils portaient un ami couché sur un lit : il était paralysé, ses jambes ne pouvaient pas marcher." },
+    { scene: "😟 🚪 👥👥👥", anim: "nuit", son: ["", "chut"], texte: "Mais impossible d'approcher de Jésus, à cause de la foule ! Les quatre amis n'ont pas abandonné : ils avaient une idée." },
+    { scene: "🧗 🏠 🔨 🕳️", anim: "eclat", son: ["", "toc"], texte: "Ils sont montés sur le toit de la maison, ils ont fait une ouverture… et ils ont descendu leur ami sur son lit, juste devant Jésus !" },
+    { scene: "😊 💛 🛏️", anim: "coeurs", son: ["", "harpe"], texte: "Jésus, voyant leur foi, a dit au paralysé : « Mon enfant, tes péchés sont pardonnés. »" },
+    { scene: "🗣️ 🛏️ ➡️ 🚶", anim: "eclat", son: ["", "magie"], texte: "Puis Jésus a ajouté : « Lève-toi, prends ton lit, et va dans ta maison. » À l'instant, l'homme s'est levé et il a pris son lit !" },
+    { scene: "🚶 🛏️ 🎉 🙌", anim: "fete", son: ["", "hourra"], texte: "Il est sorti devant tout le monde. Les gens étaient étonnés et ils louaient Dieu : « Nous n'avons jamais rien vu de pareil ! »" }
+  ],
+  verset: { ref: "Marc 2:5", texte: "Jésus, voyant leur foi, dit au paralytique: Mon enfant, tes péchés sont pardonnés." },
+  famille: "Les quatre amis ont tout fait pour amener leur ami à Jésus. Comment peux-tu aider un ami ? Pour qui aimerais-tu prier ce soir ?",
+  quiz: [
+    { q: "Combien d'amis portaient le lit ?", choix: ["Quatre", "Deux", "Dix"], bon: 0 },
+    { q: "Par où sont-ils passés pour arriver jusqu'à Jésus ?", choix: ["Par le toit", "Par la fenêtre", "Par la cave"], bon: 0 },
+    { q: "Qu'a fait l'homme à la fin ?", choix: ["Il s'est levé et a pris son lit", "Il s'est endormi", "Il est resté couché"], bon: 0 }
+  ]
+},
+{
+  id: "magdala", titre: "Marie au jardin du tombeau", emoji: "🌷", ref: "Jean 20:1-18", gratuit: false,
+  ciel: ["#BE185D", "#FBCFE8"],
+  pages: [
+    { scene: "🌑 🚶‍♀️ 🪨", anim: "nuit", son: ["", "pas"], texte: "Le premier jour de la semaine, très tôt le matin, quand il faisait encore sombre, Marie de Magdala est allée au tombeau de Jésus. La pierre avait été enlevée !" },
+    { scene: "🏃‍♀️ 🏃 🏃", anim: "vent", son: ["", "pas"], texte: "Elle a couru prévenir Pierre et un autre disciple. Ils sont venus en courant, ils ont vu le tombeau vide, puis ils sont rentrés chez eux." },
+    { scene: "🚶‍♀️ 😢 🪨", anim: "nuit", son: ["", "chut"], texte: "Marie est restée dehors, près du tombeau, et elle pleurait. Elle s'est penchée pour regarder à l'intérieur." },
+    { scene: "😇 🤍 😇", anim: "eclat", son: ["", "magie"], texte: "Elle a vu deux anges vêtus de blanc. « Pourquoi pleures-tu ? » lui ont-ils demandé. « On a enlevé mon Seigneur, et je ne sais pas où on l'a mis. »" },
+    { scene: "🌷 🧍 🚶‍♀️", anim: "soleil", son: ["", "harpe"], texte: "Elle s'est retournée et elle a vu Jésus, debout. Mais elle ne savait pas que c'était lui : elle pensait que c'était le jardinier !" },
+    { scene: "🗣️ 💛 😮", anim: "coeurs", son: ["", "cloche"], texte: "Alors Jésus lui a dit : « Marie ! » Elle a reconnu sa voix tout de suite. « Rabbouni ! » ce qui veut dire « Maître ! »" },
+    { scene: "🏃‍♀️ 📣 🎉", anim: "fete", son: ["", "hourra"], texte: "Marie a couru annoncer la grande nouvelle aux disciples : « J'ai vu le Seigneur ! »" }
+  ],
+  verset: { ref: "Jean 20:16", texte: "Jésus lui dit: Marie! Elle se retourna, et lui dit en hébreu: Rabbouni! C'est-à-dire, Maître!" },
+  famille: "Marie a reconnu Jésus quand il l'a appelée par son prénom. Jésus connaît ton prénom à toi aussi ! Qu'aimerais-tu lui dire ?",
+  quiz: [
+    { q: "Qui Marie croyait-elle voir dans le jardin ?", choix: ["Le jardinier", "Un soldat", "Un berger"], bon: 0 },
+    { q: "Comment Marie a-t-elle reconnu Jésus ?", choix: ["Il l'a appelée par son prénom", "Il lui a donné une fleur", "Il a chanté"], bon: 0 },
+    { q: "Qu'a dit Marie aux disciples ?", choix: ["« J'ai vu le Seigneur ! »", "« Je suis fatiguée »", "« Le tombeau est fermé »"], bon: 0 }
+  ]
 }
 ];
 

@@ -11,11 +11,11 @@ Un tour d'amélioration toutes les heures (depuis le 23/12 à 11 h 45 UTC, avant
 - [ ] À tester sur un vrai iPhone : lecture automatique du conteur
 
 ## À faire – enrichissement
-- [ ] Nouvelles histoires possibles (fidèles à la Bible, verset vérifié) : Élisée et la Sunamite, Lydie, Timothée, Abigaïl, la guérison du paralytique (le toit), Marie de Magdala au tombeau
+- [ ] Nouvelles histoires possibles (fidèles à la Bible, verset vérifié) : Élisée et la Sunamite, Lydie, Timothée, Abigaïl
 
 ## Attend la recharge ElevenLabs (14/01/2027) ou des crédits en plus
 - [ ] Réenregistrer les 27 passages corrigés (liste `A_REENREGISTRER` dans index.html, texte prêt dans `outils/a_reenregistrer.txt`, ordre dans `outils/a_reenregistrer_ordre.json`) puis vider la liste
-- [ ] Voix des nouvelles histoires : jericho, peche, marthe, babel, jacob, pentecote, prison, fournaise, temple, naaman, veuve, nehemie, josias, ethiopien, emmaus (liste `SANS_VOIX` dans index.html ; d'ici là : voix de l'appareil)
+- [ ] Voix des nouvelles histoires : jericho, peche, marthe, babel, jacob, pentecote, prison, fournaise, temple, naaman, veuve, nehemie, josias, ethiopien, emmaus, toit, magdala (liste `SANS_VOIX` dans index.html ; d'ici là : voix de l'appareil)
 
 ## Attend le propriétaire
 - [ ] Liens de paiement, `demo: false`, `modeCreateur: false`
@@ -23,6 +23,7 @@ Un tour d'amélioration toutes les heures (depuis le 23/12 à 11 h 45 UTC, avant
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Tour 13 : 2 nouvelles histoires Premium (Quatre amis et un toit, Marie au jardin du tombeau), versets vérifiés (Marc 2:5, Jean 20:16), 42 histoires ; histoires préférées : cœur 🤍/❤️ dans le lecteur et filtre « ❤️ Mes préférées » (affiché dès qu'il y a un favori)
 - Tour 12 : 2 nouvelles histoires Premium (Philippe et le voyageur d'Éthiopie, Sur le chemin d'Emmaüs), versets vérifiés (Actes 8:35, Luc 24:34), 40 histoires ; bouton « 🎲 Une histoire au hasard » (parmi les histoires ouvertes pas encore lues, selon le filtre)
 - Tour 11 (suite) : 20 corrections de l'audit qualité — bouton retour Android (ferme la fenêtre ouverte au lieu de quitter l'appli, revient à Histoires depuis un autre onglet), histoire du soir (plus de page sautée, s'arrête écran éteint, ne se bloque plus si la voix échoue, bouton « Suite » au lieu de « Le quiz »), pause de temps d'écran (ferme l'histoire/le jeu, bloque vraiment l'écran derrière), sons hors connexion sur iPhone/iPad (réponses par morceaux), copie hors ligne servie si le serveur répond en erreur, onglets et boutons plus grands au doigt, filtre qui garde la position, série de jours périmée masquée, intro + lien de licence, fenêtres de code fermées trop tôt, étoiles des jeux limitées à 3 parties par jeu et par jour, Noé retiré de « Qui va avec quoi ? » (l'exemple donnait la réponse), médaille « As des jeux » possible en gratuit
 - [ ] Au réenregistrement des voix : passer AUDIO à vs-junior-audio-2 dans sw.js
