@@ -19,3 +19,5 @@ Relevés lors de la relecture du 23/12/2026 (textes vérifiés sur la Segond 191
 15. **Naaman** (2 Rois 5:1-15, verset 5:15 coupé) et **Les deux petites pièces** (Marc 12:41-44, verset 12:43 coupé ; application « pour Dieu, ce qui compte, c'est le cœur avec lequel on donne »). À relire.
 16. **Néhémie** (Néhémie 1, 2, 4, 6 et 8 ; verset 8:10 coupé, dit lors de la fête après la reconstruction). À relire.
 17. **Josias** (2 Rois 22 et 23) : le verset choisi n'est pas tiré du récit mais du Psaume 119:105 (« Ta parole est une lampe à mes pieds »), en lien avec le livre retrouvé. À valider.
+18. **Philippe et le voyageur d'Éthiopie** (Actes 8:26-39) : le mot « eunuque » est remplacé par « un grand ministre de la reine d'Éthiopie » pour les enfants ; le baptême est raconté sans la phrase du verset 37 (absente de certains manuscrits). À valider.
+19. **Sur le chemin d'Emmaüs** (Luc 24:13-35) : verset Luc 24:34 coupé (« Le Seigneur est réellement ressuscité »). À relire.

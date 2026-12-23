@@ -704,6 +704,46 @@ window.HISTOIRES = [
     { q: "Qu'a-t-on trouvé dans le Temple ?", choix: ["Le livre de la loi", "Un trésor en or", "Une couronne"], bon: 0 },
     { q: "Qu'a fait Josias avec le livre ?", choix: ["Il l'a lu à tout le peuple", "Il l'a caché", "Il l'a vendu"], bon: 0 }
   ]
+},
+{
+  id: "ethiopien", titre: "Philippe et le voyageur d'Éthiopie", emoji: "🛞", ref: "Actes 8:26-39", gratuit: false,
+  ciel: ["#B45309", "#FDE68A"],
+  pages: [
+    { scene: "😇 🗣️ 🚶", anim: "eclat", son: ["", "magie"], texte: "Un ange du Seigneur a dit à Philippe : « Lève-toi, et va sur le chemin qui descend de Jérusalem à Gaza, dans le désert. » Philippe s'est levé, et il est parti." },
+    { scene: "🏜️ 🛞 🐴 📜", anim: "soleil", son: ["", "pas"], texte: "Sur ce chemin, un grand ministre de la reine d'Éthiopie rentrait chez lui. Assis sur son char, il lisait un livre du prophète Ésaïe." },
+    { scene: "🏃 🛞 ❓", anim: "vent", son: ["", "pas"], texte: "L'Esprit a dit à Philippe : « Approche-toi de ce char. » Philippe a couru et lui a demandé : « Comprends-tu ce que tu lis ? »" },
+    { scene: "🤷 📜 🤝", anim: "coeurs", son: ["", "pop"], texte: "« Comment le pourrais-je, si quelqu'un ne me guide ? » a répondu le voyageur. Et il a invité Philippe à monter s'asseoir à côté de lui." },
+    { scene: "📜 🐑 ✝️", anim: "eclat", son: ["", "harpe"], texte: "Le livre parlait d'un agneau qui ne se défend pas. Alors Philippe lui a annoncé la bonne nouvelle de Jésus." },
+    { scene: "💧 🙌 😊", anim: "bulles", son: ["", "splash"], texte: "Plus loin, ils ont vu de l'eau. « Voici de l'eau ! » a dit le voyageur. Il a fait arrêter le char, et Philippe l'a baptisé." },
+    { scene: "🛞 😄 🌅", anim: "fete", son: ["", "hourra"], texte: "Puis Philippe a disparu, emmené par l'Esprit du Seigneur. Et le voyageur a continué sa route, tout joyeux !" }
+  ],
+  verset: { ref: "Actes 8:35", texte: "Alors Philippe, ouvrant la bouche et commençant par ce passage, lui annonça la bonne nouvelle de Jésus." },
+  famille: "Le voyageur ne comprenait pas tout seul, et Philippe l'a aidé. Qui t'aide à comprendre la Bible ? Toi, à qui pourrais-tu raconter une histoire de Jésus ?",
+  quiz: [
+    { q: "Que lisait le voyageur sur son char ?", choix: ["Un livre du prophète Ésaïe", "Une carte du désert", "Une lettre de la reine"], bon: 0 },
+    { q: "Qu'a demandé Philippe au voyageur ?", choix: ["« Comprends-tu ce que tu lis ? »", "« Où vas-tu ? »", "« Tu as faim ? »"], bon: 0 },
+    { q: "Comment était le voyageur à la fin ?", choix: ["Tout joyeux", "Fâché", "Perdu"], bon: 0 }
+  ]
+},
+{
+  id: "emmaus", titre: "Sur le chemin d'Emmaüs", emoji: "🍞", ref: "Luc 24:13-35", gratuit: false,
+  ciel: ["#9A3412", "#FED7AA"],
+  pages: [
+    { scene: "🚶 🚶 😔 🛤️", anim: "nuit", son: ["", "pas"], texte: "Trois jours après la mort de Jésus, deux de ses disciples marchaient vers un village nommé Emmaüs. Ils étaient tout tristes." },
+    { scene: "🚶 🚶 🚶 ❓", anim: "vent", son: ["", "pas"], texte: "Jésus s'est approché et a marché avec eux. Mais leurs yeux étaient empêchés de le reconnaître ! « De quoi parlez-vous ? » leur a-t-il demandé." },
+    { scene: "😢 ✝️ 👩‍👩‍👧 😇", anim: "nuit", son: ["", "chut"], texte: "L'un d'eux, Cléopas, a raconté : « Jésus est mort. Et ce matin, des femmes sont allées au tombeau : des anges leur ont dit qu'il est vivant ! »" },
+    { scene: "📜 🚶 🔥", anim: "eclat", son: ["", "harpe"], texte: "Alors, en chemin, Jésus leur a expliqué tout ce que les Écritures disaient de lui, en commençant par Moïse et tous les prophètes." },
+    { scene: "🏠 🌇 🙏", anim: "soleil", son: ["", "toc"], texte: "Le soir arrivait. « Reste avec nous ! » lui ont-ils dit. Et Jésus est entré dans la maison pour rester avec eux." },
+    { scene: "🍞 🙏 👀 ✨", anim: "eclat", son: ["", "magie"], texte: "À table, Jésus a pris le pain, il a remercié Dieu, il l'a rompu et le leur a donné. Alors leurs yeux se sont ouverts : c'était Jésus ! Puis il a disparu." },
+    { scene: "🏃 🏃 🌙 🎉", anim: "fete", son: ["", "hourra"], texte: "Tout de suite, ils ont couru jusqu'à Jérusalem. Les autres disciples leur ont dit : « Le Seigneur est réellement ressuscité ! »" }
+  ],
+  verset: { ref: "Luc 24:34", texte: "Le Seigneur est réellement ressuscité" },
+  famille: "Les disciples ne savaient pas que Jésus marchait à côté d'eux. Jésus est vivant : à quel moment de ta journée aimerais-tu lui parler ?",
+  quiz: [
+    { q: "Comment étaient les deux disciples au début ?", choix: ["Tout tristes", "Très contents", "Fatigués de courir"], bon: 0 },
+    { q: "Quand ont-ils reconnu Jésus ?", choix: ["Quand il a rompu le pain", "Quand il a chanté", "Quand il a crié leur nom"], bon: 0 },
+    { q: "Qu'ont-ils fait ensuite ?", choix: ["Ils ont couru à Jérusalem", "Ils sont allés dormir", "Ils sont partis en bateau"], bon: 0 }
+  ]
 }
 ];
 
