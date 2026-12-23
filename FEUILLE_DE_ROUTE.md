@@ -10,7 +10,15 @@ Un tour d'amélioration toutes les heures (depuis le 23/12 à 11 h 45 UTC, avant
 ## À faire – qualité (reste des audits)
 - [ ] À tester sur un vrai iPhone : lecture automatique du conteur
 
-## À faire – enrichissement
+## Consigne du propriétaire (23/12, 18 h UTC)
+Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
+
+## À faire – qualité de l'existant
+- [ ] Finition visuelle écran par écran (accueil, lecteur d'histoire, quiz, jeux, trésors, parents) : cohérence avec la nouvelle ouverture
+- [ ] Jeux : confort, difficulté progressive, retours visuels et sonores plus soignés
+- [ ] Relecture complète des 42 textes (ton, orthographe, fidélité)
+
+## En pause – enrichissement
 - [ ] Nouvelles histoires possibles (fidèles à la Bible, verset vérifié) : Élisée et la Sunamite, Lydie, Timothée, Abigaïl
 
 ## Attend la recharge ElevenLabs (14/01/2027) ou des crédits en plus
@@ -23,6 +31,7 @@ Un tour d'amélioration toutes les heures (depuis le 23/12 à 11 h 45 UTC, avant
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Ouverture refaite : « le livre magique se réveille » (nuit étoilée, l'enfant touche le livre ou il s'ouvre seul, lever du jour, arc-en-ciel dessiné bande par bande avec notes de harpe, la colombe s'envole et se pose, les lettres montent du livre en étincelles sur une mélodie de boîte à musique, ruban « Junior » arc-en-ciel ; toucher le ciel fait naître une étoile qui chante), 10 à 11 s, portrait, paysage et tablette
 - Tour 13 : 2 nouvelles histoires Premium (Quatre amis et un toit, Marie au jardin du tombeau), versets vérifiés (Marc 2:5, Jean 20:16), 42 histoires ; histoires préférées : cœur 🤍/❤️ dans le lecteur et filtre « ❤️ Mes préférées » (affiché dès qu'il y a un favori)
 - Tour 12 : 2 nouvelles histoires Premium (Philippe et le voyageur d'Éthiopie, Sur le chemin d'Emmaüs), versets vérifiés (Actes 8:35, Luc 24:34), 40 histoires ; bouton « 🎲 Une histoire au hasard » (parmi les histoires ouvertes pas encore lues, selon le filtre)
 - Tour 11 (suite) : 20 corrections de l'audit qualité — bouton retour Android (ferme la fenêtre ouverte au lieu de quitter l'appli, revient à Histoires depuis un autre onglet), histoire du soir (plus de page sautée, s'arrête écran éteint, ne se bloque plus si la voix échoue, bouton « Suite » au lieu de « Le quiz »), pause de temps d'écran (ferme l'histoire/le jeu, bloque vraiment l'écran derrière), sons hors connexion sur iPhone/iPad (réponses par morceaux), copie hors ligne servie si le serveur répond en erreur, onglets et boutons plus grands au doigt, filtre qui garde la position, série de jours périmée masquée, intro + lien de licence, fenêtres de code fermées trop tôt, étoiles des jeux limitées à 3 parties par jeu et par jour, Noé retiré de « Qui va avec quoi ? » (l'exemple donnait la réponse), médaille « As des jeux » possible en gratuit

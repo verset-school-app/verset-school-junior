@@ -219,24 +219,55 @@ a{color:var(--violet-d)}
 .scene span.hop{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes hop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-40px) scale(1.2,.9) rotate(-10deg)}70%{transform:translateY(0) scale(.9,1.15)}100%{transform:none}}
 
-/* ===== Ouverture animée ===== */
-.intro{position:fixed;inset:0;z-index:90;overflow:hidden;background:linear-gradient(180deg,#5CC6FF,#BDEBFF 72%);--t:min(12.5vw,8.5vh,76px);transition:opacity .4s}
+/* ===== Ouverture animée : le livre magique ===== */
+.intro{position:fixed;inset:0;z-index:90;overflow:hidden;background:#1B1546;transition:opacity .6s;touch-action:manipulation;user-select:none;-webkit-user-select:none;--S:min(92vw,54vh,460px)}
 .intro.sort{opacity:0}
-.intro .colline{position:absolute;left:-15%;right:-15%;bottom:-6vh;height:22vh;background:linear-gradient(#6EDB7E,#2FAE55);border-radius:50% 50% 0 0}
-.intro .soleil{position:absolute;top:3vh;left:4vw;font-size:15vmin;animation:tourne 24s linear infinite}
-.intro .nuage{position:absolute;font-size:15vmin;animation:derive linear infinite}
-.titre-zone{position:absolute;z-index:2;left:0;right:0;top:calc(17vh + var(--safe-t));display:flex;flex-direction:column;align-items:center;gap:calc(var(--t)*.22)}
-.ligne{display:flex;gap:calc(var(--t)*.14)}
-.lettre{width:var(--t);height:var(--t);border-radius:24%;display:grid;place-items:center;font:900 calc(var(--t)*.66)/1 var(--font);color:#fff;box-shadow:0 calc(var(--t)*.1) 0 rgba(0,0,0,.22),inset 0 calc(var(--t)*-.09) 0 rgba(0,0,0,.14);text-shadow:0 calc(var(--t)*.05) 0 rgba(0,0,0,.25);visibility:hidden}
-.lettre.la,.vol,.tenue{visibility:visible}
-.ligne.grand .lettre{width:calc(var(--t)*1.15);height:calc(var(--t)*1.15);font-size:calc(var(--t)*.78)}
-.vol{position:absolute;left:0;top:0;z-index:4}
-.porteur{position:absolute;left:0;top:0;z-index:3;display:grid;place-items:end center;line-height:1}
-.porteur .bete{font-size:calc(var(--t)*1.1);display:block}
-.porteur .tenue{position:absolute;left:50%;bottom:78%;margin-left:calc(var(--t)*-.5);transform:rotate(-8deg)}
-.porteur .bulle{bottom:auto;top:-90%}
-.bulle{position:absolute;bottom:105%;left:50%;transform:translateX(-50%);background:#fff;color:var(--fg);border-radius:16px;padding:6px 12px;font-weight:900;font-size:clamp(.95rem,4.2vw,1.3rem);white-space:nowrap;box-shadow:0 4px 0 rgba(0,0,0,.15);animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
-.bulle::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
+.i2-ciel{position:absolute;inset:0}
+.i2-nuit{background:radial-gradient(120% 80% at 50% 100%,#4B2F8F 0%,#2A1E63 45%,#140F38 100%)}
+.i2-aube{background:linear-gradient(180deg,#6F5BD6 0%,#F59EB5 55%,#FFD3A1 100%);opacity:0}
+.i2-jour{background:linear-gradient(180deg,#4FB8F7 0%,#A8E0FF 60%,#DDF3FF 100%);opacity:0}
+.i2-etoiles{position:absolute;inset:0}
+.i2-etoiles i{position:absolute;border-radius:50%;background:#FFF6D8;box-shadow:0 0 6px 1px rgba(255,240,190,.8);animation:i2scint ease-in-out infinite alternate}
+@keyframes i2scint{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.1)}}
+.i2-lune{position:absolute;top:calc(6vh + var(--safe-t));right:7vw;width:min(18vw,15vh,110px);filter:drop-shadow(0 0 18px rgba(255,240,180,.55))}
+.i2-soleil{position:absolute;top:calc(3vh + var(--safe-t));left:5vw;width:min(20vw,12vh,120px);opacity:0;filter:drop-shadow(0 0 22px rgba(255,200,60,.6))}
+.i2-rayons{transform-origin:50px 50px;animation:tourne 30s linear infinite}
+.i2-nuage{position:absolute;--n:min(28vw,17vh,180px);width:var(--n);height:calc(var(--n)*.3);background:#fff;border-radius:999px;opacity:0;box-shadow:0 6px 0 rgba(120,170,220,.18);animation:i2nuage var(--d) ease-in-out infinite alternate}
+.i2-nuage::before,.i2-nuage::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.i2-nuage::before{width:46%;height:150%;left:16%;bottom:20%}
+.i2-nuage::after{width:34%;height:120%;left:50%;bottom:30%}
+.i2-nuage.petit{transform:scale(.7)}
+@keyframes i2nuage{to{margin-left:6vw}}
+.i2-collines{position:absolute;left:0;right:0;bottom:0;width:100%;height:24vh;filter:brightness(.42) saturate(.6)}
+.i2-scene{position:absolute;left:50%;bottom:calc(11vh + var(--safe-b));width:var(--S);height:calc(var(--S)*.78);transform:translateX(-50%)}
+.i2-arc{position:absolute;left:0;bottom:22%;width:100%;opacity:0}
+.i2-livre{position:absolute;left:12%;right:12%;bottom:0;height:46%;perspective:1400px;cursor:pointer;transform:translate(-25%,0)}
+.i2-ombre{position:absolute;left:4%;right:4%;bottom:-7%;height:14%;border-radius:50%;background:rgba(0,0,0,.18);filter:blur(3px)}
+.i2-page,.i2-face{position:absolute;top:0;bottom:0;width:50%;border-radius:6px 14px 14px 6px}
+.i2-page.droite{left:50%;background:linear-gradient(90deg,#EFE5D3,#FFFBF2 12%);box-shadow:inset -6px 0 0 #F1E6D2,0 6px 0 #D9C7A6}
+.i2-page svg,.i2-face svg{width:100%;height:100%}
+.i2-couv{position:absolute;left:50%;top:0;bottom:0;width:50%;transform-origin:0 50%;transform-style:preserve-3d}
+.i2-face{left:0;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.i2-face.avant{background:linear-gradient(135deg,#FF7A59,#E8453C);border:3px solid #FFC93C;box-shadow:inset 0 0 0 5px #C9362E,6px 6px 0 #B02A25;display:grid;place-items:center}
+.i2-embleme{color:#FFD54A;font-size:calc(var(--S)*.12);text-shadow:0 0 14px rgba(255,213,74,.9)}
+.i2-face.arriere{transform:rotateY(180deg);background:linear-gradient(270deg,#EFE5D3,#FFFBF2 12%);border-radius:14px 6px 6px 14px;box-shadow:inset 6px 0 0 #F1E6D2,0 6px 0 #D9C7A6}
+.i2-lumiere{position:absolute;left:50%;top:30%;width:calc(var(--S)*1.5);height:calc(var(--S)*1.5);border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,rgba(255,246,200,.95) 0,rgba(255,220,120,.55) 22%,transparent 60%),repeating-conic-gradient(from 0deg,rgba(255,236,160,.35) 0 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 68%);mask:radial-gradient(circle,#000 30%,transparent 68%)}
+.i2-colombe{position:absolute;left:30%;bottom:30%;width:40%;opacity:0;filter:drop-shadow(0 6px 6px rgba(0,0,0,.12));cursor:pointer}
+.i2-colombe svg{width:100%;height:auto}
+.i2-titre{position:absolute;z-index:3;left:0;right:0;top:calc(19vh + var(--safe-t));display:flex;flex-direction:column;align-items:center;gap:min(2.4vh,14px);pointer-events:none}
+.i2-mot{display:flex;font:900 clamp(30px,min(11vw,8.5vh),72px)/1.05 var(--font);letter-spacing:.01em}
+.i2-mot.vs{color:#fff;text-shadow:0 3px 0 rgba(43,33,71,.28),0 0 22px rgba(255,214,110,.55)}
+.i2-l{display:inline-block;opacity:0}
+.i2-l.on{opacity:1}
+.i2-l.esp{width:.32em}
+.i2-ruban{opacity:0;padding:.18em .9em .26em;border-radius:999px;background:linear-gradient(90deg,#FF5A5F,#FF9F1C,#F5B800,#22B573,#2FA8F5,#7B5CFF);box-shadow:0 5px 0 rgba(43,33,71,.25),inset 0 -5px 0 rgba(0,0,0,.12),inset 0 3px 0 rgba(255,255,255,.35);transform:rotate(-3deg)}
+.i2-ruban.on{opacity:1}
+.i2-ruban .i2-mot{font-size:clamp(24px,min(8.5vw,6.5vh),54px);color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.i2-ruban .i2-l{opacity:1}
+.i2-etincelle{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle,#fff 0,#FFE9A3 35%,rgba(255,200,80,0) 70%);box-shadow:0 0 16px 6px rgba(255,214,110,.75);z-index:4;pointer-events:none}
+.i2-touche{position:absolute;z-index:5;color:#FFE27A;font-size:34px;line-height:1;pointer-events:none;text-shadow:0 0 12px rgba(255,226,122,.95)}
+.i2-indice{position:absolute;z-index:3;left:0;right:0;bottom:calc(11vh + var(--S)*.78 + 10px + var(--safe-b));text-align:center;color:#FFF3C4;font-weight:900;font-size:1.1rem;opacity:0;text-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none}
+@media (orientation:landscape) and (max-height:600px){.intro{--S:min(54vw,60vh,420px)}.i2-titre{top:calc(5vh + var(--safe-t))}.i2-scene{bottom:calc(46px + var(--safe-b))}.i2-nuage.n1{top:30%!important;left:74%!important}.i2-indice{display:none}.intro .signature{font-size:.8rem;bottom:calc(8px + var(--safe-b))}}
 .signature{position:absolute;z-index:7;left:0;right:0;bottom:calc(14px + var(--safe-b));text-align:center;color:#fff;font-weight:900;font-size:1rem;letter-spacing:.04em;text-shadow:0 2px 0 rgba(0,0,0,.25);pointer-events:none}
 .passer{position:absolute;z-index:7;top:calc(12px + var(--safe-t));right:12px;background:rgba(255,255,255,.85);color:var(--fg);border-radius:99px;padding:10px 16px;font-weight:900}
 
@@ -1697,115 +1728,132 @@ function pause() {
   dire("C'est l'heure de faire une pause ! Tu as bien joué aujourd'hui.");
 }
 
-/* ============ Ouverture animée : les animaux construisent le nom de l'application ============ */
+/* ============ Ouverture animée : le livre magique se réveille ============ */
+// Nuit étoilée → l'enfant touche le livre (ou il s'ouvre seul) → le jour se lève, l'arc-en-ciel se dessine,
+// la colombe s'envole, les lettres montent du livre en étincelles sur une mélodie de boîte à musique.
+// Toucher le ciel fait naître une étoile qui joue une note.
 function intro(fin) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { fin(); return; }
   let stop = false;
   const I = h("div", { class: "intro", role: "dialog", "aria-label": "Bienvenue dans Verset School Junior" });
-  const fini = () => { if (stop) return; stop = true; tais(); I.classList.add("sort"); setTimeout(() => I.remove(), 450); fin(); };
-  const son = (k, ...a) => { if (!stop) SONS[k](...a); };
+  const fini = () => { if (stop) return; stop = true; tais(); I.classList.add("sort"); setTimeout(() => I.remove(), 650); fin(); };
   const att = ms => new Promise(r => setTimeout(r, ms));
   const anime = (el, kf, o) => el.animate(kf, Object.assign({ fill: "forwards" }, o)).finished.catch(() => {});
-  const COUL = { VERSET: ["#FF8A3D", "#FF6A3D"], SCHOOL: ["#8B6CFF", "#6A4BEF"] };
-  const ARC = ["#FF5A5F", "#FF9F1C", "#F5B800", "#22B573", "#2FA8F5", "#7B5CFF"];
-  const lignes = ["VERSET", "SCHOOL", "JUNIOR"].map(m => h("div", { class: "ligne" + (m === "JUNIOR" ? " grand" : "") }, [...m].map((l, k) => {
-    const c = COUL[m] || [ARC[k], ARC[k]];
-    return h("div", { class: "lettre", style: `background:linear-gradient(160deg,${c[0]},${c[1]})` }, l);
-  })));
-  I.append(h("div", { class: "soleil" }, "☀️"),
-    h("div", { class: "nuage", style: "top:10vh;animation-duration:40s;animation-delay:-8s" }, "☁️"),
-    h("div", { class: "nuage", style: "top:30vh;animation-duration:55s;animation-delay:-30s;font-size:11vmin;opacity:.85" }, "☁️"),
-    h("div", { class: "colline" }), h("div", { class: "titre-zone" }, lignes),
-    h("button", { class: "passer", onclick: fini }, "Passer ⏩"));
-  I.append(h("p", { class: "signature" }, "par Verset School"));
+  const ok = () => !stop;
+  // Sons doux : boîte à musique (fondamentale + harmonique), souffle d'ailes
+  const note = (f, v = 1) => { if (stop) return; try { ton(f, 1.1, { vol: .085 * v, att: .004 }); ton(f * 2, .55, { vol: .028 * v, att: .004 }); ton(f * 3, .25, { type: "triangle", vol: .012 * v }); } catch {} };
+  const souffle = () => { if (stop) return; try { [0, .16, .32].forEach(d => bruit(.12, { f: 900, type: "bandpass", q: .8, vol: .07, att: .03, delai: d })); } catch {} };
+  const GAMME = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760];
+  let iNote = 0; const noteSuivante = () => note(GAMME[iNote++ % GAMME.length]);
+
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = (html, attrs = {}) => { const s = document.createElementNS(ns, "svg"); for (const k in attrs) s.setAttribute(k, attrs[k]); s.innerHTML = html; return s; };
+  // Ciel : trois couches qui se fondent (nuit, aube, jour)
+  const nuit = h("div", { class: "i2-ciel i2-nuit" }), aube = h("div", { class: "i2-ciel i2-aube" }), jour = h("div", { class: "i2-ciel i2-jour" });
+  const etoiles = h("div", { class: "i2-etoiles" });
+  for (let k = 0; k < 46; k++) { const t = 2 + Math.random() * 3; etoiles.append(h("i", { style: `left:${Math.random() * 100}%;top:${Math.random() * 62}%;width:${t}px;height:${t}px;animation-delay:${-Math.random() * 3}s;animation-duration:${2 + Math.random() * 2.5}s` })); }
+  const lune = svg('<defs><radialGradient id="i2l" cx=".4" cy=".4"><stop offset="0" stop-color="#FFF8D6"/><stop offset="1" stop-color="#F6E7A8"/></radialGradient></defs><circle cx="50" cy="50" r="30" fill="url(#i2l)"/><circle cx="63" cy="42" r="27" fill="#2A1E63"/>', { class: "i2-lune", viewBox: "0 0 100 100" });
+  const soleil = svg('<g class="i2-rayons">' + Array.from({ length: 12 }, (_, k) => `<rect x="47" y="2" width="6" height="16" rx="3" fill="#FFC93C" transform="rotate(${k * 30} 50 50)"/>`).join("") + '</g><circle cx="50" cy="50" r="27" fill="#FFD54A" stroke="#FFB300" stroke-width="3"/><circle cx="41" cy="47" r="3.2" fill="#7A4A00"/><circle cx="59" cy="47" r="3.2" fill="#7A4A00"/><path d="M40 57 Q50 66 60 57" fill="none" stroke="#7A4A00" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="55" r="4" fill="#FF9E7A" opacity=".6"/><circle cx="65" cy="55" r="4" fill="#FF9E7A" opacity=".6"/>', { class: "i2-soleil", viewBox: "0 0 100 100" });
+  const nuages = [h("div", { class: "i2-nuage n1", style: "top:10%;left:52%;--d:46s" }), h("div", { class: "i2-nuage petit", style: "top:43%;left:2%;--d:60s" })];
+  const collines = svg('<path d="M0 70 Q120 20 260 55 T520 48 T800 60 V120 H0Z" fill="#7FD98B"/><path d="M0 88 Q160 50 330 80 T640 74 T800 82 V120 H0Z" fill="#3DBB60"/>', { class: "i2-collines", viewBox: "0 0 800 120", preserveAspectRatio: "none" });
+
+  // Le livre : pages, couverture en 3D (dos = page de gauche), lumière derrière
+  const lignes = y => [0, 1, 2, 3].map(k => `<rect x="14" y="${y + k * 11}" width="${k === 3 ? 44 : 70}" height="4" rx="2" fill="#E7DCCB"/>`).join("");
+  const pageD = h("div", { class: "i2-page droite" }); pageD.append(svg(lignes(22), { viewBox: "0 0 100 80" }));
+  const couv = h("div", { class: "i2-couv" },
+    h("div", { class: "i2-face avant" }, h("div", { class: "i2-embleme" }, "✦")),
+    h("div", { class: "i2-face arriere" }));
+  couv.lastChild.append(svg(lignes(22), { viewBox: "0 0 100 80" }));
+  const lumiere = h("div", { class: "i2-lumiere" });
+  const livre = h("div", { class: "i2-livre", role: "button", "aria-label": "Ouvrir le livre" }, lumiere, h("div", { class: "i2-ombre" }), pageD, couv);
+  const arc = svg(["#FF5A5F", "#FF9F1C", "#F5B800", "#22B573", "#2FA8F5", "#7B5CFF"].map((c, k) => `<path d="M${20 + k * 9} 150 A${130 - k * 9} ${130 - k * 9} 0 0 1 ${280 - k * 9} 150" fill="none" stroke="${c}" stroke-width="9.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join(""), { class: "i2-arc", viewBox: "0 0 300 155" });
+  const colombe = h("div", { class: "i2-colombe", html: MASCOTTE });
+  const scene = h("div", { class: "i2-scene" }, arc, livre, colombe);
+
+  // Le titre : lettres posées mais invisibles, « Junior » sur un ruban
+  const mot = (m, cls) => h("div", { class: "i2-mot " + cls }, [...m].map(l => h("span", { class: "i2-l" + (l === " " ? " esp" : "") }, l)));
+  const ruban = h("div", { class: "i2-ruban" }, mot("Junior", "jun"));
+  const titre = h("div", { class: "i2-titre", "aria-hidden": "true" }, mot("Verset School", "vs"), ruban);
+  const indice = h("p", { class: "i2-indice" }, "Touche le livre ✨");
+
+  I.append(nuit, aube, jour, etoiles, lune, soleil, ...nuages, collines, scene, titre, indice,
+    h("button", { class: "passer", onclick: e => { e.stopPropagation(); fini(); } }, "Passer ⏩"),
+    h("p", { class: "signature" }, "par Verset School"));
   document.body.append(I);
-  // Le son démarre tout de suite dans l'application installée ; dans un navigateur, au premier toucher.
-  addEventListener("pointerdown", () => { try { ctxAudio(); } catch {} }, { once: true });
+
+  // Toucher le ciel : une étoile naît et chante
+  let ouvrir; const ouvert = new Promise(r => ouvrir = r);
+  I.addEventListener("pointerdown", e => {
+    try { ctxAudio(); } catch {}
+    if (e.target.closest(".passer")) return;
+    if (e.target.closest(".i2-livre")) { ouvrir(); return; }
+    if (e.target.closest(".i2-colombe")) { souffle(); note(1567.98); anime(colombe, [{ transform: "translateY(0) rotate(0)" }, { transform: "translateY(-18%) rotate(-8deg)" }, { transform: "translateY(0) rotate(0)" }], { duration: 450, easing: "ease-out", fill: "none" }); return; }
+    const r = I.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const s = h("div", { class: "i2-touche", style: `left:${x}px;top:${y}px` }, "✦"); I.append(s);
+    noteSuivante();
+    anime(s, [{ transform: "translate(-50%,-50%) scale(.2) rotate(0)", opacity: 1 }, { transform: "translate(-50%,-50%) scale(1.3) rotate(90deg)", opacity: 1, offset: .35 }, { transform: "translate(-50%,-120%) scale(.6) rotate(180deg)", opacity: 0 }], { duration: 1100, easing: "ease-out" }).then(() => s.remove());
+  });
   requestAnimationFrame(() => jouer());
 
-  const tuiles = lignes.map(l => [...l.children]);
-  const ANIMAUX = ["🐑", "🦁", "🐘", "🦒", "🐻", "🐼", "🦊", "🐵", "🐸", "🐧", "🐨", "🐷", "🐮", "🐔", "🐶", "🐱", "🦓", "🐰"];
-  let nAnimal = 0;
-  const W = () => I.clientWidth, H = () => I.clientHeight;
-  const sol = () => H() - Math.max(H() * .07, 36);
-  const copie = (t, cls) => { const c = t.cloneNode(true), r = t.getBoundingClientRect(); c.className = "lettre " + cls; c.style.width = c.style.height = r.width + "px"; c.style.fontSize = getComputedStyle(t).fontSize; return c; };
-  const pose = (t, k) => { t.classList.add("la"); son("pop", k); anime(t, [{ transform: "scale(1.5,.5)" }, { transform: "scale(.85,1.2)" }, { transform: "scale(1)" }], { duration: 380, easing: "ease-out", fill: "none" }); };
-  const marche = (x0, x1, y, duree, saut = 14) => { const kf = []; for (let s = 0; s <= 10; s++) kf.push({ transform: `translate(${x0 + (x1 - x0) * s / 10}px,${y - (s % 2 ? saut : 0)}px)` }); return [kf, { duration: duree, easing: "linear" }]; };
-  // Un animal arrive avec une lettre sur la tête, la lance à sa place et repart
-  async function porter(t, k, { em = ANIMAUX[nAnimal++ % ANIMAUX.length], cote = k % 2 ? "droite" : "gauche", lent = false, bulle = null, merci = null } = {}) {
-    const r = t.getBoundingClientRect(), T = r.width, cw = T * 1.3;
-    const c = h("div", { class: "porteur", style: `width:${cw}px;height:${cw}px` }, h("span", { class: "bete" }, em));
-    const tenue = copie(t, "tenue"); tenue.style.marginLeft = -T / 2 + "px"; c.append(tenue);
-    if (bulle) c.append(h("span", { class: "bulle" }, bulle));
-    I.append(c);
-    const y = sol() - cw, x0 = cote === "gauche" ? -cw * 1.6 : W() + cw * .6, x1 = Math.min(Math.max(r.left + T / 2 - cw / 2, 4), W() - cw - 4);
-    await anime(c, ...marche(x0, x1, y, lent ? 1700 : 600, lent ? 4 : 14));
-    if (stop) return;
-    c.querySelector(".bulle")?.remove();
-    tenue.remove();
-    const v = copie(t, "vol"); I.append(v);
-    const sx = x1 + cw / 2 - T / 2, sy = y - T * .7;
-    son("boing");
-    await anime(v, [{ transform: `translate(${sx}px,${sy}px) rotate(-8deg)` }, { transform: `translate(${(sx + r.left) / 2}px,${Math.min(sy, r.top) - 70}px) rotate(200deg)` }, { transform: `translate(${r.left}px,${r.top}px) rotate(360deg)` }], { duration: 440, easing: "cubic-bezier(.3,.7,.5,1)" });
-    v.remove(); if (stop) return;
-    pose(t, k);
-    if (merci) c.append(h("span", { class: "bulle" }, merci));
-    await anime(c, [{ transform: `translate(${x1}px,${y}px)` }, { transform: `translate(${x1}px,${y - 40}px)` }, { transform: `translate(${x1}px,${y}px)` }], { duration: 320, easing: "ease-out" });
-    const x2 = cote === "gauche" ? W() + cw : -cw * 1.6;
-    await anime(c, ...marche(x1, x2, y, lent ? 1000 : 560));
-    c.remove();
-  }
-  // Le « O » arrive en roulant, poursuivi par un lapin
-  async function rouler(t, k, oups) {
-    const r = t.getBoundingClientRect(), T = r.width, y = sol() - T;
-    const o = copie(t, "vol"); I.append(o);
-    const lapin = h("div", { class: "porteur", style: `width:${T * 1.2}px;height:${T * 1.2}px` }, h("span", { class: "bete" }, "🐰")); I.append(lapin);
-    son("roule");
-    anime(lapin, ...marche(W() + T * 2.6, r.left + T * 1.4, sol() - T * 1.2, 900, 18));
-    await anime(o, [{ transform: `translate(${W() + T}px,${y}px) rotate(0)` }, { transform: `translate(${r.left}px,${y}px) rotate(-900deg)` }], { duration: 900, easing: "cubic-bezier(.2,.6,.4,1)" });
-    if (stop) return;
-    son("boing");
-    if (oups) {
-      await anime(o, [{ transform: `translate(${r.left}px,${y}px)` }, { transform: `translate(${r.left - 30}px,${r.top - 110}px) rotate(-200deg)` }, { transform: `translate(${r.left + 40}px,${r.top + 30}px) rotate(-330deg)` }], { duration: 550, easing: "ease-out" });
-      if (stop) return;
-      const b = h("span", { class: "bulle", style: `left:${r.left + T / 2}px;top:${r.top + T * 1.6}px;bottom:auto;transform:translateX(-50%)` }, "Oups !"); I.append(b); setTimeout(() => b.remove(), 900);
-      son("boing");
-      await anime(o, [{ transform: `translate(${r.left + 40}px,${r.top + 30}px) rotate(-330deg)` }, { transform: `translate(${r.left}px,${r.top}px) rotate(-360deg)` }], { duration: 300, easing: "ease-in-out" });
-    } else await anime(o, [{ transform: `translate(${r.left}px,${y}px)` }, { transform: `translate(${r.left}px,${r.top - 60}px) rotate(-200deg)` }, { transform: `translate(${r.left}px,${r.top}px) rotate(-360deg)` }], { duration: 460, easing: "ease-out" });
-    o.remove(); if (stop) return;
-    pose(t, k);
-    await anime(lapin, ...marche(r.left + T * 1.4, W() + T * 2, sol() - T * 1.2, 560, 20));
-    lapin.remove();
-  }
   async function jouer() {
     try { ctxAudio(); } catch {}
-    const [VERSET, SCHOOL, JUNIOR] = tuiles;
-    const en = [];
-    for (const [k, t] of VERSET.entries()) { en.push(porter(t, k)); await att(170); if (stop) return; }
-    await att(190);
-    for (const k of [0, 1, 2]) { en.push(porter(SCHOOL[k], 6 + k)); await att(170); }
-    en.push(rouler(SCHOOL[3], 9, true)); await att(400);
-    en.push(rouler(SCHOOL[4], 10, false)); await att(280);
-    en.push(porter(SCHOOL[5], 11, { cote: "gauche" }));
-    await att(420); if (stop) return;
-    for (const k of [0, 1, 2, 3, 4]) { en.push(porter(JUNIOR[k], 12 + k)); await att(170); }
-    await Promise.all(en); if (stop) return;
-    await porter(JUNIOR[5], 17, { em: "🐢", cote: "gauche", lent: true, bulle: "Attendez-moi !", merci: "Ouf !" });
-    if (stop) return;
-    // Le lapin saute sur le « I », qui vacille puis se redresse… et l'application s'ouvre
-    const T = JUNIOR[0].getBoundingClientRect().width, leI = JUNIOR[3], r0 = leI.getBoundingClientRect(), lw = T * 1.1;
-    const lapin = h("div", { class: "porteur", style: `width:${lw}px;height:${lw}px` }, h("span", { class: "bete" }, "🐰")); I.append(lapin);
-    const lx = r0.left + r0.width / 2 - lw / 2, ly = r0.top - lw * .9;
-    son("boing");
-    await anime(lapin, [{ transform: `translate(${W()}px,${sol() - lw}px)` }, { transform: `translate(${(W() + lx) / 2}px,${ly - 90}px)` }, { transform: `translate(${lx}px,${ly}px)` }], { duration: 650, easing: "ease-out" });
-    if (stop) return;
-    son("pop", 2);
-    anime(leI, [{ transform: "rotate(0)" }, { transform: "rotate(24deg) translateY(5px)" }, { transform: "rotate(-12deg)" }, { transform: "rotate(6deg)" }, { transform: "rotate(0)" }], { duration: 900, easing: "ease-out", fill: "none" });
-    lapin.append(h("span", { class: "bulle" }, "Hi hi !"));
-    await att(700); if (stop) return;
-    await anime(lapin, [{ transform: `translate(${lx}px,${ly}px)` }, { transform: `translate(${lx - 60}px,${ly - 80}px)` }, { transform: `translate(${-lw * 1.5}px,${sol() - lw}px)` }], { duration: 650, easing: "ease-in" });
-    lapin.remove();
-    await att(500);
+    anime(livre, [{ transform: "translate(-25%,0)" }, { transform: "translate(-25%,-4%)" }, { transform: "translate(-25%,0)" }], { duration: 2200, iterations: Infinity, easing: "ease-in-out", fill: "none" });
+    anime(indice, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: 600 });
+    await Promise.race([ouvert, att(2300)]); if (!ok()) return;
+    livre.getAnimations().forEach(a => a.cancel());
+    anime(indice, [{ opacity: 1 }, { opacity: 0 }], { duration: 250 });
+    // 1. Le livre s'ouvre, la lumière jaillit
+    try { SONS.magie(); } catch {}
+    anime(livre, [{ transform: "translate(-25%,0)" }, { transform: "translate(0,0)" }], { duration: 900, easing: "cubic-bezier(.3,.8,.3,1)" });
+    anime(couv, [{ transform: "rotateY(0deg)" }, { transform: "rotateY(-178deg)" }], { duration: 1100, easing: "cubic-bezier(.45,.05,.25,1)" });
+    anime(lumiere, [{ opacity: 0, transform: "translate(-50%,-50%) scale(.3) rotate(0)" }, { opacity: 1, transform: "translate(-50%,-50%) scale(1) rotate(25deg)" }], { duration: 1400, delay: 350, easing: "ease-out" });
+    // 2. Le jour se lève
+    anime(aube, [{ opacity: 0 }, { opacity: 1 }], { duration: 1200, delay: 200 });
+    anime(jour, [{ opacity: 0 }, { opacity: 1 }], { duration: 1600, delay: 1200 });
+    anime(etoiles, [{ opacity: 1 }, { opacity: 0 }], { duration: 1600, delay: 300 });
+    anime(lune, [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-30px)" }], { duration: 1400, delay: 200 });
+    anime(soleil, [{ transform: "translateY(60vh) scale(.8)", opacity: 0 }, { transform: "translateY(0) scale(1)", opacity: 1 }], { duration: 2200, delay: 500, easing: "cubic-bezier(.2,.7,.3,1)" });
+    anime(collines, [{ filter: "brightness(.42) saturate(.6)" }, { filter: "none" }], { duration: 2200, delay: 300 });
+    nuages.forEach((n, k) => anime(n, [{ opacity: 0, transform: "translateX(-20px)" }, { opacity: 1, transform: "none" }], { duration: 1200, delay: 1500 + k * 300 }));
+    await att(1000); if (!ok()) return;
+    // 3. L'arc-en-ciel se dessine, bande après bande
+    arc.style.opacity = 1;
+    [...arc.children].forEach((p, k) => { anime(p, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 900, delay: k * 110, easing: "cubic-bezier(.4,0,.2,1)" }); setTimeout(() => note(GAMME[k + 2], .7), k * 110); });
+    await att(900); if (!ok()) return;
+    // 4. La colombe s'envole du livre et se pose dessus
+    souffle();
+    await anime(colombe, [
+      { transform: "translate(0,40%) scale(.15) rotate(0)", opacity: 0 },
+      { transform: "translate(40%,-70%) scale(.8) rotate(-12deg)", opacity: 1, offset: .35 },
+      { transform: "translate(-45%,-95%) scale(.95) rotate(8deg)", offset: .7 },
+      { transform: "translate(0,0) scale(1) rotate(0)", opacity: 1 }], { duration: 1500, easing: "cubic-bezier(.4,0,.3,1)" });
+    if (!ok()) return;
+    note(1046.5, .8); note(1318.51, .5);
+    anime(colombe, [{ transform: "translateY(0)" }, { transform: "translateY(-5%)" }, { transform: "translateY(0)" }], { duration: 1600, iterations: Infinity, easing: "ease-in-out" });
+    // 5. Les lettres montent du livre en étincelles
+    const MELODIE = [659.25, 783.99, 880, 1046.5, 880, 783.99, 0, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98];
+    const lettres = [...titre.querySelectorAll(".vs .i2-l")];
+    const rL = livre.getBoundingClientRect(), rI = I.getBoundingClientRect();
+    const ox = rL.left + rL.width / 2 - rI.left, oy = rL.top + rL.height * .3 - rI.top;
+    for (const [k, l] of lettres.entries()) {
+      if (l.classList.contains("esp")) { await att(90); continue; }
+      const r = l.getBoundingClientRect(), tx = r.left + r.width / 2 - rI.left, ty = r.top + r.height / 2 - rI.top;
+      const e = h("div", { class: "i2-etincelle" }); I.append(e);
+      const mx = (ox + tx) / 2 + (k % 2 ? 40 : -40), my = Math.min(oy, ty) - 30;
+      anime(e, [{ transform: `translate(${ox}px,${oy}px) scale(.4)`, opacity: 0 }, { transform: `translate(${mx}px,${my}px) scale(1)`, opacity: 1, offset: .5 }, { transform: `translate(${tx}px,${ty}px) scale(.6)`, opacity: 1 }], { duration: 520, easing: "cubic-bezier(.3,.6,.4,1)" })
+        .then(() => { e.remove(); if (!ok()) return; l.classList.add("on"); note(MELODIE[k] || 1046.5); anime(l, [{ transform: "translateY(10px) scale(.4)", opacity: 0, filter: "blur(4px)" }, { transform: "translateY(-6px) scale(1.15)", opacity: 1, filter: "blur(0)", offset: .6 }, { transform: "none", opacity: 1, filter: "blur(0)" }], { duration: 420, easing: "ease-out" }); });
+      await att(150); if (!ok()) return;
+    }
+    await att(650); if (!ok()) return;
+    // 6. Le ruban « Junior » se déroule
+    ruban.classList.add("on");
+    await anime(ruban, [{ clipPath: "inset(0 50% 0 50% round 999px)", transform: "rotate(-3deg) scale(.9)" }, { clipPath: "inset(0 0 0 0 round 999px)", transform: "rotate(-3deg) scale(1.06)", offset: .75 }, { clipPath: "inset(0 0 0 0 round 999px)", transform: "rotate(-3deg) scale(1)" }], { duration: 650, easing: "cubic-bezier(.3,1.3,.5,1)" });
+    if (!ok()) return;
+    [1046.5, 1318.51, 1567.98, 2093].forEach((f, k) => setTimeout(() => note(f, .8), k * 70));
+    [...ruban.querySelectorAll(".i2-l")].forEach((l, k) => anime(l, [{ transform: "translateY(0)" }, { transform: "translateY(-30%)" }, { transform: "translateY(0)" }], { duration: 420, delay: k * 60, easing: "ease-out", fill: "none" }));
+    await att(1500); if (!ok()) return;
+    // 7. On entre dans le livre
+    anime(scene, [{ transform: "translateX(-50%) scale(1)" }, { transform: "translateX(-50%) scale(1.6) translateY(-8%)" }], { duration: 650, easing: "ease-in" });
     fini();
   }
 }
