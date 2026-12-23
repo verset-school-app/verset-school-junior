@@ -16,3 +16,4 @@ Relevés lors de la relecture du 23/12/2026 (textes vérifiés sur la Segond 191
 12. **Questions « Pour en parler en famille »** (30, une par histoire, dans `outils/famille.json` et `histoires.js`) : à relire.
 13. **Pentecôte et Paul et Silas** (tour 7) : Actes 1:8 (promesse faite aux apôtres, verset coupé après « mes témoins ») et Actes 16:31 (réponse au geôlier, dans son contexte). À relire.
 14. **Trois amis dans la fournaise** (Daniel 3, verset Daniel 3:17 coupé : la suite, « Sinon… » (3:18), est racontée dans l'histoire pour ne pas en faire une promesse automatique) et **Jésus à 12 ans au Temple** (Luc 2:41-52, verset Luc 2:52). À relire.
+15. **Naaman** (2 Rois 5:1-15, verset 5:15 coupé) et **Les deux petites pièces** (Marc 12:41-44, verset 12:43 coupé ; application « pour Dieu, ce qui compte, c'est le cœur avec lequel on donne »). À relire.

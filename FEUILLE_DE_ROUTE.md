@@ -8,17 +8,16 @@ Un tour d'amélioration toutes les heures (depuis le 23/12 à 11 h 45 UTC, avant
 - [x] Expérience enfants/parents : bloquants et importants corrigés (tour 2)
 
 ## À faire – qualité (reste des audits)
-- [ ] Changer d'enfant derrière le code parent quand une limite de temps est active (le temps est déjà compté pour tout l'appareil)
 - [ ] À tester sur un vrai iPhone : lecture automatique du conteur
 
 ## À faire – enrichissement
-- [ ] Nouvelles histoires (fidèles à la Bible, verset vérifié) : Néhémie, Naaman, Josias le jeune roi, le figuier / la veuve et ses deux pièces
+- [ ] Nouvelles histoires (fidèles à la Bible, verset vérifié) : Néhémie, Josias le jeune roi
 - [ ] Nouveaux jeux : rythme / chanson
 - [ ] Album : nouveaux autocollants liés aux nouvelles histoires
 
 ## Attend la recharge ElevenLabs (14/01/2027) ou des crédits en plus
 - [ ] Réenregistrer les 27 passages corrigés (liste `A_REENREGISTRER` dans index.html, texte prêt dans `outils/a_reenregistrer.txt`, ordre dans `outils/a_reenregistrer_ordre.json`) puis vider la liste
-- [ ] Voix des nouvelles histoires : jericho, peche, marthe, babel, jacob, pentecote, prison, fournaise, temple (liste `SANS_VOIX` dans index.html ; d'ici là : voix de l'appareil)
+- [ ] Voix des nouvelles histoires : jericho, peche, marthe, babel, jacob, pentecote, prison, fournaise, temple, naaman, veuve (liste `SANS_VOIX` dans index.html ; d'ici là : voix de l'appareil)
 
 ## Attend le propriétaire
 - [ ] Liens de paiement, `demo: false`, `modeCreateur: false`
@@ -26,6 +25,7 @@ Un tour d'amélioration toutes les heures (depuis le 23/12 à 11 h 45 UTC, avant
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Tour 9 : 2 nouvelles histoires Premium (Naaman et la petite servante, Les deux petites pièces), versets vérifiés (2 Rois 5:15, Marc 12:43) ; page 4 d'Esther raccourcie (bouton visible sur les plus petits téléphones : 0 écran bloquant sur 269, 5 tailles) ; écarté : code parent pour changer d'enfant (inutile, le temps d'écran est déjà compté pour l'appareil)
 - Tour 8 : 2 nouvelles histoires Premium (Trois amis dans la fournaise, Jésus à 12 ans au Temple), versets vérifiés (Daniel 3:17, Luc 2:52) ; nouveau jeu « Qui va avec quoi ? » (relier un personnage à l'objet de son histoire, 4 gratuit, 6 en Premium) ; jeux récents bien disposés en paysage
 - Tour 7 : 2 nouvelles histoires Premium (Le jour de la Pentecôte, Paul et Silas en prison), versets vérifiés (Actes 1:8, Actes 16:31), Paul dans « Qui suis-je ? », questions « en famille » ; ouverture rapide quand le réseau est lent (copie gardée après 3 s) ; page derrière les fenêtres rendue inerte (lecteur d'écran, clavier)
 - Tour 6 : « Pour en parler en famille » : une question par histoire (30, fichier `outils/famille.json`) à la fin du quiz ; espace parents : résumé des 7 derniers jours par enfant (temps par jour en barres, histoires lues, question à poser) ; boutons orange plus foncés pour mieux lire le texte blanc

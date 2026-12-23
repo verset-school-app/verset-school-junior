@@ -159,7 +159,7 @@ window.HISTOIRES = [
     { scene: "👧 👨 🏠", anim: "coeurs", son: ["COUCOU !", "coeur"], texte: "Esther était une jeune fille juive. Son cousin Mardochée s'occupait d'elle." },
     { scene: "👑 👸 ✨", anim: "eclat", son: ["TA-DAAA !", "magie"], texte: "Le roi de Perse a choisi Esther pour être sa reine. Elle vivait maintenant dans le palais." },
     { scene: "😈 📜 😢", anim: "nuit", son: ["GRRR !", "boum"], texte: "Mais un homme méchant, Haman, voulait faire du mal à tout le peuple juif." },
-    { scene: "👸 ⏳ 🚪", anim: "eclat", son: ["TOC TOC…", "toc"], texte: "Esther a eu peur, car on ne pouvait pas aller voir le roi sans être appelé. Elle a demandé à tout son peuple de jeûner avec elle, c'est-à-dire de ne pas manger, pendant trois jours. Puis elle y est allée quand même." },
+    { scene: "👸 ⏳ 🚪", anim: "eclat", son: ["TOC TOC…", "toc"], texte: "Esther avait peur : on ne pouvait pas aller voir le roi sans être appelé. Elle a demandé à son peuple de jeûner avec elle (ne pas manger) pendant trois jours. Puis elle y est allée quand même." },
     { scene: "👑 🤝 🎉", anim: "fete", son: ["HOURRA !", "hourra"], texte: "Le roi l'a bien accueillie. Esther lui a tout raconté, et son peuple a été sauvé ! Dieu s'est servi de son courage." }
   ],
   verset: { ref: "Josué 1:9", texte: "Ne t'effraie point et ne t'épouvante point, car l'Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras." },
@@ -627,6 +627,44 @@ window.HISTOIRES = [
     { q: "Quel âge avait Jésus ?", choix: ["Douze ans", "Trois ans", "Trente ans"], bon: 0 },
     { q: "Où Marie et Joseph l'ont-ils trouvé ?", choix: ["Dans le Temple", "Au marché", "Au bord du lac"], bon: 0 },
     { q: "Que faisait Jésus avec les maîtres ?", choix: ["Il les écoutait et posait des questions", "Il dormait", "Il jouait au ballon"], bon: 0 }
+  ]
+},
+{
+  id: "naaman", titre: "Naaman et la petite servante", emoji: "🌊", ref: "2 Rois 5:1-15", gratuit: false,
+  ciel: ["#0F766E", "#99F6E4"],
+  pages: [
+    { scene: "🪖 💪 😔", anim: "soleil", son: ["", "trompette"], texte: "Naaman était le chef de l'armée du roi de Syrie. Un homme fort et courageux… mais il avait une maladie de peau très grave : la lèpre." },
+    { scene: "👧 💬 👩", anim: "coeurs", son: ["", "harpe"], texte: "Chez lui, une petite fille venue d'Israël servait sa femme. Elle a dit : « Si seulement mon maître allait voir le prophète de Samarie, il le guérirait ! »" },
+    { scene: "🐎 🛞 🏠", anim: "vent", son: ["", "pas"], texte: "Naaman est parti avec ses chevaux et son char jusqu'à la maison du prophète Élisée." },
+    { scene: "📩 🌊 7️⃣", anim: "vagues", son: ["", "splash"], texte: "Élisée lui a fait dire : « Va, et lave-toi sept fois dans le Jourdain, et tu seras guéri. » Naaman s'est fâché : « C'est tout ? Il y a de plus belles rivières chez moi ! »" },
+    { scene: "🧑‍🤝‍🧑 💬 🪖", anim: "eclat", son: ["", "cloche"], texte: "Ses serviteurs lui ont dit : « Si le prophète t'avait demandé quelque chose de difficile, tu l'aurais fait. Alors fais ce qu'il t'a dit ! »" },
+    { scene: "🌊 💦 ✨ 😃", anim: "vagues", son: ["", "splash"], texte: "Naaman s'est plongé sept fois dans le Jourdain… et sa peau est devenue douce comme celle d'un petit enfant ! Il était guéri." },
+    { scene: "🙏 💛 ✨", anim: "fete", son: ["", "hourra"], texte: "Naaman est revenu voir Élisée et a dit : « Je reconnais qu'il n'y a point de Dieu sur toute la terre, si ce n'est en Israël. » Et tout avait commencé grâce à une petite fille !" }
+  ],
+  verset: { ref: "2 Rois 5:15", texte: "je reconnais qu'il n'y a point de Dieu sur toute la terre, si ce n'est en Israël." },
+  famille: "Une petite fille a parlé de Dieu à son maître. Même petit, on peut aider les autres ! À qui pourrais-tu parler de Dieu ?",
+  quiz: [
+    { q: "Qui a parlé du prophète à la femme de Naaman ?", choix: ["Une petite fille", "Le roi", "Un soldat"], bon: 0 },
+    { q: "Combien de fois Naaman devait-il se laver dans le Jourdain ?", choix: ["Sept fois", "Une fois", "Cent fois"], bon: 0 },
+    { q: "Qu'est-il arrivé à sa peau ?", choix: ["Elle est devenue douce comme celle d'un enfant", "Elle est devenue bleue", "Rien du tout"], bon: 0 }
+  ]
+},
+{
+  id: "veuve", titre: "Les deux petites pièces", emoji: "🪙", ref: "Marc 12:41-44", gratuit: false,
+  ciel: ["#A16207", "#FDE68A"],
+  pages: [
+    { scene: "🕍 🧔 👀", anim: "soleil", son: ["", "pas"], texte: "Un jour, au Temple, Jésus s'est assis près du tronc où l'on mettait les offrandes, et il regardait." },
+    { scene: "🤵 💰💰 🤵", anim: "eclat", son: ["", "cloche"], texte: "Beaucoup de gens riches passaient et mettaient beaucoup d'argent." },
+    { scene: "👵 🪙🪙", anim: "coeurs", son: ["", "harpe"], texte: "Puis une pauvre veuve est arrivée. Elle a mis seulement deux toutes petites pièces." },
+    { scene: "🧔 💬 👥", anim: "eclat", son: ["", "magie"], texte: "Jésus a appelé ses disciples : « Cette pauvre veuve a donné plus que tous les autres ! »" },
+    { scene: "👵 💛 ✨", anim: "coeurs", son: ["", "coeur"], texte: "« Les autres ont donné ce qu'ils avaient en trop. Elle, elle a donné tout ce qu'elle avait pour vivre. » Pour Dieu, ce qui compte, c'est le cœur avec lequel on donne." }
+  ],
+  verset: { ref: "Marc 12:43", texte: "cette pauvre veuve a donné plus qu'aucun de ceux qui ont mis dans le tronc" },
+  famille: "Pour Jésus, ce n'est pas la taille du cadeau qui compte, mais le cœur. Qu'est-ce que tu pourrais donner avec tout ton cœur ?",
+  quiz: [
+    { q: "Combien de pièces la veuve a-t-elle données ?", choix: ["Deux petites pièces", "Un gros sac d'or", "Dix pièces"], bon: 0 },
+    { q: "Qui, d'après Jésus, a donné le plus ?", choix: ["La pauvre veuve", "Les gens riches", "Les disciples"], bon: 0 },
+    { q: "Qu'est-ce qui compte pour Dieu ?", choix: ["Le cœur avec lequel on donne", "Donner beaucoup d'argent", "Être riche"], bon: 0 }
   ]
 }
 ];
