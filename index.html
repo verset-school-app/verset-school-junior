@@ -19,7 +19,7 @@
 --bg:#FFF7EC;--card:#FFFFFF;--soft:#FFEBD2;--fg:#2B2147;--muted:#6E6688;--line:#F1DFC7;
 --orange:#FF8A3D;--orange-d:#D9661B;--violet:#7B5CFF;--violet-d:#5A3BE0;--vert:#22B573;--vert-d:#168A55;
 --rouge:#F0504F;--jaune:#FFC93C;--bleu:#2FA8F5;--rose:#FF6FA8;
---font:ui-rounded,"SF Pro Rounded","Nunito","Arial Rounded MT Bold","Varela Round",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--font:"Nunito",ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Varela Round",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 --r:24px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none}
 html,body{margin:0;height:100%}
@@ -129,6 +129,7 @@ h2{font-size:1.3rem;font-weight:900}
 
 /* Coloriage */
 .color-svg{width:100%;max-width:560px;aspect-ratio:1;background:#fff;border-radius:var(--r);box-shadow:0 6px 0 var(--line);touch-action:manipulation}
+.color-mini .z{stroke:#2B2147;stroke-width:7;stroke-linejoin:round}
 .color-svg .z{stroke:#2B2147;stroke-width:3;stroke-linejoin:round;cursor:pointer;transition:fill .15s}
 .palette{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:600px}
 .pot{width:52px;height:52px;border-radius:50%;box-shadow:0 4px 0 rgba(0,0,0,.18);border:4px solid #fff}
@@ -168,7 +169,11 @@ h2{font-size:1.3rem;font-weight:900}
 a{color:var(--violet-d)}
 
 .toast{position:fixed;left:50%;bottom:calc(120px + var(--safe-b));transform:translateX(-50%);z-index:70;background:var(--fg);color:#fff;padding:14px 22px;border-radius:18px;font-weight:800;max-width:90vw;text-align:center;animation:pop .3s}
-.confetti{position:fixed;z-index:80;pointer-events:none;font-size:2rem;top:-40px;animation:tombe linear forwards}
+.confetti{position:fixed;z-index:40;pointer-events:none;top:-30px;border-radius:3px;animation:tombeR linear forwards}
+.confetti.et{font-size:1.8rem;background:none}
+.lecteur>.confetti{z-index:1}
+.lecteur>.haut,.lecteur>.corps,.lecteur>.bas{position:relative;z-index:2}
+@keyframes tombeR{to{transform:translateY(110vh) rotate(calc(var(--r,1)*720deg)) translateX(30px)}}
 @keyframes tombe{to{transform:translateY(110vh) rotate(720deg)}}
 .mascotte{width:150px;height:150px}
 
@@ -219,6 +224,7 @@ a{color:var(--violet-d)}
 .scene span.hop{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes hop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-40px) scale(1.2,.9) rotate(-10deg)}70%{transform:translateY(0) scale(.9,1.15)}100%{transform:none}}
 
+@font-face{font-family:"Nunito";src:url(fonts/nunito-latin.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 /* ===== Ouverture animée : le livre magique ===== */
 .intro{position:fixed;inset:0;z-index:90;overflow:hidden;background:#1B1546;transition:opacity .6s;touch-action:manipulation;user-select:none;-webkit-user-select:none;--S:min(92vw,54vh,460px)}
 .intro.sort{opacity:0}
@@ -357,10 +363,59 @@ a{color:var(--violet-d)}
 .rep .ecoute{min-height:44px}
 button.small{min-height:44px;padding:8px 12px}
 .inter{padding:6px}
+/* ---- Qualité visuelle (audit du 23/12 soir) ---- */
+.chev{display:inline-grid;place-items:center;vertical-align:middle;margin-left:4px}
+.btn .chev:first-child{margin:0 4px 0 0}
+.btn.retour .chev,.fleches .chev{margin:0}
+.btn.retour{min-width:64px;color:var(--fg)}
+.etoiles-res{display:flex;justify-content:center;gap:10px;margin:10px 0}
+.etoile-res{display:inline-block;font-size:3rem;filter:grayscale(1) opacity(.28);animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+.etoile-res.ok{filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}
+.toast{top:calc(84px + var(--safe-t))!important;bottom:auto!important;background:linear-gradient(135deg,#FFD84D,#FFB020)!important;color:#3B2A00!important;box-shadow:0 6px 0 #D99A00;animation:descend .35s cubic-bezier(.3,1.4,.5,1)!important}
+@keyframes descend{from{transform:translate(-50%,-30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.medaille.vide{position:relative}
+.medaille.vide .em{filter:grayscale(1);opacity:.35}
+.medaille.vide::after{content:"🔒";position:absolute;top:6px;right:8px;font-size:.85rem}
+.medaille:not(.vide){background:linear-gradient(#FFF7D6,#FFE7A0);box-shadow:0 4px 0 #E8B43A}
+button:focus{outline:none}
+button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,255,.5);outline-offset:3px}
+.lecteur.soir .bas .btn:not(.blanc){background:linear-gradient(135deg,#312E81,#4F46E5);box-shadow:0 6px 0 #1E1B4B}
+.lecteur.soir .bas .btn.blanc{background:rgba(255,248,235,.9)}
+/* Memory : dos de carte décoré, vrai retournement */
+.memo{perspective:900px}
+.carteM{position:relative;border:4px solid #fff;background:radial-gradient(circle,rgba(255,255,255,.22) 0 22%,transparent 23%),repeating-linear-gradient(45deg,#7B5CFF 0 10px,#6F4FF5 10px 20px);box-shadow:0 5px 0 var(--violet-d),inset 0 0 0 3px rgba(255,255,255,.25);transition:transform .45s cubic-bezier(.3,1.4,.5,1),background .2s}
+.carteM:not(.ouverte):not(.trouvee)::before{content:"✦";position:absolute;color:#fff;font-size:1.8rem;opacity:.9}
+.carteM.ouverte,.carteM.trouvee{background:#fff;border-color:#fff}
+.carteM.trouvee{opacity:1;box-shadow:0 0 0 4px var(--vert),0 5px 0 var(--vert-d)}
+/* Quiz : mauvaise réponse lisible, bonne réponse qui « saute » */
+.choix .btn.faux,.choix .btn.faux[disabled]{background:#FFE8E8;color:#B42318;box-shadow:0 6px 0 #F6B8B8;opacity:1}
+.choix .btn.bon{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+/* Vent : brins fins et fondus */
+.fx .brin{height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);max-width:90px}
+/* Tuiles d'histoires */
+.tuile .em{font-size:4.2rem}
+.tuile::before{content:"";position:absolute;top:12%;left:50%;width:96px;height:96px;margin-left:-48px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.35),transparent 70%);pointer-events:none}
+.tuile.verrou{filter:saturate(.5) brightness(.94)}
+.tuile.verrou .badge{background:linear-gradient(#FFE58A,#F5B800)}
+/* Le verset : un parchemin */
+.verset{background:linear-gradient(#FFFDF5,#FFF1D0);border:3px solid #F2CF7A;box-shadow:0 8px 0 rgba(0,0,0,.12),0 0 0 8px rgba(255,255,255,.18)}
+.verset q{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif}
+.verset .ref{display:inline-block;background:var(--violet);color:#fff;border-radius:999px;padding:4px 14px}
+@media (max-height:500px){.corps:has(.verset){gap:10px}.corps:has(.verset) .scene{font-size:3.4rem}.verset{padding:12px 18px;box-shadow:0 5px 0 rgba(0,0,0,.12)}.verset .ref{margin-top:6px;padding:2px 12px}.verset q{font-size:clamp(1.05rem,3.6vh + .4rem,1.4rem);line-height:1.3}}
+/* Accueil : filtres sur une ligne, bouton hasard discret */
+.filtre{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filtre::-webkit-scrollbar{display:none}
+.filtre button{flex:0 0 auto!important;white-space:nowrap}
+.hasard{background:transparent!important;box-shadow:none!important;color:var(--violet)!important;min-height:48px}
+.duo .btn{min-height:72px}
+/* Dans l'ordre : cartes plus grandes et lisibles */
+.ordre-c{background:linear-gradient(180deg,#fff,#FFF6E8);min-height:130px}
+.ordre-c .sc{font-size:clamp(2.2rem,10vw,3.4rem);display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
 /* ---- Finitions du 23/12 : paysage, lisibilité, accessibilité ---- */
 .lecteur{overflow-y:auto}
 .corps:has(.choix),.corps:has(.relie),.corps:has(.ordre-g),.corps:has(.prieres),.corps:has(.famille),.corps:has(.pads){flex-direction:column!important}
 .corps .scene{white-space:nowrap}
+@media (orientation:landscape) and (min-width:700px){.corps:has(.choix,.relie,.ordre-g,.prieres,.famille,.pads,.grille,.memo,.mots,.vf) .texte{flex:none}.corps:has(.grille){flex-direction:column}.corps .scene{font-size:clamp(3.5rem,9vw,7rem)}}
 .lecteur .haut,.bas{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .choix .rep{justify-content:space-between;text-align:left}
 .rep .ecoute{margin-left:auto}
@@ -590,17 +645,26 @@ function ambiance(type) {
 const MOUVEMENT = { vagues: "tangue", vent: "penche", orage: "tremble" };
 /* ============ Effets ============ */
 function toast(t) { document.querySelectorAll(".toast").forEach(e => e.remove()); const e = h("div", { class: "toast", role: "status" }, t); document.body.append(e); setTimeout(() => e.remove(), 2600); }
+// Confettis : rubans aux couleurs de l'arc-en-ciel de l'ouverture, retirés dès qu'on change d'écran
 function confettis() {
-  const em = ["⭐", "🎉", "💛", "✨", "🌈", "🎈"];
-  for (let i = 0; i < 28; i++) { const c = h("div", { class: "confetti", style: `left:${Math.random() * 100}vw;animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random() * .6}s` }, em[i % em.length]); document.body.append(c); setTimeout(() => c.remove(), 5000); }
+  const C = ["#FF5A5F", "#FFB020", "#FFE14D", "#22B573", "#2FA8F5", "#7B5CFF"];
+  for (let i = 0; i < 36; i++) {
+    const etoile = i % 12 === 0;
+    const c = h("div", { class: "confetti" + (etoile ? " et" : ""), style: `left:${Math.random() * 100}vw;animation-duration:${1.6 + Math.random() * .9}s;animation-delay:${Math.random() * .5}s;${etoile ? "" : `background:${C[i % 6]};width:${8 + Math.random() * 5}px;height:${12 + Math.random() * 8}px;--r:${Math.random() < .5 ? -1 : 1}`}` }, etoile ? "⭐" : null);
+    (couche || document.body).append(c); setTimeout(() => c.remove(), 3200);
+  }
 }
+const sansConfettis = () => document.querySelectorAll(".confetti").forEach(e => e.remove());
+// Chevrons dessinés (remplacent les flèches emoji « touche bleue »)
+const CHEV = { d: "M9 5l7 7-7 7", g: "M15 5l-7 7 7 7", h: "M5 15l7-7 7 7", b: "M5 9l7 7 7-7", re: "M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" };
+const chev = (k, taille = 26) => h("span", { class: "chev", "aria-hidden": "true", html: `<svg viewBox="0 0 24 24" width="${taille}" height="${taille}"><path d="${CHEV[k]}" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` });
 const MASCOTTE = `<svg class="mascotte" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="185" rx="55" ry="8" fill="rgba(0,0,0,.08)"/><path d="M40 120 Q20 150 35 165 Q55 150 62 135Z" fill="#E9E4F7"/><ellipse cx="100" cy="125" rx="62" ry="48" fill="#fff" stroke="#E3DDF3" stroke-width="4"/><circle cx="140" cy="78" r="34" fill="#fff" stroke="#E3DDF3" stroke-width="4"/><path d="M168 78 L192 86 L168 94Z" fill="#FF9F43"/><circle cx="148" cy="72" r="6" fill="#2B2147"/><circle cx="150" cy="70" r="2" fill="#fff"/><circle cx="134" cy="90" r="7" fill="#FFB3C7" opacity=".7"/><path d="M70 110 Q95 70 135 112 Q110 140 70 110Z" fill="#EEE9FB" stroke="#E3DDF3" stroke-width="3"/><path d="M150 40 q6 -14 14 -4 q4 -12 12 2" fill="none" stroke="#22B573" stroke-width="5" stroke-linecap="round"/><ellipse cx="160" cy="34" rx="9" ry="5" fill="#22B573" transform="rotate(-30 160 34)"/></svg>`;
 
 /* ============ Navigation ============ */
 let onglet = "histoires", couche = null;
 const app = $("#app");
 function rendre() {
-  tais();
+  tais(); sansConfettis();
   app.innerHTML = "";
   if (!S.profils.length) return app.append(ecranBienvenue());
   const page = h("main", { class: "page" });
@@ -634,7 +698,7 @@ function ouvrirCouche(el) {
   try { remplace && history.state && history.state.couche ? history.replaceState({ couche: 1 }, "") : history.pushState({ couche: 1 }, ""); } catch {}
 }
 function fermerCouche(silencieux) {
-  tais(); generation++;
+  tais(); generation++; sansConfettis();
   if (!couche) return;
   couche.remove(); couche = null; document.body.style.overflow = "";
   if (silencieux) return;
@@ -785,8 +849,8 @@ function vueHistoires() {
       h("button", { class: "btn blanc large", onclick: () => { sfx.tap(); ecranPrieres(); } }, "🙏 Prières"),
       h("button", { class: "btn large soir-btn", onclick: () => { sfx.tap(); choisirSoir(); } }, "🌙 Histoire du soir")),
     h("div", { class: "row between wrap" }, h("h2", {}, "📖 Choisis une histoire"), h("span", { class: "muted small" }, `${lus} / ${HIST.length} lues`)),
-    h("div", { class: "seg filtre", role: "group", "aria-label": "Trier les histoires" }, [["tout", "Toutes"], ["at", "📜 Ancien Testament"], ["nt", "✝️ Nouveau Testament"]].concat(Object.keys(P().fav || {}).length || filtreH === "fav" ? [["fav", "❤️ Mes préférées"]] : []).map(([k, t]) =>
-      h("button", { "aria-pressed": String(filtreH === k), onclick: () => { filtreH = k; sfx.tap(); const y = scrollY; rendre(); scrollTo(0, y); } }, t))),
+    h("div", { class: "seg filtre", role: "group", "aria-label": "Trier les histoires" }, [["tout", "Toutes"], ["at", "📜 Ancien"], ["nt", "✝️ Nouveau"]].concat(Object.keys(P().fav || {}).length || filtreH === "fav" ? [["fav", "❤️ Mes préférées"]] : []).map(([k, t]) =>
+      h("button", { "aria-pressed": String(filtreH === k), "aria-label": { at: "Ancien Testament", nt: "Nouveau Testament", fav: "Mes histoires préférées" }[k] || t, onclick: () => { filtreH = k; sfx.tap(); const y = scrollY; rendre(); scrollTo(0, y); } }, t))),
     h("button", { class: "btn blanc hasard", onclick: () => { sfx.tap(); const P0 = P(), dispo = HIST.filter(x => ouvert(x) && (filtreH === "tout" || (filtreH === "fav" ? estFav(x.id) : testament(x) === filtreH))), pasLues = dispo.filter(x => !P0.lus[x.id]); const pool = pasLues.length ? pasLues : dispo; if (!pool.length) return toast("Aucune histoire ici pour l'instant"); lireHistoire(pool[Math.floor(Math.random() * pool.length)]); } }, "🎲 Une histoire au hasard"),
     h("div", { class: "grille" }, [...HIST].filter(x => filtreH === "tout" || (filtreH === "fav" ? estFav(x.id) : testament(x) === filtreH)).sort((a, b) => ouvert(b) - ouvert(a)).map(x => {
       const ok = ouvert(x);
@@ -901,8 +965,8 @@ function lireHistoire(hist, soir = false) {
         minuteur = apres(300, jouerSon);
         delai = 1100;
       }
-      bas.append(h("button", { class: "btn blanc", disabled: i === 0, "aria-label": "Page précédente", onclick: () => { sfx.page(); i--; maj(); } }, "⬅️"),
-        h("button", { class: "btn", onclick: () => { sfx.page(); i++; maj(); } }, "Suite ➡️"));
+      bas.append(h("button", { class: "btn blanc retour", style: i === 0 ? "visibility:hidden" : null, "aria-label": "Page précédente", onclick: () => { sfx.page(); i--; maj(); } }, chev("g")),
+        h("button", { class: "btn", onclick: () => { sfx.page(); i++; maj(); } }, "Suite", chev("d")));
     } else if (i === n) {
       changeFx("eclat");
       corps.append(h("div", { class: "scene", "aria-hidden": "true" }, "📜"),
@@ -913,8 +977,8 @@ function lireHistoire(hist, soir = false) {
       if (!p.lus[hist.id]) { p.lus[hist.id] = true; gagne(1); }
       { const j = journal(p); if (!j.h.includes(hist.id)) j.h.push(hist.id); save(); }
       bonusDuJour(hist);
-      bas.append(h("button", { class: "btn blanc", "aria-label": "Page précédente", onclick: () => { sfx.page(); i--; maj(); } }, "⬅️"),
-        h("button", { class: "btn violet", onclick: () => { sfx.page(); i++; maj(); } }, soir ? "Suite ➡️" : "Le quiz ! ❓"));
+      bas.append(h("button", { class: "btn blanc retour", "aria-label": "Page précédente", onclick: () => { sfx.page(); i--; maj(); } }, chev("g")),
+        h("button", { class: "btn violet", onclick: () => { sfx.page(); i++; maj(); } }, soir ? "Suite" : "Le quiz !", chev("d")));
     } else if (soir) {
       changeFx("nuit");
       const pr = PRIERES.find(x => x.id === "soir");
@@ -963,10 +1027,11 @@ function quiz(hist, corps, bas, annonce, feteFin) {
     corps.innerHTML = ""; bas.innerHTML = "";
     sfx.bravo(); confettis(); feteFin && feteFin();
     corps.append(h("div", { class: "scene saute" }, hist.emoji),
-      h("div", { class: "texte center" }, h("h1", {}, score === 3 ? "Bravo, parfait !" : "Bravo !"),
-        h("p", { style: "font-size:2.4rem;margin:8px 0" }, "⭐".repeat(score) + "☆".repeat(3 - score)),
+      h("div", { class: "texte center" }, h("h1", {}, score === 3 ? "Parfait !" : score ? "Bravo !" : "Bien essayé !"),
+        h("p", { class: "etoiles-res" }, [0, 1, 2].map(k => h("span", { class: "etoile-res" + (k < score ? " ok" : ""), style: `animation-delay:${.25 + k * .3}s` }, "⭐"))),
         h("p", { class: "muted" }, "Tu as gagné l'autocollant de l'histoire pour ton album !")),
       hist.famille ? h("div", { class: "famille" }, h("p", { class: "muted small" }, "👨‍👩‍👧 Pour en parler en famille"), h("p", {}, typo(hist.famille))) : null);
+    for (let k = 0; k < score; k++) setTimeout(() => { try { SONS.pop(k * 4); } catch {} }, 250 + k * 300);
     annonce(score === 3 ? "Bravo, parfait ! Tu as gagné l'autocollant de l'histoire." : "Bravo ! Tu as gagné l'autocollant de l'histoire.");
     bas.append(h("button", { class: "btn blanc", "aria-label": "Accueil", onclick: () => { fermerCouche(); rendre(); } }, "🏠"),
       h("button", { class: "btn vert", onclick: () => { fermerCouche(); onglet = "jeux"; rendre(); } }, "Jouer 🎮"));
@@ -1009,7 +1074,7 @@ function finJeu(id, etoiles, rejouer) {
   gagne(etoiles); save(); sfx.bravo(); confettis();
   boite(h("div", { html: MASCOTTE, class: "center saute" }), h("h1", { class: "center" }, "Super !"),
     etoiles ? h("p", { class: "center", style: "font-size:1.6rem" }, `+${etoiles} ⭐`) : h("p", { class: "center muted" }, "Tu as déjà gagné tes étoiles pour ce jeu aujourd'hui. Mais tu peux rejouer autant que tu veux !"),
-    h("button", { class: "btn vert large", onclick: () => { fermerBoite(); rejouer(); } }, "Rejouer 🔁"),
+    h("button", { class: "btn vert large", onclick: () => { fermerBoite(); rejouer(); } }, "Rejouer", chev("re", 24)),
     h("button", { class: "btn blanc large", onclick: () => { fermerBoite(); fermerCouche(); rendre(); } }, "Retour aux jeux"));
   dire(etoiles ? "Super ! Tu as gagné " + etoiles + " étoile" + (etoiles > 1 ? "s" : "") : "Super ! Bravo !");
 }
@@ -1107,7 +1172,7 @@ function jeuQui() {
       const indices = h("div", { class: "texte" });
       const montre = () => { indices.innerHTML = ""; indices.append(h("p", { class: "muted small" }, `Personnage ${t + 1} / ${tours.length} · indice ${indice + 1} / 3`)); perso.indices.slice(0, indice + 1).forEach(i => indices.append(h("p", {}, "💬 " + i))); dire(perso.indices[indice]); };
       zone.innerHTML = "";
-      zone.append(indices, h("div", { class: "choix", style: "grid-template-columns:1fr 1fr" }, shuffle([perso, ...autres]).map(x => h("button", { class: "btn blanc large", onclick: e => {
+      zone.append(indices, h("div", { class: "choix", style: "grid-template-columns:repeat(2,minmax(0,1fr))" }, shuffle([perso, ...autres]).map(x => h("button", { class: "btn blanc large", onclick: e => {
         const b = e.currentTarget;
         if (x === perso) {
           sfx.bon(); b.classList.add("bon"); pts += 3 - indice; zone.querySelectorAll(".choix .btn").forEach(y => y.disabled = true);
@@ -1190,7 +1255,7 @@ function jeuOrdre() {
     const aide = h("div", { class: "texte center" }, h("p", {}, x.emoji + " " + x.titre), h("p", { class: "muted small" }, "Touche les images dans l'ordre de l'histoire : d'abord le début !"));
     const grille = h("div", { class: "ordre-g" + (n === 4 ? " q" : "") });
     cartes.forEach(c => {
-      const b = h("button", { class: "ordre-c", "aria-label": "Image : " + c.pg.texte }, h("span", { class: "sc" }, c.pg.scene), h("span", { class: "num" }, ""));
+      const b = h("button", { class: "ordre-c", "aria-label": "Image : " + c.pg.texte }, h("span", { class: "sc" }, c.pg.scene.split(" ").filter(Boolean).slice(0, 3).join(" ")), h("span", { class: "num" }, ""));
       b.onclick = () => {
         if (b.classList.contains("ok")) return dire(c.pg.texte);
         if (c.rang === suivant) {
@@ -1369,7 +1434,7 @@ function jeuImage() {
     zone.append(h("div", { class: "texte center" }, x.emoji, " Combien de pièces ?"), h("div", { class: "choix" },
       h("button", { class: "btn blanc large", onclick: () => partie(x, 3) }, "🐣 9 pièces"),
       h("button", { class: "btn blanc large", onclick: () => premium() ? partie(x, 4) : verrouille() }, "🦁 16 pièces", premium() ? "" : " 🔒")),
-      h("button", { class: "btn blanc", onclick: choix }, "⬅️ Images"));
+      h("button", { class: "btn blanc", onclick: choix }, chev("g", 22), "Images"));
   }
   function partie(x, n) {
     sfx.tap();
@@ -1396,7 +1461,7 @@ function jeuImage() {
     dessine();
     zone.innerHTML = "";
     zone.append(h("div", { class: "row", style: "gap:14px" }, h("img", { src: img, alt: "Modèle", style: "width:90px;height:90px;border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.15)" }), h("p", { class: "texte", style: "padding:10px 14px;font-size:1rem" }, "Touche deux pièces pour les échanger.")), taquin,
-      h("button", { class: "btn blanc", onclick: choix }, "⬅️ Images"));
+      h("button", { class: "btn blanc", onclick: choix }, chev("g", 22), "Images"));
   }
   choix();
 }
@@ -1452,7 +1517,8 @@ function jeuLabyrinthe() {
       Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? D() : G()) : (dy > 0 ? B() : H());
     });
     const NOMS_FL = { "⬆️": "Haut", "⬅️": "Gauche", "⬇️": "Bas", "➡️": "Droite" };
-    const fl = (t, f, st) => h("button", { class: "btn blanc", style: st, "aria-label": NOMS_FL[t], onclick: f }, t);
+    const FL_CH = { "⬆️": "h", "⬅️": "g", "⬇️": "b", "➡️": "d" };
+    const fl = (t, f, st) => h("button", { class: "btn blanc", style: st, "aria-label": NOMS_FL[t], onclick: f }, chev(FL_CH[t], 34));
     onkeydown = e => { const k = { ArrowUp: H, ArrowDown: B, ArrowLeft: G, ArrowRight: D }[e.key]; if (k && document.body.contains(grille)) { e.preventDefault(); k(); } };
     dessine();
     zone.innerHTML = "";
@@ -1484,7 +1550,7 @@ function jeuColoriage() {
       h("div", { class: "grille", style: "width:100%;max-width:700px" }, DESSINS.map(d => {
         const ok = d.gratuit || premium();
         return h("button", { class: "tuile" + (ok ? "" : " verrou"), style: "background:#fff;color:var(--fg);min-height:150px", onclick: () => ok ? colorie(d) : verrouille() },
-          h("div", { style: "width:90px;height:90px", html: `<svg viewBox="0 0 300 300" width="90" height="90">${remplir(d, p.coloriages[d.id])}</svg>` }),
+          h("div", { style: "width:90px;height:90px", html: `<svg class="color-mini" viewBox="0 0 300 300" width="90" height="90">${remplir(d, p.coloriages[d.id])}</svg>` }),
           h("span", { class: "t", style: "text-shadow:none" }, d.nom), ok ? null : h("span", { class: "badge" }, "🔒"));
       })));
   }
@@ -1505,7 +1571,7 @@ function jeuColoriage() {
     const pal = h("div", { class: "palette" }, COULEURS.map(c => h("button", { class: "pot", style: `background:${c}`, "aria-label": NOMS_COULEURS[COULEURS.indexOf(c)], "aria-pressed": c === pot, onclick: e => { pot = c; sfx.tap(); pal.querySelectorAll(".pot").forEach(b => b.setAttribute("aria-pressed", "false")); e.currentTarget.setAttribute("aria-pressed", "true"); } })));
     zone.innerHTML = "";
     zone.append(box, pal, h("div", { class: "row" },
-      h("button", { class: "btn blanc", onclick: choix }, "⬅️ Dessins"),
+      h("button", { class: "btn blanc", onclick: choix }, chev("g", 22), "Dessins"),
       h("button", { class: "btn vert", onclick: () => { if (!Object.keys(enreg).length) { toast("Colorie un peu le dessin d'abord 🖍️"); dire("Colorie un peu le dessin d'abord !"); return; } if (!p.jeux["col_" + d.id]) { p.jeux["col_" + d.id] = 1; gagne(2); toast("Magnifique ! +2 ⭐"); confettis(); sfx.bravo(); } else { toast("Magnifique ! 🎨"); sfx.bon(); } } }, "J'ai fini ! ✅")));
   }
   choix();
@@ -1552,7 +1618,7 @@ function carteMedailles(p) {
   const M = medailles(p), n = M.filter(m => m[3]).length;
   return h("div", { class: "carte col" }, h("div", { class: "row between" }, h("h2", {}, "Mes médailles"), h("span", { class: "muted small" }, `${n} / ${M.length}`)),
     h("div", { class: "medailles" }, M.map(([em, nom, comment, ok]) => h("button", { class: "medaille" + (ok ? "" : " vide"), "aria-label": nom + (ok ? ", gagnée" : ", pas encore : " + comment), onclick: () => { sfx.tap(); if (ok) { dire("Médaille " + nom + " !"); toast(em + " " + nom); } else { toast(comment + " pour la gagner !"); dire(comment + " pour gagner cette médaille !"); } } },
-      h("span", { class: "em" }, ok ? em : "🔒"), h("span", { class: "nm" }, nom)))));
+      h("span", { class: "em" }, em), h("span", { class: "nm" }, nom)))));
 }
 function prochainTitre(n) {
   const paliers = [[0, "Petite graine 🌱"], [10, "Jeune pousse 🌿"], [30, "Bel arbre 🌳"], [60, "Arbre en fleurs 🌸"], [100, "Arbre plein de fruits 🍎"], [160, "Grand cèdre 🌲"], [250, "Jardin de Dieu 🏞️"]];
