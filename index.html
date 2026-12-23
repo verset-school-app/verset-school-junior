@@ -266,6 +266,33 @@ a{color:var(--violet-d)}
 .vf .btn{flex:1;min-height:84px;font-size:1.5rem}
 .bandeau-createur{background:#2B2147;color:#FFE14D;border-radius:14px;padding:8px 12px;font-size:.85rem;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- Finitions du 23/12 : paysage, lisibilité, accessibilité ---- */
+.lecteur{overflow-y:auto}
+.corps:has(.choix){flex-direction:column!important}
+.corps .scene{white-space:nowrap}
+.lecteur .haut,.bas{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.choix .rep{justify-content:space-between;text-align:left}
+.rep .ecoute{margin-left:auto}
+.rep .ecoute{min-width:48px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;font-size:1.5rem;border-radius:14px;background:rgba(123,92,255,.12)}
+.btn,.jeu .t,.jeu .s{text-shadow:0 2px 0 rgba(0,0,0,.28)}
+.btn.blanc{text-shadow:none}
+.tuile.verrou .em,.tuile.verrou .t{opacity:.85}
+.passer{min-height:48px}
+.color-svg{max-width:min(560px,52vh)}
+.qui-em{font-size:2.2rem;line-height:1}
+@media (max-height:700px){.boite{gap:10px;padding:18px}.pave .btn{min-height:52px}}
+@media (max-height:520px){.pave{grid-template-columns:repeat(6,1fr)}}
+@media (max-height:500px){
+  .lecteur .haut{padding-top:calc(6px + var(--safe-t))} .lecteur .rond{width:52px;height:52px}
+  .corps{gap:12px;padding:4px 16px} .scene{font-size:clamp(2.6rem,24vh,6rem)}
+  .texte{font-size:clamp(1rem,4.6vh,1.3rem);padding:12px 16px} .verset{padding:14px} .verset q{font-size:clamp(1.05rem,5vh,1.4rem)}
+  .choix{grid-template-columns:repeat(3,1fr)} .choix .btn{min-height:56px}
+  .bas{padding-top:4px;padding-bottom:calc(6px + var(--safe-b))} .bas .btn{min-height:52px}
+  .onglets{padding:4px 12px calc(4px + var(--safe-b))} .onglet{flex-direction:row;gap:8px} .onglet b{font-size:1.5rem}
+  .page{padding-bottom:calc(70px + var(--safe-b))}
+}
+@media (prefers-reduced-motion: reduce){.onglets{backdrop-filter:none;background:rgba(255,247,236,.98)}}
 </style>
 </head>
 <body>
@@ -286,19 +313,30 @@ function h(tag, attrs, ...kids) {
   return el;
 }
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const grad = c => `linear-gradient(160deg,${c[0]},${c[1]})`;
 const CFG = window.CONFIG, HIST = window.HISTOIRES, PERSOS = window.PERSONNAGES;
 
 /* ============ Données (restent sur l'appareil) ============ */
 const CLE = "vsjunior";
+const NOMS_AVATARS = ["Lion", "Mouton", "Éléphant", "Girafe", "Lapin", "Ours", "Renard", "Panda", "Tortue", "Hibou", "Dauphin", "Licorne"];
 const AVATARS = ["🦁", "🐑", "🐘", "🦒", "🐰", "🐻", "🦊", "🐼", "🐢", "🦉", "🐬", "🦄"];
-let S = (() => { try { return JSON.parse(localStorage.getItem(CLE)) || null; } catch { return null; } })() || { profils: [], actif: null, reglages: { son: true, voix: true, limite: 0 }, premium: null, licences: [] };
+// Remet d'aplomb des données anciennes ou abîmées au lieu d'afficher un écran blanc.
+function normalise(x) {
+  if (!x || typeof x !== "object" || Array.isArray(x) || !Array.isArray(x.profils)) x = { profils: [], actif: null, premium: null, licences: [] };
+  x.reglages = Object.assign({ son: true, voix: true, limite: 0 }, x.reglages && typeof x.reglages === "object" ? x.reglages : {});
+  if (!Array.isArray(x.licences)) x.licences = [];
+  x.profils = x.profils.filter(p => p && typeof p === "object").map(p => Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), nom: "Petit lecteur", avatar: "🐑", etoiles: 0, totalMin: 0 }, p, {
+    lus: p.lus || {}, quiz: p.quiz || {}, versets: p.versets || {}, jeux: p.jeux || {}, coloriages: p.coloriages || {}, temps: p.temps && p.temps.jour ? p.temps : { jour: "", min: 0 }, etoiles: +p.etoiles || 0 }));
+  if (!x.temps || !x.temps.jour) x.temps = { jour: "", min: 0 };
+  return x;
+}
+let S = normalise((() => { try { return JSON.parse(localStorage.getItem(CLE)); } catch { return null; } })());
 const save = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch {} };
 const P = () => S.profils.find(p => p.id === S.actif) || S.profils[0];
 function nouveauProfil(nom, avatar) {
   const p = { id: Date.now().toString(36), nom: nom || "Petit lecteur", avatar, etoiles: 0, lus: {}, quiz: {}, versets: {}, jeux: {}, coloriages: {}, temps: { jour: today(), min: 0 }, totalMin: 0 };
-  S.profils.push(p); S.actif = p.id; save(); return p;
+  S.profils.push(p); if (S.profils.length === 1 || !S.actif) S.actif = p.id; save(); return p;
 }
 // Mode créateur (config.js) : tout est débloqué pour vérifier le contenu avant publication.
 const createur = () => !!CFG.modeCreateur && S.createur !== false;
@@ -311,7 +349,7 @@ function gagne(n) { const p = P(); p.etoiles += n; save(); }
 let ac, bufBruit;
 function ctxAudio() { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); return ac; }
 function bip(notes, type = "sine", dur = .12, vol = .18) {
-  if (!S.reglages.son) return;
+  if (!S.reglages.son || (ac && ac.state !== "running" && (ctxAudio(), ac.state !== "running"))) return;
   try {
     const c = ctxAudio();
     let t = c.currentTime;
@@ -324,7 +362,7 @@ function bip(notes, type = "sine", dur = .12, vol = .18) {
 }
 // Un son tenu (sifflet, cloche, rugissement…)
 function ton(f, dur, { type = "sine", vol = .15, f2 = null, delai = 0, att = .005 } = {}) {
-  if (!S.reglages.son) return;
+  if (!S.reglages.son || (ac && ac.state !== "running" && (ctxAudio(), ac.state !== "running"))) return;
   try {
     const c = ctxAudio(), t = c.currentTime + delai;
     const o = c.createOscillator(), g = c.createGain();
@@ -335,7 +373,7 @@ function ton(f, dur, { type = "sine", vol = .15, f2 = null, delai = 0, att = .00
 }
 // Un bruit filtré (pluie, vent, vagues, tonnerre, pas…)
 function bruit(dur, { f = 1000, f2 = null, type = "lowpass", q = 1, vol = .3, att = .01, delai = 0 } = {}) {
-  if (!S.reglages.son) return;
+  if (!S.reglages.son || (ac && ac.state !== "running" && (ctxAudio(), ac.state !== "running"))) return;
   try {
     const c = ctxAudio(), t = c.currentTime + delai;
     if (!bufBruit) { bufBruit = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = bufBruit.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
@@ -373,7 +411,7 @@ const SONS = {
 
 // « Grrr » de dessin animé : voix grave qui roule (modulée), filtrée pour rester douce
 function grogne() {
-  if (!S.reglages.son) return;
+  if (!S.reglages.son || (ac && ac.state !== "running" && (ctxAudio(), ac.state !== "running"))) return;
   try {
     const c = ctxAudio(), t = c.currentTime;
     const o = c.createOscillator(), fi = c.createBiquadFilter(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
@@ -405,8 +443,9 @@ function direSynthese(txt) {
   u.lang = "fr-FR"; if (voixFr) u.voice = voixFr; u.rate = .9; u.pitch = 1.1;
   speechSynthesis.speak(u);
 }
-function dire(txt, fichier) {
+function dire(txt, fichier, force) {
   tais();
+  if (S.reglages.voix === false && !force) return;
   if (!fichier) return direSynthese(txt);
   const a = new Audio(fichier); audioEnCours = a;
   const secours = () => { if (audioEnCours === a) { audioEnCours = null; direSynthese(txt); } };
@@ -477,25 +516,29 @@ function entete() {
     h("div", { class: "etoiles", "aria-label": pluriel(p.etoiles, "étoile") }, "⭐ ", p.etoiles));
 }
 // Couche plein écran (lecteur, jeux) : le bouton retour d'Android la ferme.
+// Chaque écran a sa « génération » : un minuteur lancé dans un écran fermé ne fait plus rien.
+let generation = 0;
+const apres = (ms, f) => { const g = generation; return setTimeout(() => { if (g === generation) f(); }, ms); };
 function ouvrirCouche(el) {
+  const remplace = !!couche;
   fermerCouche(true); couche = el; document.body.append(el); document.body.style.overflow = "hidden";
-  try { history.pushState({ couche: 1 }, ""); } catch {}
+  try { remplace && history.state && history.state.couche ? history.replaceState({ couche: 1 }, "") : history.pushState({ couche: 1 }, ""); } catch {}
 }
 function fermerCouche(silencieux) {
-  tais();
+  tais(); generation++;
   if (!couche) return;
   couche.remove(); couche = null; document.body.style.overflow = "";
   if (silencieux) return;
   try { if (history.state && history.state.couche) history.back(); } catch {}
   rendre();
 }
-addEventListener("popstate", () => { if (couche) { couche.remove(); couche = null; document.body.style.overflow = ""; tais(); rendre(); } });
+addEventListener("popstate", () => { fermerBoite(); generation++; if (couche) { couche.remove(); couche = null; document.body.style.overflow = ""; tais(); rendre(); } });
 
 /* ============ Bienvenue et profils ============ */
 function ecranBienvenue() {
   let avatar = AVATARS[0];
   const nom = h("input", { class: "champ", placeholder: "Ton prénom", maxlength: 16, autocomplete: "off", style: "font-size:1.3rem;text-align:center" });
-  const avs = h("div", { class: "row wrap", style: "justify-content:center" }, AVATARS.map(a => h("button", { class: "avatar", "aria-pressed": a === avatar, style: a === avatar ? "outline:4px solid var(--violet)" : "", onclick: e => { avatar = a; sfx.tap(); avs.querySelectorAll(".avatar").forEach(b => b.style.outline = ""); e.currentTarget.style.outline = "4px solid var(--violet)"; } }, a)));
+  const avs = h("div", { class: "row wrap", style: "justify-content:center" }, AVATARS.map((a, k) => h("button", { class: "avatar", "aria-label": NOMS_AVATARS[k], "aria-pressed": a === avatar, style: a === avatar ? "outline:4px solid var(--violet)" : "", onclick: e => { avatar = a; sfx.tap(); avs.querySelectorAll(".avatar").forEach(b => { b.style.outline = ""; b.setAttribute("aria-pressed", "false"); }); e.currentTarget.style.outline = "4px solid var(--violet)"; e.currentTarget.setAttribute("aria-pressed", "true"); } }, a)));
   return h("main", { class: "page full", style: "align-items:center;justify-content:center;text-align:center;max-width:560px" },
     h("div", { html: MASCOTTE, class: "saute" }),
     h("h1", {}, "Bienvenue dans Verset School Junior !"),
@@ -512,7 +555,7 @@ function choisirProfil() {
 }
 
 /* ============ Fenêtres ============ */
-function boite(...kids) { fermerBoite(); const v = h("div", { class: "voile", onclick: e => { if (e.target === v) fermerBoite(); } }, h("div", { class: "boite", role: "dialog", "aria-modal": "true" }, ...kids)); document.body.append(v); return v; }
+function boite(...kids) { fermerBoite(); const v = h("div", { class: "voile", onclick: e => { if (e.target === v) fermerBoite(); } }, h("div", { class: "boite", role: "dialog", "aria-modal": "true" }, ...kids)); document.body.append(v); v.onkeydown = e => { if (e.key === "Escape") fermerBoite(); }; requestAnimationFrame(() => v.querySelector("input,button")?.focus({ preventScroll: true })); return v; }
 function fermerBoite() { document.querySelectorAll(".voile:not(.pause)").forEach(v => v.remove()); }
 
 /* Porte parentale : un code à 4 chiffres choisi par le parent.
@@ -568,7 +611,13 @@ function questionAdulte(ok, intro) {
   boite(h("h2", { class: "center" }, "🔒 Question pour les grands"), h("p", { class: "center muted small" }, intro),
     h("p", { class: "center" }, "Combien font :"), h("p", { class: "center", style: "font-size:1.3rem;font-weight:900" }, `${enLettres(a)} fois ${enLettres(b)} ?`),
     ecran, clavier(v => { if (v === "⌫") saisie = saisie.slice(0, -1); else if (saisie.length < 3) saisie += v; maj(); }),
-    h("button", { class: "btn vert large", onclick: () => { if (+saisie === a * b) ok(); else secoue(ecran, () => questionAdulte(ok, intro)); } }, "Valider"));
+    h("button", { class: "btn vert large", onclick: () => {
+      const r = (S.pinBloque || 0) - Date.now();
+      if (r > 0) return toast(`Trop d'essais. Réessayez dans ${Math.ceil(r / 1000)} secondes.`);
+      if (+saisie === a * b) { S.qErreurs = 0; save(); return ok(); }
+      S.qErreurs = (S.qErreurs || 0) + 1;
+      if (S.qErreurs >= 3) { S.pinBloque = Date.now() + 30000 * Math.min(8, 2 ** ((S.qBlocages = (S.qBlocages || 0) + 1) - 1)); S.qErreurs = 0; }
+      save(); secoue(ecran, () => questionAdulte(ok, intro)); } }, "Valider"));
 }
 function nouveauCode(ok, etape = 1, premier = "") {
   let saisie = "";
@@ -593,7 +642,7 @@ function nouveauCode(ok, etape = 1, premier = "") {
 
 /* Contenu verrouillé */
 function verrouille() {
-  sfx.tap();
+  sfx.tap(); dire("C'est une surprise ! Demande à papa ou maman.");
   boite(h("div", { class: "center", style: "font-size:4rem" }, "✨🔒✨"),
     h("h2", { class: "center" }, "C'est une surprise Premium !"),
     h("p", { class: "center muted" }, "Demande à papa ou maman de débloquer toutes les histoires et tous les jeux."),
@@ -607,7 +656,7 @@ function vueHistoires() {
   const lus = HIST.filter(x => p.lus[x.id]).length;
   return [
     h("div", { class: "row between wrap" }, h("h2", {}, "📖 Choisis une histoire"), h("span", { class: "muted small" }, `${lus} / ${HIST.length} lues`)),
-    h("div", { class: "grille" }, HIST.map(x => {
+    h("div", { class: "grille" }, [...HIST].sort((a, b) => ouvert(b) - ouvert(a)).map(x => {
       const ok = ouvert(x);
       return h("button", { class: "tuile" + (ok ? "" : " verrou"), style: `background:${grad(x.ciel)}`, "aria-label": x.titre + (ok ? "" : ", verrouillée"), onclick: () => ok ? lireHistoire(x) : verrouille() },
         h("span", { class: "em" }, x.emoji), h("span", { class: "t" }, x.titre),
@@ -630,7 +679,7 @@ function lireHistoire(hist) {
     h("button", { class: "rond", "aria-label": "Écouter", onclick: () => { sfx.tap(); lireAVoix(); } }, "🔊")), corps, bas);
 
   let texteCourant = "", fichier = null;
-  const lireAVoix = () => dire(texteCourant, fichier);
+  const lireAVoix = () => dire(texteCourant, fichier, true);
   const changeFx = type => { const nv = ambiance(type); fx.replaceWith(nv); fx = nv; };
   function maj() {
     clearTimeout(minuteur);
@@ -650,10 +699,10 @@ function lireHistoire(hist) {
       texteCourant = (i === 0 ? hist.titre + ". " : "") + pg.texte;
       fichier = fichierConteur(hist.id, i);
       if (pg.son) {
-        minuteur = setTimeout(jouerSon, 300);
+        minuteur = apres(300, jouerSon);
         delai = 1100;
       }
-      bas.append(h("button", { class: "btn blanc", disabled: i === 0, onclick: () => { sfx.page(); i--; maj(); } }, "⬅️"),
+      bas.append(h("button", { class: "btn blanc", disabled: i === 0, "aria-label": "Page précédente", onclick: () => { sfx.page(); i--; maj(); } }, "⬅️"),
         h("button", { class: "btn", onclick: () => { sfx.page(); i++; maj(); } }, "Suite ➡️"));
     } else if (i === n) {
       changeFx("eclat");
@@ -663,7 +712,7 @@ function lireHistoire(hist) {
       fichier = fichierConteur(hist.id, n);
       SONS.magie();
       if (!p.lus[hist.id]) { p.lus[hist.id] = true; gagne(1); }
-      bas.append(h("button", { class: "btn blanc", onclick: () => { sfx.page(); i--; maj(); } }, "⬅️"),
+      bas.append(h("button", { class: "btn blanc", "aria-label": "Page précédente", onclick: () => { sfx.page(); i--; maj(); } }, "⬅️"),
         h("button", { class: "btn violet", onclick: () => { sfx.page(); i++; maj(); } }, "Le quiz ! ❓"));
     } else {
       changeFx("");
@@ -685,14 +734,15 @@ function quiz(hist, corps, bas, annonce, feteFin) {
     const Q = hist.quiz[q];
     const bonne = Q.choix[Q.bon];
     corps.append(h("p", { class: "texte" }, `Question ${q + 1} / ${hist.quiz.length}`, h("br"), Q.q),
-      h("div", { class: "choix" }, shuffle(Q.choix).map(c => h("button", { class: "btn blanc large", onclick: e => {
+      h("div", { class: "choix" }, shuffle(Q.choix).map(c => h("button", { class: "btn blanc large rep", onclick: e => {
+        if (e.target.closest(".ecoute")) return;
         const b = e.currentTarget;
         if (c === bonne) {
           sfx.bon(); b.classList.add("bon"); if (essai === 0) score++;
           corps.querySelectorAll(".choix .btn").forEach(x => x.disabled = true);
-          setTimeout(() => { q++; essai = 0; q < hist.quiz.length ? pose() : fin(); }, 900);
+          apres(900, () => { q++; essai = 0; q < hist.quiz.length ? pose() : fin(); });
         } else { sfx.faux(); essai++; b.classList.add("faux", "secoue"); b.disabled = true; }
-      } }, c))));
+      } }, h("span", {}, c), h("span", { class: "ecoute", role: "button", "aria-label": "Écouter : " + c, onclick: e => { e.stopPropagation(); dire(c, null, true); } }, "🔊")))));
     annonce(Q.q + " " + Q.choix.join(", ou, "));
   }
   function fin() {
@@ -706,7 +756,7 @@ function quiz(hist, corps, bas, annonce, feteFin) {
         h("p", { style: "font-size:2.4rem;margin:8px 0" }, "⭐".repeat(score) + "☆".repeat(3 - score)),
         h("p", { class: "muted" }, "Tu as gagné l'autocollant de l'histoire pour ton album !")));
     annonce(score === 3 ? "Bravo, parfait ! Tu as gagné l'autocollant de l'histoire." : "Bravo ! Tu as gagné l'autocollant de l'histoire.");
-    bas.append(h("button", { class: "btn blanc", onclick: () => { fermerCouche(); rendre(); } }, "🏠"),
+    bas.append(h("button", { class: "btn blanc", "aria-label": "Accueil", onclick: () => { fermerCouche(); rendre(); } }, "🏠"),
       h("button", { class: "btn vert", onclick: () => { fermerCouche(); onglet = "jeux"; rendre(); } }, "Jouer 🎮"));
   }
   pose();
@@ -758,7 +808,8 @@ function jeuMemory() {
     const pool = shuffle([...new Set(HIST.map(x => x.emoji).concat(["🕊️", "🐑", "🌈", "🐟", "🦁", "⭐", "🍞", "🌳"]))]).slice(0, paires);
     const cartes = shuffle(pool.concat(pool));
     let ouvertes = [], trouvees = 0, coups = 0, bloque = false;
-    const grille = h("div", { class: "memo", style: `grid-template-columns:repeat(${colonnes},1fr)` });
+    const cols = innerWidth > innerHeight * 1.3 ? Math.ceil(cartes.length / 2) : colonnes;
+    const grille = h("div", { class: "memo", style: `grid-template-columns:repeat(${cols},1fr);max-width:${cols > 4 ? 900 : 560}px` });
     cartes.forEach(em => {
       const c = h("button", { class: "carteM", "aria-label": "Carte" }, h("span", {}, em));
       c.onclick = () => {
@@ -768,8 +819,8 @@ function jeuMemory() {
           coups++; bloque = true;
           const [a, b] = ouvertes;
           if (a.textContent === b.textContent) {
-            setTimeout(() => { sfx.bon(); a.classList.add("trouvee"); b.classList.add("trouvee"); ouvertes = []; bloque = false; if (++trouvees === paires) finJeu("memory", coups <= paires + 3 ? 3 : coups <= paires * 2 ? 2 : 1, () => partie(paires, colonnes)); }, 400);
-          } else setTimeout(() => { a.classList.remove("ouverte"); b.classList.remove("ouverte"); ouvertes = []; bloque = false; }, 900);
+            apres(400, () => { sfx.bon(); a.classList.add("trouvee"); b.classList.add("trouvee"); ouvertes = []; bloque = false; if (++trouvees === paires) finJeu("memory", coups <= paires + 3 ? 3 : coups <= paires * 2 ? 2 : 1, () => partie(paires, colonnes)); });
+          } else apres(900, () => { a.classList.remove("ouverte"); b.classList.remove("ouverte"); ouvertes = []; bloque = false; });
         }
       };
       grille.append(c);
@@ -803,9 +854,10 @@ function jeuPuzzle() {
     shuffle(morceaux.map((m, k) => ({ m, k }))).forEach(({ m, k }) => {
       const b = h("button", { class: "mot" }, m);
       b.onclick = () => {
+        dire(m);
         if (morceaux[pos] === m) {
           sfx.bon(); b.remove(); cible.append(h("span", { class: "mot place" }, m)); pos++;
-          if (pos === morceaux.length) { if (!p.versets[x.id]) p.versets[x.id] = true; save(); setTimeout(() => { dire(x.verset.texte); finJeu("puzzle", erreurs === 0 ? 3 : erreurs < 3 ? 2 : 1, () => partie(x)); }, 500); }
+          if (pos === morceaux.length) { if (!p.versets[x.id]) p.versets[x.id] = true; save(); apres(500, () => { dire(x.verset.texte); finJeu("puzzle", erreurs === 0 ? 3 : erreurs < 3 ? 2 : 1, () => partie(x)); }); }
         } else { sfx.faux(); erreurs++; b.classList.add("secoue"); setTimeout(() => b.classList.remove("secoue"), 420); }
       };
       tas.append(b);
@@ -813,7 +865,7 @@ function jeuPuzzle() {
     zone.innerHTML = "";
     zone.append(h("div", { class: "corps", style: "justify-content:flex-start" },
       h("div", { class: "texte center" }, x.emoji, " Touche les mots dans le bon ordre", h("br"), h("span", { class: "muted small" }, x.verset.ref)),
-      h("button", { class: "btn blanc", onclick: () => dire(x.verset.texte) }, "🔊 Écouter le verset"),
+      h("button", { class: "btn blanc", onclick: () => dire(x.verset.texte, null, true) }, "🔊 Écouter le verset"),
       cible, tas));
   }
   choix();
@@ -840,9 +892,9 @@ function jeuQui() {
         if (x === perso) {
           sfx.bon(); b.classList.add("bon"); pts += 3 - indice; zone.querySelectorAll(".choix .btn").forEach(y => y.disabled = true);
           dire("Oui ! C'est " + perso.nom);
-          setTimeout(() => { t++; t < tours.length ? tour() : finJeu("qui", Math.max(1, Math.round(pts / tours.length)), partie); }, 1300);
+          apres(1300, () => { t++; t < tours.length ? tour() : finJeu("qui", Math.max(1, Math.round(pts / tours.length)), partie); });
         } else { sfx.faux(); b.classList.add("faux", "secoue"); b.disabled = true; if (indice < 2) { indice++; montre(); } }
-      } }, x.emoji, " ", x.nom))),
+      } }, h("span", { class: "qui-em", "aria-hidden": "true" }, x.emoji), " ", x.nom))),
       ...(premium() ? [] : [h("button", { class: "btn violet", onclick: verrouille }, "🔒 Plus de personnages")]));
       montre();
     }
@@ -877,12 +929,12 @@ function jeuArche() {
           document.body.append(vol); x.classList.add("parti");
           vol.animate([{ transform: "translate(0,0) scale(1)" }, { transform: `translate(${(ra.left + ra.width / 2 - r.left) / 2}px,${ra.top - r.top - 80}px) scale(1.2)` }, { transform: `translate(${ra.left + ra.width / 2 - r.left - 20}px,${ra.top + 40 - r.top}px) scale(.5)` }], { duration: 750, easing: "ease-in-out" }).finished.then(() => vol.remove());
         });
-        setTimeout(() => {
+        apres(750, () => {
           pont.append(h("span", {}, em + em)); SONS.hourra();
           arche.animate([{ transform: "rotate(0)" }, { transform: "rotate(-4deg)" }, { transform: "rotate(3deg)" }, { transform: "rotate(0)" }], { duration: 600 });
           dire(NOMS_ANIMAUX[em] + " montent dans l'arche !");
-          if (++faites === paires) setTimeout(() => { SONS.tonnerre(); setTimeout(() => { SONS.magie(); finJeu("arche", erreurs === 0 ? 3 : erreurs < 4 ? 2 : 1, () => partie(paires)); }, 900); }, 900);
-        }, 750);
+          if (++faites === paires) apres(900, () => { SONS.tonnerre(); apres(900, () => { SONS.magie(); finJeu("arche", erreurs === 0 ? 3 : erreurs < 4 ? 2 : 1, () => partie(paires)); }); });
+        });
       };
       return b;
     }));
@@ -915,7 +967,7 @@ function jeuVraiFaux() {
         else sfx.faux();
         msg.textContent = (juste ? "✅ Oui ! " : "❌ Non… ") + "La bonne réponse : " + q.choix[q.bon];
         dire((juste ? "Oui ! " : "Non. ") + "La bonne réponse est : " + q.choix[q.bon]);
-        setTimeout(() => { t++; t < qs.length ? tour() : finJeu("vraifaux", bons >= 7 ? 3 : bons >= 5 ? 2 : 1, partie); }, 2400);
+        apres(2400, () => { t++; t < qs.length ? tour() : finJeu("vraifaux", bons >= 7 ? 3 : bons >= 5 ? 2 : 1, partie); });
       };
       const msg = h("p", { class: "small", style: "min-height:1.5em;font-weight:900" });
       zone.innerHTML = "";
@@ -968,15 +1020,17 @@ function jeuImage() {
     let ordre; do { ordre = shuffle([...Array(n * n).keys()]); } while (ordre.every((v, k) => v === k));
     let choisie = null, coups = 0;
     const taquin = h("div", { class: "taquin", style: `grid-template-columns:repeat(${n},1fr)` });
+    let gagnee = false;
     function dessine() {
       taquin.innerHTML = "";
       ordre.forEach((v, k) => {
         const b = h("button", { class: "piece" + (v === k ? " bien" : "") + (choisie === k ? " choisie" : ""), "aria-label": "Pièce " + (k + 1), style: `background-image:url(${img});background-size:${n * 100}% ${n * 100}%;background-position:${(v % n) / (n - 1) * 100}% ${Math.floor(v / n) / (n - 1) * 100}%` });
         b.onclick = () => {
+          if (gagnee) return;
           if (choisie === null) { choisie = k; SONS.pop(2); return dessine(); }
           if (choisie !== k) { [ordre[choisie], ordre[k]] = [ordre[k], ordre[choisie]]; coups++; SONS.pop(6); }
           choisie = null; dessine();
-          if (ordre.every((v, j) => v === j)) { SONS.harpe(); setTimeout(() => finJeu("image", coups <= n * n ? 3 : coups <= n * n * 1.6 ? 2 : 1, () => partie(x, n)), 600); }
+          if (ordre.every((v, j) => v === j)) { gagnee = true; SONS.harpe(); apres(600, () => finJeu("image", coups <= n * n ? 3 : coups <= n * n * 1.6 ? 2 : 1, () => partie(x, n))); }
         };
         taquin.append(b);
       });
@@ -1029,7 +1083,7 @@ function jeuLabyrinthe() {
       pos += dy * n + dx; pas++;
       bruit(.08, { f: 400, vol: .3 }); if (fleurs.has(pos)) { fleurs.delete(pos); SONS.miam(); }
       dessine();
-      if (pos === but) { fini = true; SONS.hourra(); dire("Bravo ! La brebis a retrouvé son berger. Il est tout content !"); setTimeout(() => finJeu("labyrinthe", n >= 9 ? 3 : n >= 7 ? 2 : 1, () => partie(n)), 1600); }
+      if (pos === but) { fini = true; SONS.hourra(); dire("Bravo ! La brebis a retrouvé son berger. Il est tout content !"); apres(1600, () => finJeu("labyrinthe", n >= 9 ? 3 : n >= 7 ? 2 : 1, () => partie(n))); }
     };
     const H = () => bouge(0, -1, "n"), B = () => bouge(0, 1, "s"), G = () => bouge(-1, 0, "o"), D = () => bouge(1, 0, "e");
     let depart = null;
@@ -1039,7 +1093,9 @@ function jeuLabyrinthe() {
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 25) return;
       Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? D() : G()) : (dy > 0 ? B() : H());
     });
-    const fl = (t, f, st) => h("button", { class: "btn blanc", style: st, "aria-label": t, onclick: f }, t);
+    const NOMS_FL = { "⬆️": "Haut", "⬅️": "Gauche", "⬇️": "Bas", "➡️": "Droite" };
+    const fl = (t, f, st) => h("button", { class: "btn blanc", style: st, "aria-label": NOMS_FL[t], onclick: f }, t);
+    onkeydown = e => { const k = { ArrowUp: H, ArrowDown: B, ArrowLeft: G, ArrowRight: D }[e.key]; if (k && document.body.contains(grille)) { e.preventDefault(); k(); } };
     dessine();
     zone.innerHTML = "";
     zone.append(grille, h("div", { class: "fleches" }, fl("⬆️", H, "grid-column:2"), fl("⬅️", G, "grid-column:1;grid-row:2"), fl("⬇️", B, "grid-column:2;grid-row:2"), fl("➡️", D, "grid-column:3;grid-row:2")),
@@ -1058,6 +1114,7 @@ const DESSINS = [
   { id: "etoile", nom: "L'étoile de Noël", svg: `<rect class="z" x="4" y="4" width="292" height="292" rx="18"/><path class="z" d="M150 25 L164 68 L208 68 L172 94 L186 138 L150 111 L114 138 L128 94 L92 68 L136 68Z"/><path class="z" d="M4 240 Q150 200 296 240 L296 278 Q296 296 278 296 L22 296 Q4 296 4 278Z"/><rect class="z" x="90" y="185" width="120" height="70"/><path class="z" d="M75 188 L150 145 L225 188Z"/><rect class="z" x="135" y="215" width="30" height="40"/><circle class="z" cx="40" cy="50" r="7"/><circle class="z" cx="260" cy="40" r="7"/><circle class="z" cx="250" cy="120" r="6"/><circle class="z" cx="50" cy="140" r="6"/>` },
   { id: "lion", nom: "Le lion", svg: `<rect class="z" x="4" y="4" width="292" height="292" rx="18"/><circle class="z" cx="150" cy="140" r="100"/><circle class="z" cx="150" cy="145" r="62"/><circle class="z" cx="100" cy="90" r="16"/><circle class="z" cx="200" cy="90" r="16"/><ellipse class="z" cx="150" cy="165" rx="26" ry="20"/><path class="z" d="M140 155 L160 155 L150 167Z"/><circle cx="128" cy="135" r="6" fill="#2B2147"/><circle cx="172" cy="135" r="6" fill="#2B2147"/><path class="z" d="M4 255 L296 255 L296 278 Q296 296 278 296 L22 296 Q4 296 4 278Z"/>` }
 ];
+const NOMS_COULEURS = ["Rouge", "Orange", "Jaune", "Vert", "Bleu ciel", "Bleu foncé", "Violet", "Rose", "Marron", "Gris", "Blanc", "Noir"];
 const COULEURS = ["#F0504F", "#FF8A3D", "#FFC93C", "#22B573", "#2FA8F5", "#1E3A8A", "#7B5CFF", "#FF6FA8", "#8B5A2B", "#9AA0A6", "#FFFFFF", "#2B2147"];
 function jeuColoriage() {
   const p = P();
@@ -1087,11 +1144,11 @@ function jeuColoriage() {
       if (z.getAttribute("fill") === "none") return;
       z.addEventListener("click", () => { z.setAttribute("fill", pot); enreg[+z.dataset.k] = pot; p.coloriages[d.id] = enreg; save(); bip([500 + Math.random() * 300], "sine", .05, .08); });
     });
-    const pal = h("div", { class: "palette" }, COULEURS.map(c => h("button", { class: "pot", style: `background:${c}`, "aria-label": "Couleur", "aria-pressed": c === pot, onclick: e => { pot = c; sfx.tap(); pal.querySelectorAll(".pot").forEach(b => b.setAttribute("aria-pressed", "false")); e.currentTarget.setAttribute("aria-pressed", "true"); } })));
+    const pal = h("div", { class: "palette" }, COULEURS.map(c => h("button", { class: "pot", style: `background:${c}`, "aria-label": NOMS_COULEURS[COULEURS.indexOf(c)], "aria-pressed": c === pot, onclick: e => { pot = c; sfx.tap(); pal.querySelectorAll(".pot").forEach(b => b.setAttribute("aria-pressed", "false")); e.currentTarget.setAttribute("aria-pressed", "true"); } })));
     zone.innerHTML = "";
     zone.append(box, pal, h("div", { class: "row" },
       h("button", { class: "btn blanc", onclick: choix }, "⬅️ Dessins"),
-      h("button", { class: "btn vert", onclick: () => { if (!p.jeux["col_" + d.id]) { p.jeux["col_" + d.id] = 1; gagne(2); toast("Magnifique ! +2 ⭐"); confettis(); sfx.bravo(); } else { toast("Magnifique ! 🎨"); sfx.bon(); } } }, "J'ai fini ! ✅")));
+      h("button", { class: "btn vert", onclick: () => { if (!Object.keys(enreg).length) { toast("Colorie un peu le dessin d'abord 🖍️"); dire("Colorie un peu le dessin d'abord !"); return; } if (!p.jeux["col_" + d.id]) { p.jeux["col_" + d.id] = 1; gagne(2); toast("Magnifique ! +2 ⭐"); confettis(); sfx.bravo(); } else { toast("Magnifique ! 🎨"); sfx.bon(); } } }, "J'ai fini ! ✅")));
   }
   choix();
 }
@@ -1127,10 +1184,11 @@ async function activerLicence(code) {
   const [charge, sig] = code.split(".");
   if (!charge || !sig) throw new Error("Code incomplet. Copiez le lien ou le code en entier.");
   if (!CFG.clePublique) throw new Error("La vente n'est pas encore configurée.");
+  try { b64u(charge); b64u(sig); } catch { throw new Error("Ce code n'est pas valide."); }
   const cle = await crypto.subtle.importKey("spki", b64u(CFG.clePublique), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
-  const ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, cle, b64u(sig), new TextEncoder().encode(charge));
+  const ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, cle, b64u(sig), new TextEncoder().encode(charge)).catch(() => false);
   if (!ok) throw new Error("Ce code n'est pas valide.");
-  const L = JSON.parse(new TextDecoder().decode(b64u(charge)));
+  let L; try { L = JSON.parse(new TextDecoder().decode(b64u(charge))); } catch { throw new Error("Ce code n'est pas valide."); }
   if (L.av && Date.now() > L.av) throw new Error("Ce code a expiré : il fallait l'activer avant le " + new Date(L.av).toLocaleDateString("fr-FR") + ".");
   S.licences = S.licences || [];
   if (S.licences.includes(L.id)) throw new Error("Ce code est déjà activé sur cet appareil.");
@@ -1183,7 +1241,7 @@ function carteAbonnement(maj) {
     h("p", { class: "muted small" }, "Après le paiement, vous recevez par e-mail un lien d'activation. Ouvrez-le sur cet appareil, ou collez-le ci-dessous."),
     champ, message,
     h("button", { class: "btn violet", onclick: async () => { message.textContent = "Vérification…"; try { const pr = await activerLicence(champ.value); sfx.bravo(); confettis(); toast("Premium activé jusqu'au " + new Date(pr.jusqua).toLocaleDateString("fr-FR")); maj(); } catch (e) { message.textContent = "❌ " + e.message; sfx.faux(); } } }, "Activer mon code"),
-    CFG.demo ? h("button", { class: "btn blanc", onclick: () => { if (licenceActive() && S.premium.source === "demo") S.premium = null; else S.premium = { jusqua: Date.now() + 7 * 864e5, offre: "demo", source: "demo" }; save(); maj(); } }, licenceActive() && S.premium.source === "demo" ? "Arrêter la démo Premium" : "Essayer Premium (démo 7 jours)") : null);
+    CFG.demo && !(licenceActive() && S.premium.source === "licence") ? h("button", { class: "btn blanc", onclick: () => { if (licenceActive() && S.premium.source === "demo") S.premium = null; else S.premium = { jusqua: Date.now() + 7 * 864e5, offre: "demo", source: "demo" }; save(); maj(); } }, licenceActive() && S.premium.source === "demo" ? "Arrêter la démo Premium" : "Essayer Premium (démo 7 jours)") : null);
 }
 function acheter(o) {
   const lien = (CFG.liensPaiement || {})[o.id];
@@ -1216,6 +1274,8 @@ function carteReglages(maj) {
   return h("section", { class: "carte" }, h("h2", {}, "⚙️ Réglages"),
     inter("son", "Sons et musique", "Petits sons quand l'enfant touche, gagne ou se trompe."),
     inter("voix", "Lecture automatique", "Chaque page est lue à voix haute : par le conteur pour les histoires enregistrées, sinon par la voix de l'appareil."),
+    h("div", {}, h("p", { style: "font-weight:800" }, "Voix hors connexion"), h("p", { class: "muted small" }, "Télécharge toutes les voix du conteur (environ 8 Mo) pour écouter les histoires sans internet : en voiture, en avion…"),
+      h("button", { class: "btn blanc", style: "margin-top:8px", onclick: e => telechargerVoix(e.currentTarget) }, "⬇️ Télécharger les voix")),
     h("div", { class: "row" }, h("div", { style: "flex:1" }, h("p", { style: "font-weight:800" }, "Ouverture animée"), h("p", { class: "muted small" }, "Les animaux construisent le nom de l'application au démarrage.")),
       h("button", { class: "inter", role: "switch", "aria-checked": String(S.reglages.intro !== false), "aria-label": "Ouverture animée", onclick: () => { S.reglages.intro = S.reglages.intro === false; save(); maj(); } })),
     h("div", {}, h("p", { style: "font-weight:800" }, "Temps d'écran par jour"), h("p", { class: "muted small" }, "Une pause est demandée quand la limite est atteinte. Elle se lève avec le code parent."),
@@ -1236,9 +1296,13 @@ setInterval(() => {
   if (document.hidden || !S.profils.length) return;
   const p = P();
   if (p.temps.jour !== today()) p.temps = { jour: today(), min: 0 };
-  p.temps.min++; p.totalMin = (p.totalMin || 0) + 1; save();
-  if (S.reglages.limite && S.pauseLevee !== today() && p.temps.min >= S.reglages.limite && !document.querySelector(".pause")) pause();
+  p.temps.min++; p.totalMin = (p.totalMin || 0) + 1;
+  if (S.temps.jour !== today()) S.temps = { jour: today(), min: 0 };
+  S.temps.min++; save();
+  if (limiteAtteinte() && !document.querySelector(".pause")) pause();
 }, 60000);
+// Temps d'écran de l'appareil aujourd'hui (tous les enfants ensemble).
+const limiteAtteinte = () => !!S.reglages.limite && S.pauseLevee !== today() && S.temps.jour === today() && S.temps.min >= S.reglages.limite;
 function pause() {
   fermerBoite(); tais();
   const v = h("div", { class: "voile pause", style: "background:var(--bg)" }, h("div", { class: "boite center", style: "box-shadow:none" },
@@ -1251,6 +1315,7 @@ function pause() {
 
 /* ============ Ouverture animée : les animaux construisent le nom de l'application ============ */
 function intro(fin) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { fin(); return; }
   let stop = false;
   const I = h("div", { class: "intro", role: "dialog", "aria-label": "Bienvenue dans Verset School Junior" });
   const fini = () => { if (stop) return; stop = true; tais(); I.classList.add("sort"); setTimeout(() => I.remove(), 450); fin(); };
@@ -1361,8 +1426,24 @@ function intro(fin) {
   }
 }
 
+async function telechargerVoix(bouton) {
+  if (!navigator.onLine) return toast("Il faut être connecté à internet.");
+  const liste = HIST.flatMap(x => [...Array(x.pages.length + 1).keys()].map(k => fichierConteur(x.id, k)).filter(Boolean));
+  bouton.disabled = true; let faits = 0, rates = 0;
+  for (let k = 0; k < liste.length; k += 6) {
+    await Promise.all(liste.slice(k, k + 6).map(f => fetch(f).then(r => { if (!r.ok) rates++; return r.arrayBuffer(); }).catch(() => rates++)));
+    faits = Math.min(liste.length, k + 6); bouton.textContent = `⬇️ ${Math.round(faits / liste.length * 100)} %`;
+  }
+  bouton.disabled = false;
+  bouton.textContent = rates ? "⬇️ Réessayer" : "✅ Voix téléchargées";
+  toast(rates ? "Certaines voix n'ont pas pu être téléchargées. Réessayez." : "Toutes les voix sont prêtes hors connexion 🎧");
+}
+
 /* ============ Démarrage ============ */
 rendre();
+document.addEventListener("visibilitychange", () => { if (document.hidden) tais(); });
+if (S.profils.length && limiteAtteinte()) pause();
+try { if (history.state && history.state.couche) history.replaceState(null, ""); } catch {}
 if (S.reglages.intro !== false) intro(() => {});
 licenceDansLien();
 addEventListener("hashchange", licenceDansLien);
