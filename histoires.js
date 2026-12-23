@@ -149,7 +149,7 @@ window.HISTOIRES = [
   quiz: [
     { q: "Où Dieu voulait-il envoyer Jonas ?", choix: ["À Ninive", "En Égypte", "À Bethléem"], bon: 0 },
     { q: "Qui a avalé Jonas ?", choix: ["Un grand poisson", "Un lion", "Un crocodile"], bon: 0 },
-    { q: "Qu'a fait Jonas dans le ventre du poisson ?", choix: ["Il a prié", "Il a dormi", "Il a chanté"], bon: 0 }
+    { q: "Qu'a fait Jonas dans le ventre du poisson ?", choix: ["Il a prié", "Il a dormi", "Il a mangé"], bon: 0 }
   ]
 },
 {
@@ -159,7 +159,7 @@ window.HISTOIRES = [
     { scene: "👧 👨 🏠", anim: "coeurs", son: ["COUCOU !", "coeur"], texte: "Esther était une jeune fille juive. Son cousin Mardochée s'occupait d'elle." },
     { scene: "👑 👸 ✨", anim: "eclat", son: ["TA-DAAA !", "magie"], texte: "Le roi de Perse a choisi Esther pour être sa reine. Elle vivait maintenant dans le palais." },
     { scene: "😈 📜 😢", anim: "nuit", son: ["GRRR !", "boum"], texte: "Mais un homme méchant, Haman, voulait faire du mal à tout le peuple juif." },
-    { scene: "👸 ⏳ 🚪", anim: "eclat", son: ["TOC TOC…", "toc"], texte: "Esther avait peur : on ne pouvait pas aller voir le roi sans être appelé. Elle a demandé à son peuple de jeûner avec elle (ne pas manger) pendant trois jours. Puis elle y est allée quand même." },
+    { scene: "👸 ⏳ 🚪", anim: "eclat", son: ["TOC TOC…", "toc"], texte: "Esther avait peur : on ne pouvait pas aller voir le roi sans être appelé. Elle a demandé à son peuple de jeûner avec elle pendant trois jours. Jeûner, c'est ne pas manger. Puis elle y est allée quand même." },
     { scene: "👑 🤝 🎉", anim: "fete", son: ["HOURRA !", "hourra"], texte: "Le roi l'a bien accueillie. Esther lui a tout raconté, et son peuple a été sauvé ! Dieu s'est servi de son courage." }
   ],
   verset: { ref: "Josué 1:9", texte: "Ne t'effraie point et ne t'épouvante point, car l'Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras." },
@@ -232,7 +232,7 @@ window.HISTOIRES = [
     { scene: "🤔 🧔", anim: "vent", son: ["HMM ?", "chut"], texte: "Jésus a demandé à ses disciples : « Où trouver à manger pour tous ces gens ? » Personne ne savait." },
     { scene: "👦 🍞 🐟", anim: "eclat", son: ["TIENS, JÉSUS !", "magie"], texte: "Le disciple André a dit : « Il y a ici un jeune garçon qui a cinq pains et deux poissons. » Jésus a pris les pains et les poissons." },
     { scene: "🙏 🍞 🐟", anim: "eclat", son: ["MERCI !", "cloche"], texte: "Jésus a remercié Dieu, puis il a partagé le pain et les poissons. Il y en avait encore, et encore…" },
-    { scene: "😋 🧺 🧺 🧺", anim: "fete", son: ["MIAM MIAM !", "miam"], texte: "Plus de cinq mille personnes ont mangé ! Et on a rempli douze paniers avec les restes." }
+    { scene: "😋 🧺 🧺 🧺", anim: "fete", son: ["MIAM MIAM !", "miam"], texte: "Il y avait environ cinq mille hommes, et tout le monde a mangé ! Et on a rempli douze paniers avec les restes." }
   ],
   verset: { ref: "Jean 6:35", texte: "Je suis le pain de vie." },
   famille: "Un garçon a donné son petit repas. Qu'est-ce que tu pourrais partager ?",
@@ -250,12 +250,12 @@ window.HISTOIRES = [
     { scene: "👥 👥 🧑", anim: "soleil", son: ["JE NE VOIS RIEN !", "pas"], texte: "Un jour, Jésus est venu dans sa ville. Zachée voulait le voir, mais il était tout petit et il y avait trop de monde." },
     { scene: "🌳 🧑 👀", anim: "vent", son: ["HOP, HOP !", "pas"], texte: "Alors Zachée a grimpé dans un arbre, un sycomore, pour voir Jésus passer." },
     { scene: "🧔 👆 🌳", anim: "eclat", son: ["ZACHÉE !", "cloche"], texte: "Jésus s'est arrêté sous l'arbre et a levé les yeux : « Zachée, descends vite ! Aujourd'hui, je viens chez toi. »" },
-    { scene: "🏠 🍽️ 😊", anim: "coeurs", son: ["YOUPI !", "hourra"], texte: "Zachée était tout content. Son cœur a changé : il a donné la moitié de ses biens aux pauvres, et il a rendu quatre fois plus à ceux à qui il avait fait du tort." }
+    { scene: "🏠 🍽️ 😊", anim: "coeurs", son: ["YOUPI !", "hourra"], texte: "Zachée était tout content. Son cœur a changé : il a donné la moitié de ce qu'il avait aux pauvres. Et à ceux qu'il avait volés, il a rendu quatre fois plus." }
   ],
   verset: { ref: "Luc 19:10", texte: "Car le Fils de l'homme est venu chercher et sauver ce qui était perdu." },
   famille: "Zachée a changé après avoir rencontré Jésus. Qu'a-t-il fait de son argent ?",
   quiz: [
-    { q: "Pourquoi Zachée est-il monté dans l'arbre ?", choix: ["Il était petit", "Il cueillait des fruits", "Il se cachait"], bon: 0 },
+    { q: "Pourquoi Zachée est-il monté dans l'arbre ?", choix: ["Pour voir Jésus", "Pour cueillir des fruits", "Pour se cacher"], bon: 0 },
     { q: "Où Jésus est-il allé ensuite ?", choix: ["Chez Zachée", "Au temple", "Sur le lac"], bon: 0 },
     { q: "Qu'a fait Zachée de l'argent ?", choix: ["Il l'a rendu et donné", "Il l'a caché", "Il l'a perdu"], bon: 0 }
   ]
@@ -267,7 +267,7 @@ window.HISTOIRES = [
     { scene: "🧔 🗣️ 👥", anim: "soleil", son: ["ÉCOUTEZ !", "chut"], texte: "Jésus a raconté une histoire pour expliquer ce que veut dire « aimer son prochain »." },
     { scene: "🚶 🦹 🦹", anim: "vent", son: ["AÏE !", "boum"], texte: "Un homme marchait sur la route. Des voleurs l'ont attaqué et l'ont laissé blessé au bord du chemin." },
     { scene: "🚶 ➡️ 🙈", anim: "vent", son: ["TIP TAP…", "pas"], texte: "Un prêtre est passé, puis un autre homme du temple. Ils ont vu le blessé… et ils ont continué leur route." },
-    { scene: "🫏 🧑 🩹", anim: "coeurs", son: ["DOUCEMENT…", "coeur"], texte: "Puis un Samaritain est arrivé. Il s'est arrêté, il a soigné les blessures et il a mis l'homme sur son âne." },
+    { scene: "🫏 🧑 🩹", anim: "coeurs", son: ["DOUCEMENT…", "coeur"], texte: "Puis un Samaritain est arrivé. Il s'est arrêté, il a soigné les blessures et il a mis l'homme sur sa monture." },
     { scene: "🏠 🪙 💛", anim: "coeurs", son: ["MERCI !", "cloche"], texte: "Il l'a conduit dans une auberge et a payé pour qu'on s'occupe de lui. Jésus a dit : « Va, et toi, fais de même. »" }
   ],
   verset: { ref: "Matthieu 22:39", texte: "Tu aimeras ton prochain comme toi-même." },
@@ -356,9 +356,9 @@ window.HISTOIRES = [
   pages: [
     { scene: "🧔 ☀️ 🏜️", anim: "soleil", son: ["OUF, QUELLE CHALEUR !", "vent"], texte: "Élie était un prophète de Dieu. Il a dit au roi Achab : « Il n'y aura plus de pluie. » Et la pluie s'est arrêtée. La terre est devenue toute sèche." },
     { scene: "🏞️ 🧔 💧", anim: "vagues", son: ["GLOU GLOU !", "glou"], texte: "Dieu a dit à Élie : « Va te cacher près du torrent. Tu boiras son eau, et je m'occuperai de toi. »" },
-    { scene: "🐦 🍞 🍖", anim: "vent", son: ["CROA CROA !", "vent"], texte: "Chaque matin et chaque soir, des corbeaux lui apportaient du pain et de la viande. Quel drôle de livreur !" },
-    { scene: "👩 👦 🍞", anim: "coeurs", son: ["PARTAGEONS !", "coeur"], texte: "Plus tard, Élie a rencontré une veuve très pauvre. Il ne lui restait qu'un peu de farine et d'huile. Elle a quand même partagé avec lui." },
-    { scene: "🏺 ✨ 🏺", anim: "eclat", son: ["MIRACLE !", "magie"], texte: "Et là, miracle : la farine du pot n'a pas manqué, et l'huile de la cruche n'a pas diminué, jusqu'au retour de la pluie, comme Dieu l'avait promis ! Dieu prenait soin d'eux." }
+    { scene: "🐦 🍞 🍖", anim: "vent", son: ["CROA CROA !", "vent"], texte: "Chaque matin et chaque soir, des corbeaux lui apportaient du pain et de la viande. Quels drôles de livreurs !" },
+    { scene: "👩 👦 🍞", anim: "coeurs", son: ["PARTAGEONS !", "coeur"], texte: "Plus tard, Élie a rencontré une veuve très pauvre. Elle n'avait plus qu'un peu de farine et d'huile. Elle a quand même partagé avec lui." },
+    { scene: "🏺 ✨ 🏺", anim: "eclat", son: ["MIRACLE !", "magie"], texte: "Et là, miracle : il y avait toujours de la farine dans le pot et de l'huile dans la cruche, jusqu'au retour de la pluie ! Dieu l'avait promis. Il prenait soin d'eux." }
   ],
   verset: { ref: "1 Rois 17:6", texte: "Les corbeaux lui apportaient du pain et de la viande le matin, et du pain et de la viande le soir" },
   famille: "Dieu a pris soin d'Élie avec des corbeaux ! Comment Dieu prend-il soin de nous ?",
@@ -430,7 +430,7 @@ window.HISTOIRES = [
     { scene: "🤕 🤕 🤕", anim: "vent", son: ["SNIF…", "chut"], texte: "Dix hommes avaient une maladie de peau très grave, la lèpre. Ils devaient vivre loin de tout le monde." },
     { scene: "🧔 👥 🗣️", anim: "vent", son: ["JÉSUS !", "boum"], texte: "Quand ils ont vu Jésus, de loin, ils ont crié : « Jésus, maître, aie pitié de nous ! »" },
     { scene: "🚶 🚶 ✨", anim: "eclat", son: ["GUÉRIS !", "magie"], texte: "Jésus leur a dit d'aller se montrer aux prêtres. Et pendant qu'ils marchaient… ils ont été guéris !" },
-    { scene: "🏃 🏃 🏃", anim: "vent", son: ["YOUPI !", "pas"], texte: "Les neuf autres ont continué leur chemin." },
+    { scene: "🏃 🏃 🏃", anim: "vent", son: ["YOUPI !", "pas"], texte: "Neuf d'entre eux ont continué leur chemin, sans revenir." },
     { scene: "🙇 🧔 💛", anim: "coeurs", son: ["MERCI, JÉSUS !", "cloche"], texte: "Un seul est revenu. Il remerciait Dieu à haute voix et s'est jeté aux pieds de Jésus pour lui dire merci. Jésus lui a dit : « Lève-toi, va ; ta foi t'a sauvé. »" }
   ],
   verset: { ref: "1 Thessaloniciens 5:18", texte: "Rendez grâces en toutes choses" },
@@ -484,7 +484,7 @@ window.HISTOIRES = [
   pages: [
     { scene: "👥 🧔 🌊", anim: "vagues", son: ["", "splash"], texte: "Au bord du lac, une grande foule se pressait autour de Jésus pour écouter la parole de Dieu." },
     { scene: "🛶 🧔 🗣️", anim: "vagues", son: ["", "splash"], texte: "Jésus est monté dans la barque de Simon et, depuis la barque, il enseignait la foule." },
-    { scene: "🕸️ 😕 🌙", anim: "nuit", son: ["", "chut"], texte: "Ensuite, il a dit à Simon : « Avance en pleine eau, et jetez vos filets. » Simon a répondu : « Maître, nous avons travaillé toute la nuit sans rien prendre ; mais, sur ta parole, je jetterai le filet. »" },
+    { scene: "🕸️ 😕 🌙", anim: "nuit", son: ["", "chut"], texte: "Ensuite, il a dit à Simon : « Avance en pleine eau, et jetez vos filets. » Simon a répondu : « Maître, nous avons travaillé toute la nuit et nous n'avons rien pris. Mais puisque tu le dis, je vais jeter le filet. »" },
     { scene: "🐟 🐟 🐠 🐟 🕸️", anim: "bulles", son: ["", "splash"], texte: "Et là, tant de poissons ! Le filet se déchirait. Les amis de l'autre barque sont venus aider, et les deux barques étaient si pleines qu'elles s'enfonçaient." },
     { scene: "🙇 🧔 💛", anim: "coeurs", son: ["", "coeur"], texte: "Simon Pierre est tombé aux genoux de Jésus. Jésus lui a dit : « Ne crains point ; désormais tu seras pêcheur d'hommes. »" },
     { scene: "🛶 🚶 🚶 🧔", anim: "soleil", son: ["", "pas"], texte: "Ils ont ramené les barques sur la plage, ils ont tout laissé, et ils ont suivi Jésus." }
@@ -524,10 +524,10 @@ window.HISTOIRES = [
     { scene: "🗼 ☁️ 😤", anim: "vent", son: ["", "toc"], texte: "« Bâtissons une ville et une tour qui touche le ciel. Faisons-nous un nom ! » Ils voulaient être grands et importants, sans Dieu." },
     { scene: "✨ 👀 🗼", anim: "eclat", son: ["", "magie"], texte: "L'Éternel est descendu pour voir la ville et la tour que les hommes bâtissaient." },
     { scene: "🗣️ ❓ 🤷", anim: "bulles", son: ["", "cloche"], texte: "Alors Dieu a mélangé leurs langues. Plus personne ne comprenait son voisin ! « Quoi ? » « Hein ? » Impossible de continuer à construire." },
-    { scene: "🚶 🌍 🚶", anim: "soleil", son: ["", "pas"], texte: "Ils ont arrêté de bâtir la ville et ils sont partis sur toute la terre. Cet endroit s'appelle Babel. Ce n'est pas en se croyant plus grands que Dieu qu'on réussit !" }
+    { scene: "🚶 🌍 🚶", anim: "soleil", son: ["", "pas"], texte: "Ils ont arrêté de bâtir la ville et ils sont partis sur toute la terre. Cet endroit s'appelle Babel. Dieu n'aime pas l'orgueil : il veut qu'on reste près de lui." }
   ],
   verset: { ref: "Psaume 127:1", texte: "Si l'Éternel ne bâtit la maison, Ceux qui la bâtissent travaillent en vain" },
-  famille: "Les hommes voulaient être plus grands que Dieu. Pourquoi est-ce important de rester humble ?",
+  famille: "Les hommes voulaient être plus grands que Dieu. Pourquoi c'est mieux de ne pas se croire plus grand que les autres ?",
   quiz: [
     { q: "Que voulaient construire les hommes ?", choix: ["Une tour jusqu'au ciel", "Un grand bateau", "Un pont"], bon: 0 },
     { q: "Qu'a fait Dieu ?", choix: ["Il a mélangé leurs langues", "Il a fait tomber la pluie", "Il leur a donné des briques"], bon: 0 },
@@ -560,7 +560,7 @@ window.HISTOIRES = [
     { scene: "🧔 ☁️ 👥", anim: "eclat", son: ["", "magie"], texte: "Avant de remonter au ciel, Jésus avait promis à ses amis : « Vous recevrez une puissance, le Saint-Esprit viendra sur vous. »" },
     { scene: "🏠 👥 🙏", anim: "soleil", son: ["", "chut"], texte: "Le jour de la Pentecôte, ils étaient tous ensemble dans la même maison, à Jérusalem." },
     { scene: "💨 🌪️ 🏠", anim: "vent", son: ["", "vent"], texte: "Tout à coup, un bruit est venu du ciel, comme un vent très fort, et il a rempli toute la maison !" },
-    { scene: "🔥 🔥 👥 ✨", anim: "feu", son: ["", "feu"], texte: "Des petites flammes, comme des langues de feu, se sont posées sur chacun d'eux. Ils ont tous été remplis du Saint-Esprit." },
+    { scene: "🔥 🔥 👥 ✨", anim: "feu", son: ["", "feu"], texte: "De petites flammes, comme des langues de feu, se sont posées sur chacun d'eux. Ils ont tous été remplis du Saint-Esprit." },
     { scene: "🗣️ 🌍 😲", anim: "eclat", son: ["", "cloche"], texte: "Ils se sont mis à parler d'autres langues ! Des gens venus de pays lointains les entendaient parler de Dieu dans leur propre langue." },
     { scene: "🧔 📣 👥👥👥", anim: "fete", son: ["", "hourra"], texte: "Pierre a parlé de Jésus à la foule. Ce jour-là, environ trois mille personnes ont cru et ont été baptisées. L'Église était née !" }
   ],
@@ -618,7 +618,7 @@ window.HISTOIRES = [
     { scene: "🐪 🚶🚶 🌅", anim: "soleil", son: ["", "pas"], texte: "Sur le chemin du retour, Marie et Joseph pensaient que Jésus marchait avec les autres voyageurs. Mais il était resté à Jérusalem !" },
     { scene: "😟 🔍 🏙️", anim: "vent", son: ["", "pas"], texte: "Ils ne l'ont pas trouvé. Alors ils sont retournés à Jérusalem pour le chercher, très inquiets." },
     { scene: "🕍 👦 👴👴", anim: "eclat", son: ["", "harpe"], texte: "Au bout de trois jours, ils l'ont trouvé dans le Temple, assis au milieu des maîtres. Il les écoutait et leur posait des questions. Tout le monde était étonné de ses réponses !" },
-    { scene: "👩 💬 👦", anim: "coeurs", son: ["", "cloche"], texte: "Marie lui a dit : « Mon enfant, nous te cherchions avec angoisse ! » Jésus a répondu : « Ne saviez-vous pas qu'il faut que je m'occupe des affaires de mon Père ? »" },
+    { scene: "👩 💬 👦", anim: "coeurs", son: ["", "cloche"], texte: "Marie lui a dit : « Mon enfant, nous te cherchions, nous étions très inquiets ! » Jésus a répondu : « Ne saviez-vous pas qu'il faut que je m'occupe des affaires de mon Père ? »" },
     { scene: "🏡 👨 👩 👦", anim: "coeurs", son: ["", "coeur"], texte: "Puis il est rentré à Nazareth avec eux, et il leur obéissait. Et Jésus grandissait en sagesse et en taille." }
   ],
   verset: { ref: "Luc 2:52", texte: "Et Jésus croissait en sagesse, en stature, et en grâce, devant Dieu et devant les hommes." },
@@ -639,7 +639,7 @@ window.HISTOIRES = [
     { scene: "📩 🌊 7️⃣", anim: "vagues", son: ["", "splash"], texte: "Élisée lui a fait dire : « Va, et lave-toi sept fois dans le Jourdain, et tu seras guéri. » Naaman s'est fâché : « C'est tout ? Il y a de plus belles rivières chez moi ! »" },
     { scene: "🧑‍🤝‍🧑 💬 🪖", anim: "eclat", son: ["", "cloche"], texte: "Ses serviteurs lui ont dit : « Si le prophète t'avait demandé quelque chose de difficile, tu l'aurais fait. Alors fais ce qu'il t'a dit ! »" },
     { scene: "🌊 💦 ✨ 😃", anim: "vagues", son: ["", "splash"], texte: "Naaman s'est plongé sept fois dans le Jourdain… et sa peau est devenue douce comme celle d'un petit enfant ! Il était guéri." },
-    { scene: "🙏 💛 ✨", anim: "fete", son: ["", "hourra"], texte: "Naaman est revenu voir Élisée et a dit : « Je reconnais qu'il n'y a point de Dieu sur toute la terre, si ce n'est en Israël. » Et tout avait commencé grâce à une petite fille !" }
+    { scene: "🙏 💛 ✨", anim: "fete", son: ["", "hourra"], texte: "Naaman est revenu voir Élisée et a dit : « Maintenant je sais : il n'y a pas d'autre Dieu sur toute la terre que le Dieu d'Israël ! » Et tout avait commencé grâce à une petite fille !" }
   ],
   verset: { ref: "2 Rois 5:15", texte: "je reconnais qu'il n'y a point de Dieu sur toute la terre, si ce n'est en Israël." },
   famille: "Une petite fille a parlé de Dieu à son maître. Même petit, on peut aider les autres ! À qui pourrais-tu parler de Dieu ?",
@@ -676,7 +676,7 @@ window.HISTOIRES = [
     { scene: "👑 ❓ 🧔", anim: "eclat", son: ["", "cloche"], texte: "Le roi lui a demandé : « Que demandes-tu ? » Néhémie a prié Dieu dans son cœur, puis il a répondu : « Envoie-moi là-bas, pour que je rebâtisse la ville. » Et le roi a dit oui !" },
     { scene: "🧱 👷👷👷 💪", anim: "soleil", son: ["", "toc"], texte: "À Jérusalem, Néhémie a dit au peuple : « Venez, rebâtissons la muraille ! » Ils ont répondu : « Levons-nous, et bâtissons ! » Chacun a pris sa part du travail." },
     { scene: "😠 🧔 🛡️", anim: "orage", son: ["", "tonnerre"], texte: "Des ennemis se moquaient d'eux et voulaient les arrêter. Néhémie a dit : « Ne les craignez pas ! Souvenez-vous du Seigneur. » Et ils ont continué à bâtir." },
-    { scene: "🏰 ✅ 5️⃣2️⃣", anim: "fete", son: ["", "hourra"], texte: "La muraille a été finie en cinquante-deux jours seulement ! Tout le monde a compris que c'était grâce à Dieu. Quelle grande fête de joie !" }
+    { scene: "🏰 ✅ 5️⃣2️⃣", anim: "fete", son: ["", "hourra"], texte: "La muraille a été finie en cinquante-deux jours seulement ! Même les ennemis ont compris que c'était grâce à Dieu. Quelle grande fête de joie !" }
   ],
   verset: { ref: "Néhémie 8:10", texte: "ne vous affligez pas, car la joie de l'Éternel sera votre force." },
   famille: "Néhémie a prié avant de parler au roi. Avant quoi pourrais-tu faire une petite prière, toi aussi ?",
@@ -690,7 +690,7 @@ window.HISTOIRES = [
   id: "josias", titre: "Josias, le roi de 8 ans", emoji: "📜", ref: "2 Rois 22 et 23", gratuit: false,
   ciel: ["#6D28D9", "#DDD6FE"],
   pages: [
-    { scene: "👦 👑 8️⃣", anim: "eclat", son: ["", "trompette"], texte: "Josias avait seulement huit ans quand il est devenu roi de Jérusalem ! Et il faisait ce qui est droit aux yeux de l'Éternel." },
+    { scene: "👦 👑 8️⃣", anim: "eclat", son: ["", "trompette"], texte: "Josias avait seulement huit ans quand il est devenu roi, à Jérusalem ! Et il faisait ce qui est droit aux yeux de l'Éternel." },
     { scene: "🏛️ 🔨 👷", anim: "soleil", son: ["", "toc"], texte: "Quand il a grandi, le roi Josias a fait réparer la maison de l'Éternel, le Temple, qui était abîmé." },
     { scene: "👴 📜 ✨", anim: "eclat", son: ["", "magie"], texte: "Pendant les travaux, le prêtre Hilkija a fait une découverte : « J'ai trouvé le livre de la loi dans la maison de l'Éternel ! » C'était la Parole de Dieu, oubliée depuis longtemps." },
     { scene: "📜 👂 👑 😢", anim: "nuit", son: ["", "chut"], texte: "On a lu le livre au roi. En entendant les paroles de Dieu, Josias a été très touché : son peuple n'obéissait plus à Dieu depuis longtemps. Il a pleuré devant l'Éternel." },
@@ -712,7 +712,7 @@ window.HISTOIRES = [
     { scene: "😇 🗣️ 🚶", anim: "eclat", son: ["", "magie"], texte: "Un ange du Seigneur a dit à Philippe : « Lève-toi, et va sur le chemin qui descend de Jérusalem à Gaza, dans le désert. » Philippe s'est levé, et il est parti." },
     { scene: "🏜️ 🛞 🐴 📜", anim: "soleil", son: ["", "pas"], texte: "Sur ce chemin, un grand ministre de la reine d'Éthiopie rentrait chez lui. Assis sur son char, il lisait un livre du prophète Ésaïe." },
     { scene: "🏃 🛞 ❓", anim: "vent", son: ["", "pas"], texte: "L'Esprit a dit à Philippe : « Approche-toi de ce char. » Philippe a couru et lui a demandé : « Comprends-tu ce que tu lis ? »" },
-    { scene: "🤷 📜 🤝", anim: "coeurs", son: ["", "pop"], texte: "« Comment le pourrais-je, si quelqu'un ne me guide ? » a répondu le voyageur. Et il a invité Philippe à monter s'asseoir à côté de lui." },
+    { scene: "🤷 📜 🤝", anim: "coeurs", son: ["", "pop"], texte: "« Comment comprendre, si personne ne m'explique ? » a répondu le voyageur. Et il a invité Philippe à monter s'asseoir à côté de lui." },
     { scene: "📜 🐑 ✝️", anim: "eclat", son: ["", "harpe"], texte: "Le livre parlait d'un agneau qui ne se défend pas. Alors Philippe lui a annoncé la bonne nouvelle de Jésus." },
     { scene: "💧 🙌 😊", anim: "bulles", son: ["", "splash"], texte: "Plus loin, ils ont vu de l'eau. « Voici de l'eau ! » a dit le voyageur. Il a fait arrêter le char, et Philippe l'a baptisé." },
     { scene: "🛞 😄 🌅", anim: "fete", son: ["", "hourra"], texte: "Puis Philippe a disparu, emmené par l'Esprit du Seigneur. Et le voyageur a continué sa route, tout joyeux !" }
@@ -729,8 +729,8 @@ window.HISTOIRES = [
   id: "emmaus", titre: "Sur le chemin d'Emmaüs", emoji: "🍞", ref: "Luc 24:13-35", gratuit: false,
   ciel: ["#9A3412", "#FED7AA"],
   pages: [
-    { scene: "🚶 🚶 😔 🛤️", anim: "nuit", son: ["", "pas"], texte: "Trois jours après la mort de Jésus, deux de ses disciples marchaient vers un village nommé Emmaüs. Ils étaient tout tristes." },
-    { scene: "🚶 🚶 🚶 ❓", anim: "vent", son: ["", "pas"], texte: "Jésus s'est approché et a marché avec eux. Mais leurs yeux étaient empêchés de le reconnaître ! « De quoi parlez-vous ? » leur a-t-il demandé." },
+    { scene: "🚶 🚶 😔 🛤️", anim: "nuit", son: ["", "pas"], texte: "Le troisième jour après la mort de Jésus, deux de ses disciples marchaient vers un village nommé Emmaüs. Ils étaient tout tristes." },
+    { scene: "🚶 🚶 🚶 ❓", anim: "vent", son: ["", "pas"], texte: "Jésus s'est approché et a marché avec eux. Mais ils ne le reconnaissaient pas ! « De quoi parlez-vous ? » leur a-t-il demandé." },
     { scene: "😢 ✝️ 👩‍👩‍👧 😇", anim: "nuit", son: ["", "chut"], texte: "L'un d'eux, Cléopas, a raconté : « Jésus est mort. Et ce matin, des femmes sont allées au tombeau : des anges leur ont dit qu'il est vivant ! »" },
     { scene: "📜 🚶 🔥", anim: "eclat", son: ["", "harpe"], texte: "Alors, en chemin, Jésus leur a expliqué tout ce que les Écritures disaient de lui, en commençant par Moïse et tous les prophètes." },
     { scene: "🏠 🌇 🙏", anim: "soleil", son: ["", "toc"], texte: "Le soir arrivait. « Reste avec nous ! » lui ont-ils dit. Et Jésus est entré dans la maison pour rester avec eux." },
@@ -750,7 +750,7 @@ window.HISTOIRES = [
   ciel: ["#0E7490", "#A5F3FC"],
   pages: [
     { scene: "🏠 👥👥👥 👥👥", anim: "soleil", son: ["", "pas"], texte: "Jésus était dans une maison, à Capernaüm. Il y avait tellement de monde que plus personne ne pouvait entrer, même pas devant la porte !" },
-    { scene: "🧑‍🤝‍🧑 🛏️ 🧑‍🤝‍🧑", anim: "vent", son: ["", "pas"], texte: "Quatre hommes sont arrivés. Ils portaient un ami couché sur un lit : il était paralysé, ses jambes ne pouvaient pas marcher." },
+    { scene: "🧑‍🤝‍🧑 🛏️ 🧑‍🤝‍🧑", anim: "vent", son: ["", "pas"], texte: "Quatre hommes sont arrivés. Ils portaient un ami couché sur un lit : il était paralysé, il ne pouvait pas marcher." },
     { scene: "😟 🚪 👥👥👥", anim: "nuit", son: ["", "chut"], texte: "Mais impossible d'approcher de Jésus, à cause de la foule ! Les quatre amis n'ont pas abandonné : ils avaient une idée." },
     { scene: "🧗 🏠 🔨 🕳️", anim: "eclat", son: ["", "toc"], texte: "Ils sont montés sur le toit de la maison, ils ont fait une ouverture… et ils ont descendu leur ami sur son lit, juste devant Jésus !" },
     { scene: "😊 💛 🛏️", anim: "coeurs", son: ["", "harpe"], texte: "Jésus, voyant leur foi, a dit au paralysé : « Mon enfant, tes péchés sont pardonnés. »" },
@@ -772,9 +772,9 @@ window.HISTOIRES = [
     { scene: "🌑 🚶‍♀️ 🪨", anim: "nuit", son: ["", "pas"], texte: "Le premier jour de la semaine, très tôt le matin, quand il faisait encore sombre, Marie de Magdala est allée au tombeau de Jésus. La pierre avait été enlevée !" },
     { scene: "🏃‍♀️ 🏃 🏃", anim: "vent", son: ["", "pas"], texte: "Elle a couru prévenir Pierre et un autre disciple. Ils sont venus en courant, ils ont vu le tombeau vide, puis ils sont rentrés chez eux." },
     { scene: "🚶‍♀️ 😢 🪨", anim: "nuit", son: ["", "chut"], texte: "Marie est restée dehors, près du tombeau, et elle pleurait. Elle s'est penchée pour regarder à l'intérieur." },
-    { scene: "😇 🤍 😇", anim: "eclat", son: ["", "magie"], texte: "Elle a vu deux anges vêtus de blanc. « Pourquoi pleures-tu ? » lui ont-ils demandé. « On a enlevé mon Seigneur, et je ne sais pas où on l'a mis. »" },
+    { scene: "😇 🤍 😇", anim: "eclat", son: ["", "magie"], texte: "Elle a vu deux anges vêtus de blanc. « Pourquoi pleures-tu ? » lui ont-ils demandé. Elle a répondu : « On a enlevé mon Seigneur, et je ne sais pas où on l'a mis. »" },
     { scene: "🌷 🧍 🚶‍♀️", anim: "soleil", son: ["", "harpe"], texte: "Elle s'est retournée et elle a vu Jésus, debout. Mais elle ne savait pas que c'était lui : elle pensait que c'était le jardinier !" },
-    { scene: "🗣️ 💛 😮", anim: "coeurs", son: ["", "cloche"], texte: "Alors Jésus lui a dit : « Marie ! » Elle a reconnu sa voix tout de suite. « Rabbouni ! » ce qui veut dire « Maître ! »" },
+    { scene: "🗣️ 💛 😮", anim: "coeurs", son: ["", "cloche"], texte: "Alors Jésus lui a dit : « Marie ! » Elle a reconnu sa voix tout de suite et s'est écriée : « Rabbouni ! », ce qui veut dire « Maître ! »" },
     { scene: "🏃‍♀️ 📣 🎉", anim: "fete", son: ["", "hourra"], texte: "Marie a couru annoncer la grande nouvelle aux disciples : « J'ai vu le Seigneur ! »" }
   ],
   verset: { ref: "Jean 20:16", texte: "Jésus lui dit: Marie! Elle se retourna, et lui dit en hébreu: Rabbouni! C'est-à-dire, Maître!" },
@@ -804,10 +804,10 @@ window.PERSONNAGES = [
   { nom: "Élie", emoji: "🐦", indices: ["J'ai dit au roi Achab qu'il ne pleuvrait plus.", "J'étais un prophète.", "Des corbeaux m'apportaient à manger."] },
   { nom: "Gédéon", emoji: "🎺", indices: ["Je battais mon blé en cachette.", "Un ange m'a appelé « vaillant héros ».", "Avec trois cents hommes, j'ai soufflé dans des trompettes."] },
   { nom: "Pierre", emoji: "🛶", indices: ["J'étais pêcheur.", "J'étais un ami de Jésus.", "J'ai marché sur l'eau."] },
-  { nom: "Josué", emoji: "🎺", indices: ["J'ai conduit le peuple après Moïse.", "Nous avons fait sept fois le tour d'une ville.", "Les murailles de Jéricho sont tombées."] },
+  { nom: "Josué", emoji: "🧱", indices: ["J'ai conduit le peuple après Moïse.", "Nous avons fait sept fois le tour d'une ville.", "Les murailles de Jéricho sont tombées."] },
   { nom: "Marthe", emoji: "🍲", indices: ["J'ai reçu Jésus dans ma maison.", "Ma sœur s'appelle Marie.", "Je courais partout pour tout préparer."] },
   { nom: "Jacob", emoji: "🪜", indices: ["Je suis le petit-fils d'Abraham.", "J'ai dormi avec une pierre pour oreiller.", "J'ai rêvé d'une échelle jusqu'au ciel."] },
   { nom: "Paul", emoji: "⛓️", indices: ["J'ai voyagé très loin pour parler de Jésus.", "Avec mon ami Silas, j'ai chanté en prison.", "Les portes se sont ouvertes avec un tremblement de terre."] },
-  { nom: "Josias", emoji: "📜", indices: ["Je suis devenu roi quand j'étais encore un enfant.", "On a retrouvé un livre très important dans le Temple.", "J'avais huit ans quand je suis devenu roi."] },
+  { nom: "Josias", emoji: "📜", indices: ["J'ai fait réparer le Temple.", "On y a retrouvé le livre de la loi.", "J'avais huit ans quand je suis devenu roi."] },
   { nom: "Bartimée", emoji: "👀", indices: ["J'étais assis au bord de la route.", "On me disait de me taire, mais je criais plus fort.", "J'étais aveugle et Jésus m'a guéri."] }
 ];

@@ -386,7 +386,8 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .carteM{position:relative;border:4px solid #fff;background:radial-gradient(circle,rgba(255,255,255,.22) 0 22%,transparent 23%),repeating-linear-gradient(45deg,#7B5CFF 0 10px,#6F4FF5 10px 20px);box-shadow:0 5px 0 var(--violet-d),inset 0 0 0 3px rgba(255,255,255,.25);transition:transform .45s cubic-bezier(.3,1.4,.5,1),background .2s}
 .carteM:not(.ouverte):not(.trouvee)::before{content:"✦";position:absolute;color:#fff;font-size:1.8rem;opacity:.9}
 .carteM.ouverte,.carteM.trouvee{background:#fff;border-color:#fff}
-.carteM.trouvee{opacity:1;box-shadow:0 0 0 4px var(--vert),0 5px 0 var(--vert-d)}
+.carteM.trouvee{opacity:1;box-shadow:0 0 0 4px var(--vert),0 5px 0 var(--vert-d);animation:brillePaire .7s ease-out}
+@keyframes brillePaire{0%{box-shadow:0 0 0 4px var(--vert),0 0 0 0 rgba(34,181,115,.7)}100%{box-shadow:0 0 0 4px var(--vert),0 0 0 22px rgba(34,181,115,0)}}
 /* Quiz : mauvaise réponse lisible, bonne réponse qui « saute » */
 .choix .btn.faux,.choix .btn.faux[disabled]{background:#FFE8E8;color:#B42318;box-shadow:0 6px 0 #F6B8B8;opacity:1}
 .choix .btn.bon{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
@@ -614,7 +615,7 @@ const SANS_VOIX = ["jericho", "peche", "marthe", "babel", "jacob", "pentecote", 
 const VOIX_CONTEUR = window.HISTOIRES.map(x => x.id).filter(id => !SANS_VOIX.includes(id)); // les 25 histoires ont leur voix de conteur
 // Pages corrigées en attente d'un nouvel enregistrement (crédits ElevenLabs recharge le 14/01) : voix de l'appareil en attendant.
 // Index : 0 = titre et page 1, n = numéro de page (le verset = nombre de pages).
-const A_REENREGISTRER = {"creation":[1,2,4],"noe":[0,1,4,5],"abraham":[5],"joseph":[4],"david":[2],"daniel":[1],"esther":[3],"noel":[1,2],"enfants":[1],"tempete":[3],"pains":[0,2],"zachee":[4],"samaritain":[4],"paques":[3],"elie":[0,4],"gedeon":[1],"pierre":[5],"merci":[3,4]};
+const A_REENREGISTRER = {"creation":[1,2,4],"noe":[0,1,4,5],"abraham":[5],"joseph":[4],"david":[2],"daniel":[1],"esther":[3],"noel":[1,2],"enfants":[1],"tempete":[3],"pains":[0,2,4],"zachee":[4],"samaritain":[3,4],"paques":[3],"elie":[0,2,3,4],"gedeon":[1],"pierre":[5],"merci":[3,4]};
 const fichierConteur = (id, k) => VOIX_CONTEUR.includes(id) && !(A_REENREGISTRER[id] || []).includes(k) ? `audio/${id}/${k}.mp3` : null;
 let voixFr = null, audioEnCours = null;
 function chargeVoix() { const v = speechSynthesis.getVoices(); voixFr = v.find(x => /fr[-_]FR/i.test(x.lang) && /google|amelie|thomas|audrey|marie/i.test(x.name)) || v.find(x => /^fr/i.test(x.lang)) || null; }
@@ -725,13 +726,15 @@ function fermerCouche(silencieux) {
   if (!couche) return;
   couche.remove(); couche = null; document.body.style.overflow = "";
   if (silencieux) return;
-  try { if (history.state && history.state.couche) history.back(); } catch {}
+  try { if (history.state && history.state.couche) { retourInterne++; history.back(); } } catch {}
   rendre();
 }
 // Bouton retour d'Android : ferme d'abord la fenêtre ouverte, puis l'écran plein (jeu, histoire), puis revient à l'onglet Histoires.
 // Une entrée « garde » dans l'historique évite de quitter l'appli au premier appui.
 const garde = () => { try { if (!(history.state && history.state.garde)) history.pushState({ garde: 1 }, ""); } catch {} };
+let retourInterne = 0; // nos propres history.back() : on ne referme rien quand ils arrivent
 addEventListener("popstate", e => {
+  if (retourInterne > 0) { retourInterne--; return; }
   if (document.querySelector(".voile:not(.pause)")) {
     fermerBoite();
     try { couche ? history.pushState({ couche: 1 }, "") : garde(); } catch {}
@@ -1030,9 +1033,9 @@ function quiz(hist, corps, bas, annonce, feteFin) {
   function pose() {
     corps.innerHTML = ""; bas.innerHTML = "";
     const Q = hist.quiz[q];
-    const bonne = Q.choix[Q.bon];
+    const bonne = Q.choix[Q.bon], melange = shuffle(Q.choix);
     corps.append(h("p", { class: "texte" }, `Question ${q + 1} / ${hist.quiz.length}`, h("br"), Q.q),
-      h("div", { class: "choix" }, shuffle(Q.choix).map(c => h("button", { class: "btn blanc large rep", onclick: e => {
+      h("div", { class: "choix" }, melange.map(c => h("button", { class: "btn blanc large rep", onclick: e => {
         if (e.target.closest(".ecoute")) return;
         const b = e.currentTarget;
         if (c === bonne) {
@@ -1041,7 +1044,7 @@ function quiz(hist, corps, bas, annonce, feteFin) {
           apres(900, () => { q++; essai = 0; q < hist.quiz.length ? pose() : fin(); });
         } else { sfx.faux(); essai++; b.classList.add("faux", "secoue"); b.disabled = true; }
       } }, h("span", {}, c), h("span", { class: "ecoute", role: "button", "aria-label": "Écouter : " + c, onclick: e => { e.stopPropagation(); dire(c, null, true); } }, "🔊")))));
-    annonce(Q.q + " " + Q.choix.join(", ou, "));
+    annonce(Q.q + " " + melange.join(", ou, "));
   }
   function fin() {
     const avant = p.quiz[hist.id] || 0;
@@ -1136,22 +1139,23 @@ function jeuMemory() {
     const cols = innerWidth > innerHeight * 1.3 ? Math.ceil(cartes.length / 2) : colonnes;
     const grille = h("div", { class: "memo", style: `grid-template-columns:repeat(${cols},1fr);max-width:${cols > 4 ? 900 : 560}px` });
     cartes.forEach(em => {
-      const c = h("button", { class: "carteM", "aria-label": "Carte" }, h("span", {}, em));
+      const c = h("button", { class: "carteM", "aria-label": "Carte cachée" }, h("span", {}, em));
       c.onclick = () => {
         if (bloque || c.classList.contains("ouverte") || c.classList.contains("trouvee")) return;
-        sfx.tap(); c.classList.add("ouverte"); ouvertes.push(c);
+        sfx.tap(); c.classList.add("ouverte"); c.setAttribute("aria-label", "Carte " + em); ouvertes.push(c);
         if (ouvertes.length === 2) {
           coups++; bloque = true;
           const [a, b] = ouvertes;
           if (a.textContent === b.textContent) {
-            apres(400, () => { sfx.bon(); a.classList.add("trouvee"); b.classList.add("trouvee"); ouvertes = []; bloque = false; if (++trouvees === paires) finJeu("memory", coups <= paires + 3 ? 3 : coups <= paires * 2 ? 2 : 1, () => partie(paires, colonnes)); });
-          } else apres(900, () => { a.classList.remove("ouverte"); b.classList.remove("ouverte"); ouvertes = []; bloque = false; });
+            apres(400, () => { sfx.bon(); a.classList.add("trouvee"); b.classList.add("trouvee"); ouvertes = []; bloque = false; if (++trouvees === paires) finJeu("memory", coups <= paires * 2 ? 3 : coups <= paires * 3 ? 2 : 1, () => partie(paires, colonnes)); });
+          } else apres(900, () => { a.classList.remove("ouverte"); b.classList.remove("ouverte"); a.setAttribute("aria-label", "Carte cachée"); b.setAttribute("aria-label", "Carte cachée"); ouvertes = []; bloque = false; });
         }
       };
       grille.append(c);
     });
     zone.innerHTML = "";
     zone.append(h("div", { class: "corps", style: "justify-content:flex-start" }, grille));
+    dire("Retourne deux cartes. Trouve les images pareilles !");
   }
 }
 
@@ -1342,7 +1346,7 @@ function jeuRelie() {
         if (choisi.emoji === x.emoji) {
           fini(nb, b); sfx.bon(); nb.classList.remove("choisi"); dire(choisi.nom + " ! Bravo !"); choisi = null;
           if (++trouves === n) apres(900, () => finJeu("relie", erreurs === 0 ? 3 : erreurs < 3 ? 2 : 1, () => partie(n)));
-        } else { erreurs++; sfx.faux(); b.classList.add("secoue"); apres(420, () => b.classList.remove("secoue")); dire("Ce n'est pas celui de " + choisi.nom + ". Essaie encore !"); }
+        } else { erreurs++; sfx.faux(); b.classList.add("secoue"); apres(420, () => b.classList.remove("secoue")); dire("Ce n'est pas celui " + (/^[AEIOUYÉÈ]/.test(choisi.nom) ? "d'" : "de ") + choisi.nom + ". Essaie encore !"); }
       };
       droite.append(b);
     });
@@ -1434,7 +1438,7 @@ function jeuVraiFaux() {
       };
       const msg = h("p", { class: "small", style: "min-height:1.5em;font-weight:900" });
       zone.innerHTML = "";
-      zone.append(h("div", { class: "texte center" }, h("p", { class: "muted small" }, `${x.emoji} ${x.titre} · ${t + 1} / ${qs.length}`), h("p", {}, q.q), h("p", { style: "margin-top:10px;color:var(--violet-d);font-size:1.4em" }, "« " + propose + " »"), msg),
+      zone.append(h("div", { class: "texte center" }, h("p", { class: "muted small" }, `${x.emoji} ${x.titre} · ${t + 1} / ${qs.length}`), h("p", {}, q.q), h("p", { style: "margin-top:10px;color:var(--violet-d);font-size:1.4em" }, /^«/.test(propose) ? propose : "« " + propose + " »"), msg),
         h("div", { class: "vf" }, h("button", { class: "btn vert", onclick: () => reponse(true) }, "👍 Vrai"), h("button", { class: "btn", style: "background:var(--rouge);box-shadow:0 6px 0 #B83232", onclick: () => reponse(false) }, "👎 Faux")));
       dire(q.q + " Réponse : " + propose + ". Vrai ou faux ?");
     }
@@ -1462,6 +1466,7 @@ function jeuImage() {
   coucheJeu("🖼️ Puzzle image", ["#FF6FA8", "#FFC3DA"], zone);
   function choix() {
     zone.innerHTML = "";
+    dire("Choisis une image !");
     zone.append(h("div", { class: "texte center" }, "Choisis une image"),
       h("div", { class: "grille", style: "width:100%;max-width:700px" }, HIST.map(x => {
         const ok = ouvert(x);
@@ -1481,7 +1486,7 @@ function jeuImage() {
     const pg = x.pages[Math.floor(Math.random() * x.pages.length)];
     const img = imageHistoire(x, pg);
     let ordre; do { ordre = shuffle([...Array(n * n).keys()]); } while (ordre.every((v, k) => v === k));
-    let choisie = null, coups = 0;
+    let choisie = null, coups = 0, dejaDit = false;
     const taquin = h("div", { class: "taquin", style: `grid-template-columns:repeat(${n},1fr)` });
     let gagnee = false;
     function dessine() {
@@ -1490,7 +1495,7 @@ function jeuImage() {
         const b = h("button", { class: "piece" + (v === k ? " bien" : "") + (choisie === k ? " choisie" : ""), "aria-label": "Pièce " + (k + 1), style: `background-image:url(${img});background-size:${n * 100}% ${n * 100}%;background-position:${(v % n) / (n - 1) * 100}% ${Math.floor(v / n) / (n - 1) * 100}%` });
         b.onclick = () => {
           if (gagnee) return;
-          if (choisie === null) { choisie = k; SONS.pop(2); return dessine(); }
+          if (choisie === null) { choisie = k; SONS.pop(2); if (!coups && !dejaDit) { dejaDit = true; dire("Maintenant, touche la pièce où elle doit aller !"); } return dessine(); }
           if (choisie !== k) { [ordre[choisie], ordre[k]] = [ordre[k], ordre[choisie]]; coups++; SONS.pop(6); }
           choisie = null; dessine();
           if (ordre.every((v, j) => v === j)) { gagnee = true; SONS.harpe(); apres(600, () => finJeu("image", coups <= n * n ? 3 : coups <= n * n * 1.6 ? 2 : 1, () => partie(x, n))); }
@@ -1499,6 +1504,7 @@ function jeuImage() {
       });
     }
     dessine();
+    dire("Refais l'image ! Touche une pièce, puis touche une autre pièce pour les échanger.");
     zone.innerHTML = "";
     zone.append(h("div", { class: "row", style: "gap:14px" }, h("img", { src: img, alt: "Modèle", style: "width:90px;height:90px;border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.15)" }), h("p", { class: "texte", style: "padding:10px 14px;font-size:1rem" }, "Touche deux pièces pour les échanger.")), taquin,
       h("button", { class: "btn blanc", onclick: choix }, chev("g", 22), "Images"));
