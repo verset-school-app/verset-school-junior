@@ -387,7 +387,14 @@ function grogne() {
 
 /* ============ Voix : conteur enregistré quand il existe, sinon voix de l'appareil ============ */
 // Histoires lues par le conteur (fichiers audio/<id>/<n>.mp3 : 0 = titre et page 1, puis une page par fichier, le dernier = verset).
+const pluriel = (n, un, plusieurs) => n + " " + (n > 1 ? (plusieurs || un + "s") : un);
+// Espaces insécables fines avant ! ? : ; » et après « (évite un « ! » seul en début de ligne)
+const typo = t => t.replace(/ ([!?:;»])/g, "\u202F$1").replace(/« /g, "«\u202F");
 const VOIX_CONTEUR = window.HISTOIRES.map(x => x.id); // les 25 histoires ont leur voix de conteur
+// Pages corrigées en attente d'un nouvel enregistrement (crédits ElevenLabs recharge le 14/01) : voix de l'appareil en attendant.
+// Index : 0 = titre et page 1, n = numéro de page (le verset = nombre de pages).
+const A_REENREGISTRER = {"creation":[1,2,4],"noe":[0,1,4,5],"abraham":[5],"joseph":[4],"david":[2],"daniel":[1],"esther":[3],"noel":[1,2],"enfants":[1],"tempete":[3],"pains":[0,2],"zachee":[4],"samaritain":[4],"paques":[3],"elie":[0,4],"gedeon":[1],"pierre":[5],"merci":[3,4]};
+const fichierConteur = (id, k) => VOIX_CONTEUR.includes(id) && !(A_REENREGISTRER[id] || []).includes(k) ? `audio/${id}/${k}.mp3` : null;
 let voixFr = null, audioEnCours = null;
 function chargeVoix() { const v = speechSynthesis.getVoices(); voixFr = v.find(x => /fr[-_]FR/i.test(x.lang) && /google|amelie|thomas|audrey|marie/i.test(x.name)) || v.find(x => /^fr/i.test(x.lang)) || null; }
 if ("speechSynthesis" in window) { chargeVoix(); speechSynthesis.onvoiceschanged = chargeVoix; }
@@ -467,7 +474,7 @@ function entete() {
   return h("header", { class: "entete" },
     h("button", { class: "avatar", "aria-label": "Changer d'enfant", onclick: choisirProfil }, p.avatar),
     h("div", {}, h("p", { class: "muted small" }, "Bonjour"), h("h1", {}, p.nom + " !")),
-    h("div", { class: "etoiles", "aria-label": p.etoiles + " étoiles" }, "⭐ ", p.etoiles));
+    h("div", { class: "etoiles", "aria-label": pluriel(p.etoiles, "étoile") }, "⭐ ", p.etoiles));
 }
 // Couche plein écran (lecteur, jeux) : le bouton retour d'Android la ferme.
 function ouvrirCouche(el) {
@@ -622,7 +629,6 @@ function lireHistoire(hist) {
   lect.append(fx, h("div", { class: "haut" }, h("button", { class: "rond", "aria-label": "Fermer", onclick: () => fermerCouche() }, "✖"), progres,
     h("button", { class: "rond", "aria-label": "Écouter", onclick: () => { sfx.tap(); lireAVoix(); } }, "🔊")), corps, bas);
 
-  const conteur = VOIX_CONTEUR.includes(hist.id);
   let texteCourant = "", fichier = null;
   const lireAVoix = () => dire(texteCourant, fichier);
   const changeFx = type => { const nv = ambiance(type); fx.replaceWith(nv); fx = nv; };
@@ -640,9 +646,9 @@ function lireHistoire(hist) {
         s.onclick = () => { s.classList.remove("hop"); void s.offsetWidth; s.classList.add("hop"); SONS.pop(k * 3); };
         return s;
       }));
-      corps.append(sc, h("p", { class: "texte" }, pg.texte));
+      corps.append(sc, h("p", { class: "texte" }, typo(pg.texte)));
       texteCourant = (i === 0 ? hist.titre + ". " : "") + pg.texte;
-      fichier = conteur ? `audio/${hist.id}/${i}.mp3` : null;
+      fichier = fichierConteur(hist.id, i);
       if (pg.son) {
         minuteur = setTimeout(jouerSon, 300);
         delai = 1100;
@@ -654,7 +660,7 @@ function lireHistoire(hist) {
       corps.append(h("div", { class: "scene", "aria-hidden": "true" }, "📜"),
         h("div", { class: "verset" }, h("p", { class: "muted small" }, "Le verset à retenir"), h("q", {}, hist.verset.texte), h("p", { class: "ref" }, hist.verset.ref)));
       texteCourant = "Le verset à retenir. " + hist.verset.texte + " " + hist.verset.ref.replace(":", ", verset ");
-      fichier = conteur ? `audio/${hist.id}/${n}.mp3` : null;
+      fichier = fichierConteur(hist.id, n);
       SONS.magie();
       if (!p.lus[hist.id]) { p.lus[hist.id] = true; gagne(1); }
       bas.append(h("button", { class: "btn blanc", onclick: () => { sfx.page(); i--; maj(); } }, "⬅️"),
@@ -691,7 +697,8 @@ function quiz(hist, corps, bas, annonce, feteFin) {
   }
   function fin() {
     const avant = p.quiz[hist.id] || 0;
-    if (score > avant) { gagne(score - avant); p.quiz[hist.id] = score; save(); }
+    if (score > avant) gagne(score - avant);
+    p.quiz[hist.id] = Math.max(score, avant); save();
     corps.innerHTML = ""; bas.innerHTML = "";
     sfx.bravo(); confettis(); feteFin && feteFin();
     corps.append(h("div", { class: "scene saute" }, hist.emoji),
@@ -1095,10 +1102,10 @@ function vueTresors() {
   const appris = HIST.filter(x => p.versets[x.id] || p.lus[x.id]);
   return [
     h("h2", {}, "🏆 Mes trésors"),
-    h("div", { class: "carte row" }, h("span", { style: "font-size:3rem" }, "⭐"), h("div", {}, h("h1", {}, p.etoiles + " étoiles"), h("p", { class: "muted small" }, prochainTitre(p.etoiles)))),
+    h("div", { class: "carte row" }, h("span", { style: "font-size:3rem" }, "⭐"), h("div", {}, h("h1", {}, pluriel(p.etoiles, "étoile")), h("p", { class: "muted small" }, prochainTitre(p.etoiles)))),
     h("div", { class: "carte col" }, h("h2", {}, "Mon album d'autocollants"),
       h("p", { class: "muted small" }, "Termine le quiz d'une histoire pour gagner son autocollant."),
-      h("div", { class: "album" }, HIST.map(x => h("button", { class: "sticker" + (p.quiz[x.id] != null ? "" : " vide"), "aria-label": x.titre, onclick: () => { sfx.tap(); if (p.quiz[x.id] != null) dire(x.titre); else toast("Lis « " + x.titre + " » pour le gagner !"); } }, x.emoji)))),
+      h("div", { class: "album" }, HIST.map(x => h("button", { class: "sticker" + (p.quiz[x.id] != null ? "" : " vide"), "aria-label": x.titre, onclick: () => { sfx.tap(); if (p.quiz[x.id] != null) dire(x.titre); else toast("Termine le quiz de « " + x.titre + " » pour le gagner !"); } }, x.emoji)))),
     h("div", { class: "carte col" }, h("h2", {}, "Mes versets"),
       appris.length ? appris.map(x => h("button", { class: "row", style: "text-align:left;padding:8px 0;border-bottom:2px dashed var(--line)", onclick: () => dire(x.verset.texte + " " + x.verset.ref.replace(":", ", verset ")) },
         h("span", { style: "font-size:2rem" }, p.versets[x.id] ? "🏅" : x.emoji), h("span", {}, h("span", { style: "font-family:Georgia,serif;font-weight:600" }, "« " + x.verset.texte + " »"), h("br"), h("span", { class: "muted small" }, x.verset.ref, " 🔊"))))
@@ -1168,7 +1175,7 @@ function carteAbonnement(maj) {
   return h("section", { class: "carte", id: "abonnement" },
     h("h2", {}, "✨ Junior Premium"),
     actif ? h("p", {}, "✅ Premium est actif jusqu'au ", h("b", {}, new Date(S.premium.jusqua).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })), S.premium.source === "demo" ? " (démo)" : "", ".")
-      : h("p", {}, `Version gratuite : ${HIST.filter(x => x.gratuit).length} histoires sur ${HIST.length}. Premium débloque toutes les histoires, tous les niveaux de jeux, les personnages et les coloriages, sans publicité.`),
+      : h("p", {}, `Version gratuite : ${HIST.filter(x => x.gratuit).length} histoires sur ${HIST.length}. Premium débloque toutes les histoires, tous les niveaux de jeux, les personnages et les coloriages.`),
     h("ul", { style: "margin:0;padding-left:1.2em" }, h("li", {}, `${HIST.length} histoires de la Bible animées et lues à voix haute, et de nouvelles histoires ajoutées régulièrement`), h("li", {}, "Tous les jeux et tous les niveaux : Puzzle image, Vrai ou faux, grands labyrinthes, arche à 8 paires, Memory difficile, Qui suis-je ?, versets, coloriages"), h("li", {}, "Jusqu'à 4 profils enfants"), h("li", {}, "Sans publicité, sans compte, données gardées sur l'appareil")),
     CFG.offres.map(o => h("button", { class: "offre" + (o.conseille ? " conseille" : ""), onclick: () => acheter(o) },
       h("div", {}, h("p", { style: "font-weight:900" }, o.titre, " ", o.conseille ? h("span", { class: "tag" }, "Le plus choisi") : null), h("p", { class: "muted small" }, o.detail)),
@@ -1192,7 +1199,7 @@ function carteEnfants(maj) {
         h("div", { class: "row" }, h("span", { style: "font-size:2rem" }, p.avatar), h("b", { style: "flex:1" }, p.nom),
           h("button", { class: "small", style: "color:var(--violet-d);font-weight:800", onclick: () => { const n = prompt("Nouveau prénom", p.nom); if (n && n.trim()) { p.nom = n.trim().slice(0, 16); save(); maj(); } } }, "Renommer"),
           S.profils.length > 1 ? h("button", { class: "small", style: "color:var(--rouge);font-weight:800", onclick: () => { if (confirm("Supprimer le profil de " + p.nom + " et sa progression ?")) { S.profils = S.profils.filter(x => x !== p); if (S.actif === p.id) S.actif = S.profils[0].id; save(); maj(); } } }, "Supprimer") : null),
-        h("div", { class: "stat" }, h("span", {}, `📖 ${lus}/${HIST.length} histoires`), h("span", {}, `⭐ ${p.etoiles} étoiles`), h("span", {}, `🏅 ${versets} versets reconstitués`), h("span", {}, `⏱️ ${p.totalMin || 0} min au total`), h("span", {}, `🗓️ ${p.temps.jour === today() ? p.temps.min : 0} min aujourd'hui`)));
+        h("div", { class: "stat" }, h("span", {}, `📖 ${lus}/${HIST.length} histoires`), h("span", {}, `⭐ ${pluriel(p.etoiles, "étoile")}`), h("span", {}, `🏅 ${pluriel(versets, "verset reconstitué", "versets reconstitués")}`), h("span", {}, `⏱️ ${p.totalMin || 0} min au total`), h("span", {}, `🗓️ ${p.temps.jour === today() ? p.temps.min : 0} min aujourd'hui`)));
     }),
     S.profils.length < max ? h("button", { class: "btn blanc", onclick: () => ajouterEnfant(maj) }, "➕ Ajouter un enfant")
       : S.profils.length < 4 ? h("p", { class: "muted small" }, "Plusieurs profils enfants sont inclus dans Premium.") : null);
