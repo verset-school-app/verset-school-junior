@@ -16,9 +16,8 @@ Un tour d'amélioration toutes les 2 h, mis en ligne à chaque tour (accord du p
 - [ ] À tester sur un vrai iPhone : lecture automatique du conteur
 
 ## À faire – enrichissement
-- [ ] Nouvelles histoires (fidèles à la Bible, verset vérifié) : la tour de Babel, Jacob et l'échelle, Josué et Jéricho, Néhémie, Marie et Marthe, la pêche miraculeuse, la Pentecôte, Paul et Silas
-- [ ] Parcours « Une histoire par jour » (calendrier, petite récompense quotidienne)
-- [ ] Nouveaux jeux : « Remets l'histoire dans l'ordre » (en images, sans lire), rythme / chanson, mots à relier pour les lecteurs
+- [ ] Nouvelles histoires (fidèles à la Bible, verset vérifié) : la tour de Babel, Jacob et l'échelle, Néhémie, la Pentecôte, Paul et Silas
+- [ ] Nouveaux jeux : rythme / chanson, mots à relier pour les lecteurs
 - [ ] Mode « Histoire du soir » (ambiance calme, lumière douce, lecture enchaînée)
 - [ ] Prières courtes (matin, repas, soir)
 - [ ] Album : nouveaux autocollants liés aux nouvelles histoires
@@ -26,7 +25,7 @@ Un tour d'amélioration toutes les 2 h, mis en ligne à chaque tour (accord du p
 
 ## Attend la recharge ElevenLabs (14/01/2027) ou des crédits en plus
 - [ ] Réenregistrer les 27 passages corrigés (liste `A_REENREGISTRER` dans index.html, texte prêt dans `outils/a_reenregistrer.txt`, ordre dans `outils/a_reenregistrer_ordre.json`) puis vider la liste
-- [ ] Voix des nouvelles histoires (d'ici là : voix de l'appareil)
+- [ ] Voix des nouvelles histoires : jericho, peche, marthe (liste `SANS_VOIX` dans index.html ; d'ici là : voix de l'appareil)
 
 ## Attend le propriétaire
 - [ ] Liens de paiement, `demo: false`, `modeCreateur: false`
@@ -34,6 +33,7 @@ Un tour d'amélioration toutes les 2 h, mis en ligne à chaque tour (accord du p
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Tour 3 : 3 nouvelles histoires Premium (Les murailles de Jéricho, La pêche extraordinaire, Marthe et Marie) avec quiz, versets vérifiés sur la Segond 1910, Josué et Marthe dans « Qui suis-je ? » ; « L'histoire du jour » sur l'accueil (+2 ⭐ une fois par jour, série de jours) ; nouveau jeu « Dans l'ordre ! » (remettre l'histoire en images, 3 images gratuit, 4 en Premium)
 - Tour 2 : téléphone en paysage utilisable (0 écran bloquant sur 182, contre 128), quiz et Memory lisibles en paysage ; voix gardées hors connexion (cache audio séparé) + bouton « Télécharger les voix » chez les parents ; bouton 🔊 sur chaque réponse du quiz, mots lus dans « Verset en désordre » ; plus rien ne continue après avoir quitté un jeu ; Puzzle image sans étoiles infinies ; coloriage : étoiles seulement après avoir colorié ; limite de temps comptée pour tout l'appareil et vérifiée au démarrage ; jour calculé à l'heure locale ; « Code oublié » protégé contre les essais en rafale ; la démo n'efface plus une licence achetée ; données abîmées réparées au lieu d'un écran blanc ; « Lecture automatique » coupée = plus de voix dans les jeux ; voix coupée quand l'appli passe en arrière-plan ; histoires gratuites en premier en version gratuite ; ouverture sautée si « réduire les animations » ; noms lisibles pour les lecteurs d'écran (avatars, couleurs, flèches)
 - Tour 1 : 21 histoires corrigées pour coller au texte biblique (Esther, Création, Noé, Pâques, Élie, Dix malades…), quiz et « Qui suis-je ? » sans réponses ambiguës, autocollant toujours donné en fin de quiz, accords « 1 étoile », typographie française
 - 25 histoires lues par le conteur (ElevenLabs Starter, licence commerciale)

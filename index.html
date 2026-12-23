@@ -267,6 +267,19 @@ a{color:var(--violet-d)}
 .bandeau-createur{background:#2B2147;color:#FFE14D;border-radius:14px;padding:8px 12px;font-size:.85rem;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+.du-jour{display:flex;align-items:center;gap:16px;width:100%;padding:16px 18px;border-radius:var(--r);color:#fff;text-align:left;margin-bottom:18px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.du-jour .em{font-size:3.2rem;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18));animation:flotte 3.5s ease-in-out infinite}
+.du-jour .t{font-size:1.35rem;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.28)}
+.du-jour .s{font-size:.95rem;font-weight:800;opacity:.95;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.du-jour .col{display:flex;flex-direction:column;gap:2px}
+.ordre-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:760px}
+.ordre-g.q{grid-template-columns:repeat(2,1fr)}
+@media (orientation:landscape){.ordre-g.q{grid-template-columns:repeat(4,1fr)}}
+.ordre-c{position:relative;background:#fff;border-radius:var(--r);padding:18px 8px;min-height:110px;box-shadow:0 6px 0 rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center}
+.ordre-c .sc{font-size:clamp(1.6rem,7vw,2.6rem);letter-spacing:.04em;line-height:1.2}
+.ordre-c .num{position:absolute;top:-10px;left:-8px;min-width:40px;height:40px;border-radius:50%;background:var(--vert);color:#fff;font-weight:900;font-size:1.3rem;display:none;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--vert-d)}
+.ordre-c.ok{outline:4px solid var(--vert)}
+.ordre-c.ok .num{display:flex}
 /* ---- Finitions du 23/12 : paysage, lisibilité, accessibilité ---- */
 .lecteur{overflow-y:auto}
 .corps:has(.choix){flex-direction:column!important}
@@ -428,7 +441,9 @@ function grogne() {
 const pluriel = (n, un, plusieurs) => n + " " + (n > 1 ? (plusieurs || un + "s") : un);
 // Espaces insécables fines avant ! ? : ; » et après « (évite un « ! » seul en début de ligne)
 const typo = t => t.replace(/ ([!?:;»])/g, "\u202F$1").replace(/« /g, "«\u202F");
-const VOIX_CONTEUR = window.HISTOIRES.map(x => x.id); // les 25 histoires ont leur voix de conteur
+// Histoires enregistrées par le conteur (ElevenLabs). Les autres sont lues par la voix de l'appareil.
+const SANS_VOIX = ["jericho", "peche", "marthe"]; // à enregistrer à la recharge des crédits (14/01/2027)
+const VOIX_CONTEUR = window.HISTOIRES.map(x => x.id).filter(id => !SANS_VOIX.includes(id)); // les 25 histoires ont leur voix de conteur
 // Pages corrigées en attente d'un nouvel enregistrement (crédits ElevenLabs recharge le 14/01) : voix de l'appareil en attendant.
 // Index : 0 = titre et page 1, n = numéro de page (le verset = nombre de pages).
 const A_REENREGISTRER = {"creation":[1,2,4],"noe":[0,1,4,5],"abraham":[5],"joseph":[4],"david":[2],"daniel":[1],"esther":[3],"noel":[1,2],"enfants":[1],"tempete":[3],"pains":[0,2],"zachee":[4],"samaritain":[4],"paques":[3],"elie":[0,4],"gedeon":[1],"pierre":[5],"merci":[3,4]};
@@ -655,6 +670,7 @@ function vueHistoires() {
   const p = P();
   const lus = HIST.filter(x => p.lus[x.id]).length;
   return [
+    carteDuJour(p),
     h("div", { class: "row between wrap" }, h("h2", {}, "📖 Choisis une histoire"), h("span", { class: "muted small" }, `${lus} / ${HIST.length} lues`)),
     h("div", { class: "grille" }, [...HIST].sort((a, b) => ouvert(b) - ouvert(a)).map(x => {
       const ok = ouvert(x);
@@ -663,6 +679,29 @@ function vueHistoires() {
         !ok ? h("span", { class: "badge" }, "🔒") : p.lus[x.id] ? h("span", { class: "badge" }, p.quiz[x.id] === 3 ? "🌟" : "✅") : null);
     }))
   ];
+}
+
+// « L'histoire du jour » : une histoire ouverte, la même toute la journée. La lire jusqu'au verset donne 2 étoiles bonus une fois par jour.
+function histoireDuJour() {
+  const dispo = HIST.filter(ouvert), d = today();
+  let n = 0; for (const c of d) n = (n * 31 + c.charCodeAt(0)) % 9973;
+  return dispo[n % dispo.length];
+}
+function carteDuJour(p) {
+  const x = histoireDuJour(), fait = p.jour && p.jour.date === today();
+  return h("button", { class: "du-jour", style: `background:${grad(x.ciel)}`, "aria-label": "L'histoire du jour : " + x.titre + (fait ? ", déjà lue aujourd'hui" : ""), onclick: () => lireHistoire(x) },
+    h("span", { class: "em" }, x.emoji),
+    h("span", { class: "col" }, h("span", { class: "s" }, fait ? "Bravo, c'est fait pour aujourd'hui ! ✅" : "☀️ L'histoire du jour · +2 ⭐"), h("span", { class: "t" }, x.titre),
+      p.jour && p.jour.serie > 1 ? h("span", { class: "s" }, `🔥 ${p.jour.serie} jours de suite`) : null));
+}
+function bonusDuJour(hist) {
+  const p = P(), d = today();
+  if (hist.id !== histoireDuJour().id || (p.jour && p.jour.date === d)) return;
+  const hier = new Date(); hier.setDate(hier.getDate() - 1);
+  const h2 = hier.getFullYear() + "-" + String(hier.getMonth() + 1).padStart(2, "0") + "-" + String(hier.getDate()).padStart(2, "0");
+  p.jour = { date: d, serie: p.jour && p.jour.date === h2 ? p.jour.serie + 1 : 1 };
+  gagne(2); save();
+  setTimeout(() => toast(p.jour.serie > 1 ? `Histoire du jour : +2 ⭐ · 🔥 ${p.jour.serie} jours de suite !` : "Histoire du jour : +2 ⭐"), 600);
 }
 
 function lireHistoire(hist) {
@@ -712,6 +751,7 @@ function lireHistoire(hist) {
       fichier = fichierConteur(hist.id, n);
       SONS.magie();
       if (!p.lus[hist.id]) { p.lus[hist.id] = true; gagne(1); }
+      bonusDuJour(hist);
       bas.append(h("button", { class: "btn blanc", "aria-label": "Page précédente", onclick: () => { sfx.page(); i--; maj(); } }, "⬅️"),
         h("button", { class: "btn violet", onclick: () => { sfx.page(); i++; maj(); } }, "Le quiz ! ❓"));
     } else {
@@ -770,6 +810,7 @@ const JEUX = [
   { id: "puzzle", nom: "Verset en désordre", em: "🧩", s: "Remets les mots dans l'ordre", c: ["#FF8A3D", "#FFC371"], f: jeuPuzzle },
   { id: "image", nom: "Puzzle image", em: "🖼️", s: "Reconstitue l'image", c: ["#FF6FA8", "#FFB3CF"], f: jeuImage, premium: true },
   { id: "vraifaux", nom: "Vrai ou faux ?", em: "👍", s: "Teste ce que tu sais", c: ["#22B573", "#8FE0B0"], f: jeuVraiFaux, premium: true },
+  { id: "ordre", nom: "Dans l'ordre !", em: "🎞️", s: "Remets l'histoire en images", c: ["#F59E0B", "#FCD34D"], f: jeuOrdre },
   { id: "qui", nom: "Qui suis-je ?", em: "🕵️", s: "Devine le personnage", c: ["#1E88E5", "#64B5F6"], f: jeuQui },
   { id: "coloriage", nom: "Coloriage", em: "🖍️", s: "Colorie les dessins", c: ["#E0539A", "#FF9FC6"], f: jeuColoriage }
 ];
@@ -950,6 +991,42 @@ function jeuArche() {
 }
 
 /* Vrai ou faux ? Des questions sur les histoires déjà ouvertes */
+/* Dans l'ordre ! : les images d'une histoire sont mélangées, l'enfant les touche dans l'ordre (pas besoin de savoir lire). */
+function jeuOrdre() {
+  const zone = h("div", { class: "corps", style: "justify-content:flex-start" });
+  coucheJeu("🎞️ Dans l'ordre !", ["#F59E0B", "#FDE68A"], zone);
+  function choix() {
+    zone.innerHTML = "";
+    zone.append(h("div", { class: "texte center" }, "Choisis ton niveau"),
+      h("div", { class: "choix" },
+        h("button", { class: "btn blanc large", onclick: () => partie(3) }, "🐣 3 images"),
+        h("button", { class: "btn blanc large", onclick: () => premium() ? partie(4) : verrouille() }, "🦁 4 images", premium() ? "" : " 🔒")));
+  }
+  function partie(n) {
+    const x = shuffle(HIST.filter(ouvert))[0];
+    const idx = [...Array(n).keys()].map(k => Math.round(k * (x.pages.length - 1) / (n - 1)));
+    const cartes = shuffle(idx.map((pi, rang) => ({ pg: x.pages[pi], rang })));
+    let suivant = 0, erreurs = 0;
+    zone.innerHTML = "";
+    const aide = h("div", { class: "texte center" }, h("p", {}, x.emoji + " " + x.titre), h("p", { class: "muted small" }, "Touche les images dans l'ordre de l'histoire : d'abord le début !"));
+    const grille = h("div", { class: "ordre-g" + (n === 4 ? " q" : "") });
+    cartes.forEach(c => {
+      const b = h("button", { class: "ordre-c", "aria-label": "Image : " + c.pg.texte }, h("span", { class: "sc" }, c.pg.scene), h("span", { class: "num" }, ""));
+      b.onclick = () => {
+        if (b.classList.contains("ok")) return dire(c.pg.texte);
+        if (c.rang === suivant) {
+          b.classList.add("ok"); b.querySelector(".num").textContent = ++suivant; sfx.bon(); dire(c.pg.texte);
+          if (suivant === n) apres(1800, () => finJeu("ordre", erreurs === 0 ? 3 : erreurs < 3 ? 2 : 1, () => partie(n)));
+        } else { erreurs++; sfx.faux(); b.classList.add("secoue"); apres(420, () => b.classList.remove("secoue")); dire(suivant === 0 ? "Hmm, ce n'est pas le début. Essaie encore !" : "Pas encore celle-là. Qu'est-ce qui se passe ensuite ?"); }
+      };
+      grille.append(b);
+    });
+    zone.append(aide, grille);
+    dire("Remets l'histoire " + x.titre + " dans l'ordre. Touche d'abord l'image du début !");
+  }
+  choix();
+}
+
 function jeuVraiFaux() {
   const zone = h("div", { class: "corps", style: "justify-content:flex-start" });
   coucheJeu("👍 Vrai ou faux ?", ["#22B573", "#9BE8B8"], zone);

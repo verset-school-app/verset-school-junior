@@ -433,6 +433,59 @@ window.HISTOIRES = [
     { q: "De quels animaux s'occupait-il ?", choix: ["Des cochons", "Des lions", "Des chameaux"], bon: 0 },
     { q: "Qu'a fait le père en le voyant ?", choix: ["Il a couru le serrer dans ses bras", "Il l'a grondé", "Il a fermé la porte"], bon: 0 }
   ]
+},
+{
+  id: "jericho", titre: "Les murailles de Jéricho", emoji: "🧱", ref: "Josué 6", gratuit: false,
+  ciel: ["#B5651D", "#F4C27A"],
+  pages: [
+    { scene: "🏰 🧱 🔒", anim: "soleil", son: ["", "boum"], texte: "La ville de Jéricho était entourée de grandes murailles. Ses portes étaient fermées : personne ne sortait, et personne n'entrait." },
+    { scene: "🧔 👂 ✨", anim: "eclat", son: ["", "magie"], texte: "Dieu a dit à Josué : « Je te donne Jéricho. Faites le tour de la ville une fois par jour, pendant six jours. »" },
+    { scene: "🎺 📦 🚶 🚶", anim: "vent", son: ["", "trompette"], texte: "Les prêtres marchaient devant l'arche de l'alliance en sonnant de la trompette. Le peuple suivait, sans dire un mot." },
+    { scene: "7️⃣ 🔄 🏰", anim: "soleil", son: ["", "pas"], texte: "Le septième jour, ils se sont levés très tôt et ils ont fait sept fois le tour de la ville." },
+    { scene: "🎺 🗣️ 🧱 💥", anim: "orage", son: ["", "boum"], texte: "À la septième fois, les trompettes ont sonné et Josué a dit : « Poussez des cris ! » Tout le peuple a crié très fort… et la muraille s'est écroulée !" },
+    { scene: "🙌 💛 🏰", anim: "fete", son: ["", "hourra"], texte: "Le peuple avait obéi à Dieu, même si son plan semblait étrange. Et Dieu a tenu sa parole." }
+  ],
+  verset: { ref: "Hébreux 11:30", texte: "C'est par la foi que les murailles de Jéricho tombèrent, après qu'on en eut fait le tour pendant sept jours." },
+  quiz: [
+    { q: "Combien de fois ont-ils fait le tour de la ville le septième jour ?", choix: ["Sept fois", "Une fois", "Cent fois"], bon: 0 },
+    { q: "De quel instrument jouaient les prêtres ?", choix: ["De la trompette", "Du tambour", "De la guitare"], bon: 0 },
+    { q: "Qu'est-il arrivé quand le peuple a crié ?", choix: ["La muraille s'est écroulée", "Il s'est mis à pleuvoir", "Les portes ont disparu"], bon: 0 }
+  ]
+},
+{
+  id: "peche", titre: "La pêche extraordinaire", emoji: "🎣", ref: "Luc 5:1-11", gratuit: false,
+  ciel: ["#0B7A75", "#7FD8C9"],
+  pages: [
+    { scene: "👥 🧔 🌊", anim: "vagues", son: ["", "splash"], texte: "Au bord du lac, une grande foule se pressait autour de Jésus pour écouter la parole de Dieu." },
+    { scene: "🛶 🧔 🗣️", anim: "vagues", son: ["", "splash"], texte: "Jésus est monté dans la barque de Simon et, depuis la barque, il enseignait la foule." },
+    { scene: "🕸️ 😕 🌙", anim: "nuit", son: ["", "chut"], texte: "Ensuite, il a dit à Simon : « Avance en pleine eau, et jetez vos filets. » Simon a répondu : « Maître, nous avons travaillé toute la nuit sans rien prendre ; mais, sur ta parole, je jetterai le filet. »" },
+    { scene: "🐟 🐟 🐠 🐟 🕸️", anim: "bulles", son: ["", "splash"], texte: "Et là, tant de poissons ! Le filet se déchirait. Les amis de l'autre barque sont venus aider, et les deux barques étaient si pleines qu'elles s'enfonçaient." },
+    { scene: "🙇 🧔 💛", anim: "coeurs", son: ["", "coeur"], texte: "Simon Pierre est tombé aux genoux de Jésus. Jésus lui a dit : « Ne crains point ; désormais tu seras pêcheur d'hommes. »" },
+    { scene: "🛶 🚶 🚶 🧔", anim: "soleil", son: ["", "pas"], texte: "Ils ont ramené les barques sur la plage, ils ont tout laissé, et ils ont suivi Jésus." }
+  ],
+  verset: { ref: "Luc 5:10", texte: "Ne crains point; désormais tu seras pêcheur d'hommes." },
+  quiz: [
+    { q: "Combien de poissons Simon avait-il pris pendant la nuit ?", choix: ["Aucun", "Cent", "Un seul"], bon: 0 },
+    { q: "Qu'est-il arrivé au filet ?", choix: ["Il se déchirait tant il y avait de poissons", "Il s'est envolé", "Il est resté vide"], bon: 0 },
+    { q: "Qu'ont fait Simon et ses amis à la fin ?", choix: ["Ils ont suivi Jésus", "Ils sont allés dormir", "Ils ont vendu les poissons"], bon: 0 }
+  ]
+},
+{
+  id: "marthe", titre: "Marthe et Marie", emoji: "🏡", ref: "Luc 10:38-42", gratuit: false,
+  ciel: ["#C2410C", "#FDBA74"],
+  pages: [
+    { scene: "🚶 🧔 🏡", anim: "soleil", son: ["", "toc"], texte: "Jésus était en chemin avec ses disciples. Dans un village, une femme nommée Marthe l'a reçu dans sa maison." },
+    { scene: "👩 🧔 👂", anim: "coeurs", son: ["", "harpe"], texte: "Marthe avait une sœur, Marie. Marie s'est assise aux pieds de Jésus et elle écoutait sa parole." },
+    { scene: "👩‍🍳 🍲 🧺 😓", anim: "feu", son: ["", "toc"], texte: "Marthe, elle, courait partout pour tout préparer. Elle a dit : « Seigneur, ma sœur me laisse servir toute seule. Dis-lui donc de m'aider ! »" },
+    { scene: "🧔 💬 👩", anim: "eclat", son: ["", "cloche"], texte: "Jésus lui a répondu doucement : « Marthe, Marthe, tu t'inquiètes et tu t'agites pour beaucoup de choses. »" },
+    { scene: "👩 👂 💛", anim: "coeurs", son: ["", "coeur"], texte: "« Une seule chose est nécessaire. Marie a choisi la bonne part. » Prendre du temps pour écouter Jésus, c'est précieux !" }
+  ],
+  verset: { ref: "Luc 10:42", texte: "Une seule chose est nécessaire. Marie a choisi la bonne part, qui ne lui sera point ôtée." },
+  quiz: [
+    { q: "Que faisait Marie ?", choix: ["Elle écoutait Jésus", "Elle faisait la cuisine", "Elle dormait"], bon: 0 },
+    { q: "Que faisait Marthe ?", choix: ["Elle préparait tout", "Elle chantait", "Elle jouait dehors"], bon: 0 },
+    { q: "Qui a choisi la bonne part ?", choix: ["Marie", "Marthe", "Les disciples"], bon: 0 }
+  ]
 }
 ];
 
@@ -453,5 +506,7 @@ window.PERSONNAGES = [
   { nom: "Élie", emoji: "🐦", indices: ["J'ai dit au roi Achab qu'il ne pleuvrait plus.", "J'étais un prophète.", "Des corbeaux m'apportaient à manger."] },
   { nom: "Gédéon", emoji: "🎺", indices: ["Je battais mon blé en cachette.", "Un ange m'a appelé « vaillant héros ».", "Avec trois cents hommes, j'ai soufflé dans des trompettes."] },
   { nom: "Pierre", emoji: "🛶", indices: ["J'étais pêcheur.", "J'étais un ami de Jésus.", "J'ai marché sur l'eau."] },
+  { nom: "Josué", emoji: "🎺", indices: ["J'ai conduit le peuple après Moïse.", "Nous avons fait sept fois le tour d'une ville.", "Les murailles de Jéricho sont tombées."] },
+  { nom: "Marthe", emoji: "🍲", indices: ["J'ai reçu Jésus dans ma maison.", "Ma sœur s'appelle Marie.", "Je courais partout pour tout préparer."] },
   { nom: "Bartimée", emoji: "👀", indices: ["J'étais assis au bord de la route.", "On me disait de me taire, mais je criais plus fort.", "J'étais aveugle et Jésus m'a guéri."] }
 ];
