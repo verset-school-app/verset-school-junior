@@ -590,6 +590,44 @@ window.HISTOIRES = [
     { q: "Qu'est-il arrivé à la prison ?", choix: ["Un tremblement de terre a ouvert les portes", "Elle a pris feu", "Elle s'est envolée"], bon: 0 },
     { q: "Paul et Silas se sont-ils enfuis ?", choix: ["Non, ils sont restés", "Oui, très vite", "Ils se sont cachés"], bon: 0 }
   ]
+},
+{
+  id: "fournaise", titre: "Trois amis dans la fournaise", emoji: "🔥", ref: "Daniel 3", gratuit: false,
+  ciel: ["#9A3412", "#FDBA74"],
+  pages: [
+    { scene: "👑 🗿 ✨", anim: "soleil", son: ["", "trompette"], texte: "Le roi Nebucadnetsar avait fait une immense statue en or. Il a ordonné : « Quand la musique jouera, tout le monde se prosternera devant la statue ! »" },
+    { scene: "🎺 🙇🙇🙇 🧍🧍🧍", anim: "vent", son: ["", "trompette"], texte: "La musique a joué et tout le monde s'est prosterné… sauf trois amis : Schadrac, Méschac et Abed-Nego. Ils n'adoraient que Dieu." },
+    { scene: "👑 😡 🔥", anim: "feu", son: ["", "feu"], texte: "Le roi était furieux : « Si vous n'obéissez pas, vous serez jetés dans la fournaise ardente ! »" },
+    { scene: "🧍🧍🧍 💪 🙏", anim: "eclat", son: ["", "cloche"], texte: "Les trois amis ont répondu : « Notre Dieu peut nous délivrer. Et même s'il ne le fait pas, nous n'adorerons pas ta statue. » Ils faisaient confiance à Dieu quoi qu'il arrive." },
+    { scene: "🔥 🔥 🧍🧍🧍🧍 🔥", anim: "feu", son: ["", "feu"], texte: "On les a jetés dans le feu. Mais le roi a regardé et s'est écrié : « Je vois quatre hommes qui marchent au milieu du feu, sans liens et sans aucun mal ! »" },
+    { scene: "🧍🧍🧍 ✨ 👑", anim: "fete", son: ["", "hourra"], texte: "Ils sont sortis : pas un cheveu brûlé, pas même l'odeur du feu ! Le roi a dit : « Béni soit leur Dieu, qui a envoyé son ange pour délivrer ceux qui ont eu confiance en lui. »" }
+  ],
+  verset: { ref: "Daniel 3:17", texte: "Voici, notre Dieu que nous servons peut nous délivrer de la fournaise ardente" },
+  famille: "Les trois amis ont dit : « Et même s'il ne le fait pas… ». Qu'est-ce que ça veut dire, faire confiance à Dieu quoi qu'il arrive ?",
+  quiz: [
+    { q: "Qu'avait fait construire le roi ?", choix: ["Une statue en or", "Un grand bateau", "Une tour"], bon: 0 },
+    { q: "Combien d'hommes le roi a-t-il vus dans le feu ?", choix: ["Quatre", "Trois", "Deux"], bon: 0 },
+    { q: "Qu'est-il arrivé aux trois amis ?", choix: ["Ils sont sortis sans aucun mal", "Ils se sont enfuis", "Ils ont adoré la statue"], bon: 0 }
+  ]
+},
+{
+  id: "temple", titre: "Jésus à 12 ans au Temple", emoji: "🕍", ref: "Luc 2:41-52", gratuit: false,
+  ciel: ["#0369A1", "#7DD3FC"],
+  pages: [
+    { scene: "👨 👩 👦 🚶", anim: "soleil", son: ["", "pas"], texte: "Chaque année, Marie et Joseph allaient à Jérusalem pour la fête de la Pâque. Cette année-là, Jésus avait douze ans." },
+    { scene: "🐪 🚶🚶 🌅", anim: "soleil", son: ["", "pas"], texte: "Sur le chemin du retour, Marie et Joseph pensaient que Jésus marchait avec les autres voyageurs. Mais il était resté à Jérusalem !" },
+    { scene: "😟 🔍 🏙️", anim: "vent", son: ["", "pas"], texte: "Ils ne l'ont pas trouvé. Alors ils sont retournés à Jérusalem pour le chercher, très inquiets." },
+    { scene: "🕍 👦 👴👴", anim: "eclat", son: ["", "harpe"], texte: "Au bout de trois jours, ils l'ont trouvé dans le Temple, assis au milieu des maîtres. Il les écoutait et leur posait des questions. Tout le monde était étonné de ses réponses !" },
+    { scene: "👩 💬 👦", anim: "coeurs", son: ["", "cloche"], texte: "Marie lui a dit : « Mon enfant, nous te cherchions avec angoisse ! » Jésus a répondu : « Ne saviez-vous pas qu'il faut que je m'occupe des affaires de mon Père ? »" },
+    { scene: "🏡 👨 👩 👦", anim: "coeurs", son: ["", "coeur"], texte: "Puis il est rentré à Nazareth avec eux, et il leur obéissait. Et Jésus grandissait en sagesse et en taille." }
+  ],
+  verset: { ref: "Luc 2:52", texte: "Et Jésus croissait en sagesse, en stature, et en grâce, devant Dieu et devant les hommes." },
+  famille: "Jésus aimait poser des questions sur Dieu. Et toi, quelle question aimerais-tu poser sur Dieu ?",
+  quiz: [
+    { q: "Quel âge avait Jésus ?", choix: ["Douze ans", "Trois ans", "Trente ans"], bon: 0 },
+    { q: "Où Marie et Joseph l'ont-ils trouvé ?", choix: ["Dans le Temple", "Au marché", "Au bord du lac"], bon: 0 },
+    { q: "Que faisait Jésus avec les maîtres ?", choix: ["Il les écoutait et posait des questions", "Il dormait", "Il jouait au ballon"], bon: 0 }
+  ]
 }
 ];
 

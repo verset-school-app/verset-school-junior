@@ -302,9 +302,15 @@ a{color:var(--violet-d)}
 .barre{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}
 .barre i{display:block;width:70%;min-height:3px;border-radius:6px 6px 2px 2px;background:var(--violet)}
 .barre span{font-size:.7rem;font-weight:800;color:var(--muted)}
+.relie{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:640px}
+.relie-col{display:flex;flex-direction:column;gap:10px}
+.relie-n{min-height:58px;font-size:1.1rem}
+.relie-o{min-height:58px;font-size:2rem;padding:6px}
+.relie .choisi{outline:4px solid var(--violet);transform:scale(1.03)}
+.relie .ok{background:#DCFCE7;box-shadow:0 6px 0 var(--vert);opacity:.9}
 /* ---- Finitions du 23/12 : paysage, lisibilité, accessibilité ---- */
 .lecteur{overflow-y:auto}
-.corps:has(.choix){flex-direction:column!important}
+.corps:has(.choix),.corps:has(.relie),.corps:has(.ordre-g),.corps:has(.prieres),.corps:has(.famille){flex-direction:column!important}
 .corps .scene{white-space:nowrap}
 .lecteur .haut,.bas{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .choix .rep{justify-content:space-between;text-align:left}
@@ -465,7 +471,7 @@ const pluriel = (n, un, plusieurs) => n + " " + (n > 1 ? (plusieurs || un + "s")
 // Espaces insécables fines avant ! ? : ; » et après « (évite un « ! » seul en début de ligne)
 const typo = t => t.replace(/ ([!?:;»])/g, "\u202F$1").replace(/« /g, "«\u202F");
 // Histoires enregistrées par le conteur (ElevenLabs). Les autres sont lues par la voix de l'appareil.
-const SANS_VOIX = ["jericho", "peche", "marthe", "babel", "jacob", "pentecote", "prison"]; // à enregistrer à la recharge des crédits (14/01/2027)
+const SANS_VOIX = ["jericho", "peche", "marthe", "babel", "jacob", "pentecote", "prison", "fournaise", "temple"]; // à enregistrer à la recharge des crédits (14/01/2027)
 const VOIX_CONTEUR = window.HISTOIRES.map(x => x.id).filter(id => !SANS_VOIX.includes(id)); // les 25 histoires ont leur voix de conteur
 // Pages corrigées en attente d'un nouvel enregistrement (crédits ElevenLabs recharge le 14/01) : voix de l'appareil en attendant.
 // Index : 0 = titre et page 1, n = numéro de page (le verset = nombre de pages).
@@ -889,6 +895,7 @@ const JEUX = [
   { id: "image", nom: "Puzzle image", em: "🖼️", s: "Reconstitue l'image", c: ["#FF6FA8", "#FFB3CF"], f: jeuImage, premium: true },
   { id: "vraifaux", nom: "Vrai ou faux ?", em: "👍", s: "Teste ce que tu sais", c: ["#22B573", "#8FE0B0"], f: jeuVraiFaux, premium: true },
   { id: "ordre", nom: "Dans l'ordre !", em: "🎞️", s: "Remets l'histoire en images", c: ["#F59E0B", "#FCD34D"], f: jeuOrdre },
+  { id: "relie", nom: "Qui va avec quoi ?", em: "🔗", s: "Relie chaque personnage à son objet", c: ["#0D9488", "#5EEAD4"], f: jeuRelie },
   { id: "qui", nom: "Qui suis-je ?", em: "🕵️", s: "Devine le personnage", c: ["#1E88E5", "#64B5F6"], f: jeuQui },
   { id: "coloriage", nom: "Coloriage", em: "🖍️", s: "Colorie les dessins", c: ["#E0539A", "#FF9FC6"], f: jeuColoriage }
 ];
@@ -1104,6 +1111,49 @@ function jeuOrdre() {
   }
   choix();
 }
+
+/* Qui va avec quoi ? : on touche un personnage puis l'objet de son histoire (Noé → 🚢). */
+function jeuRelie() {
+  const zone = h("div", { class: "corps", style: "justify-content:flex-start" });
+  coucheJeu("🔗 Qui va avec quoi ?", ["#0D9488", "#99F6E4"], zone);
+  function choix() {
+    zone.innerHTML = "";
+    zone.append(h("div", { class: "texte center" }, "Choisis ton niveau"),
+      h("div", { class: "choix" },
+        h("button", { class: "btn blanc large", onclick: () => partie(4) }, "🐣 4 personnages"),
+        h("button", { class: "btn blanc large", onclick: () => premium() ? partie(6) : verrouille() }, "🦁 6 personnages", premium() ? "" : " 🔒")));
+  }
+  function partie(n) {
+    const vus = new Set(), lot = [];
+    for (const x of shuffle(PERSONNAGES)) { if (!vus.has(x.emoji)) { vus.add(x.emoji); lot.push(x); } if (lot.length === n) break; }
+    let choisi = null, trouves = 0, erreurs = 0;
+    zone.innerHTML = "";
+    const gauche = h("div", { class: "relie-col" }), droite = h("div", { class: "relie-col" });
+    const fini = (a, b) => { a.classList.add("ok"); b.classList.add("ok"); a.disabled = b.disabled = true; };
+    lot.forEach(x => {
+      const b = h("button", { class: "btn blanc relie-n" }, x.nom);
+      b.onclick = () => { zone.querySelectorAll(".relie-n").forEach(o => o.classList.remove("choisi")); b.classList.add("choisi"); choisi = x; sfx.tap(); dire(x.nom); };
+      b.dataset.nom = x.nom; gauche.append(b);
+    });
+    shuffle(lot).forEach(x => {
+      const b = h("button", { class: "btn blanc relie-o", "aria-label": NOMS_OBJETS[x.emoji] || "objet" }, x.emoji);
+      b.onclick = () => {
+        if (!choisi) { SONS.pop(4); return dire("Touche d'abord un personnage !"); }
+        const nb = gauche.querySelector(`[data-nom="${choisi.nom}"]`);
+        if (choisi.emoji === x.emoji) {
+          fini(nb, b); sfx.bon(); nb.classList.remove("choisi"); dire(choisi.nom + " ! Bravo !"); choisi = null;
+          if (++trouves === n) apres(900, () => finJeu("relie", erreurs === 0 ? 3 : erreurs < 3 ? 2 : 1, () => partie(n)));
+        } else { erreurs++; sfx.faux(); b.classList.add("secoue"); apres(420, () => b.classList.remove("secoue")); dire("Ce n'est pas celui de " + choisi.nom + ". Essaie encore !"); }
+      };
+      droite.append(b);
+    });
+    zone.append(h("div", { class: "texte center" }, h("p", {}, "Touche un personnage, puis l'objet de son histoire."), h("p", { class: "muted small" }, "Exemple : Noé va avec le bateau 🚢")),
+      h("div", { class: "relie" }, gauche, droite));
+    dire("Touche un personnage, puis l'objet de son histoire.");
+  }
+  choix();
+}
+const NOMS_OBJETS = { "🚢": "un bateau", "🪨": "une pierre", "🌊": "la mer", "🐋": "un grand poisson", "🦁": "un lion", "🌳": "un arbre", "👑": "une couronne", "🧥": "une tunique", "👶": "un bébé", "⭐": "une étoile", "👂": "une oreille", "🌾": "du blé", "🐦": "un oiseau", "🎺": "une trompette", "🛶": "une barque", "🍲": "une marmite", "🪜": "une échelle", "⛓️": "des chaînes", "👀": "des yeux" };
 
 function jeuVraiFaux() {
   const zone = h("div", { class: "corps", style: "justify-content:flex-start" });
