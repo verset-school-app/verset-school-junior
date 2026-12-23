@@ -319,6 +319,10 @@ a{color:var(--violet-d)}
 .medaille .em{font-size:2.2rem;line-height:1}
 .medaille .nm{font-size:.8rem;font-weight:800;text-align:center;line-height:1.2}
 .medaille.vide{background:#F3F4F6;border-color:var(--line);opacity:.75}
+@media (max-height:500px){.onglet{min-height:48px}}
+.rep .ecoute{min-height:44px}
+button.small{min-height:44px;padding:8px 12px}
+.inter{padding:6px}
 /* ---- Finitions du 23/12 : paysage, lisibilité, accessibilité ---- */
 .lecteur{overflow-y:auto}
 .corps:has(.choix),.corps:has(.relie),.corps:has(.ordre-g),.corps:has(.prieres),.corps:has(.famille),.corps:has(.pads){flex-direction:column!important}
@@ -498,7 +502,7 @@ function direSynthese(txt, fin) {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(txt.replace(/«|»/g, ""));
   u.lang = "fr-FR"; if (voixFr) u.voice = voixFr; u.rate = .9; u.pitch = 1.1;
-  if (fin) u.onend = fin;
+  if (fin) { let fait = false; const une = () => { if (!fait) { fait = true; fin(); } }; u.onend = u.onerror = une; setTimeout(une, 3000 + txt.length * 110); }
   speechSynthesis.speak(u);
 }
 function dire(txt, fichier, force, fin) {
@@ -509,7 +513,7 @@ function dire(txt, fichier, force, fin) {
   const a = new Audio(fichier); audioEnCours = a;
   const secours = () => { if (audioEnCours === a) { audioEnCours = null; direSynthese(txt, f); } };
   a.onerror = secours; if (f) a.onended = f;
-  a.play().catch(e => { if (e && e.name === "NotAllowedError") { audioEnCours = null; return; } secours(); });
+  a.play().catch(e => { if (e && e.name === "NotAllowedError") { audioEnCours = null; if (f) setTimeout(f, 1500 + txt.length * 55); return; } secours(); });
 }
 function tais() { paroleId++; if (audioEnCours) { audioEnCours.pause(); audioEnCours = null; } if ("speechSynthesis" in window) speechSynthesis.cancel(); }
 
@@ -591,7 +595,18 @@ function fermerCouche(silencieux) {
   try { if (history.state && history.state.couche) history.back(); } catch {}
   rendre();
 }
-addEventListener("popstate", () => { fermerBoite(); generation++; if (couche) { couche.remove(); couche = null; document.body.style.overflow = ""; tais(); rendre(); } });
+// Bouton retour d'Android : ferme d'abord la fenêtre ouverte, puis l'écran plein (jeu, histoire), puis revient à l'onglet Histoires.
+// Une entrée « garde » dans l'historique évite de quitter l'appli au premier appui.
+const garde = () => { try { if (!(history.state && history.state.garde)) history.pushState({ garde: 1 }, ""); } catch {} };
+addEventListener("popstate", e => {
+  if (document.querySelector(".voile:not(.pause)")) {
+    fermerBoite();
+    try { couche ? history.pushState({ couche: 1 }, "") : garde(); } catch {}
+    return;
+  }
+  if (couche) { generation++; couche.remove(); couche = null; document.body.style.overflow = ""; tais(); rendre(); return; }
+  if (!(e.state && e.state.garde) && onglet !== "histoires") { onglet = "histoires"; rendre(); garde(); }
+});
 
 /* ============ Bienvenue et profils ============ */
 function ecranBienvenue() {
@@ -615,7 +630,7 @@ function choisirProfil() {
 }
 
 /* ============ Fenêtres ============ */
-function boite(...kids) { fermerBoite(); const v = h("div", { class: "voile", onclick: e => { if (e.target === v) fermerBoite(); } }, h("div", { class: "boite", role: "dialog", "aria-modal": "true" }, ...kids)); document.body.append(v); [...document.body.children].forEach(el => { if (el !== v && !el.inert && !el.classList.contains("voile")) { el.inert = true; el.dataset.inerte = "1"; } }); v.onkeydown = e => { if (e.key === "Escape") fermerBoite(); }; requestAnimationFrame(() => v.querySelector("input,button")?.focus({ preventScroll: true })); return v; }
+function boite(...kids) { fermerBoite(); const v = h("div", { class: "voile", onclick: e => { if (e.target === v) fermerBoite(); } }, h("div", { class: "boite", role: "dialog", "aria-modal": "true" }, ...kids)); document.body.append(v); [...document.body.children].forEach(el => { if (el !== v && !el.inert && !el.classList.contains("voile") && !el.classList.contains("intro")) { el.inert = true; el.dataset.inerte = "1"; } }); v.onkeydown = e => { if (e.key === "Escape") fermerBoite(); }; requestAnimationFrame(() => v.querySelector("input,button")?.focus({ preventScroll: true })); return v; }
 // Pendant qu'une fenêtre est ouverte, la page derrière est inerte (le lecteur d'écran et le clavier restent dans la fenêtre).
 function fermerBoite() { document.querySelectorAll(".voile:not(.pause)").forEach(v => v.remove()); document.querySelectorAll("[data-inerte]").forEach(el => { el.inert = false; delete el.dataset.inerte; }); }
 
@@ -654,6 +669,7 @@ function porteParents(ok) {
     saisie += v; majPoints(pts, saisie.length);
     if (saisie.length < 4) return;
     setTimeout(() => {
+      if (!pts.isConnected) return;
       if (saisie === S.pin) { S.pinErreurs = 0; save(); fermerBoite(); ok(); return; }
       S.pinErreurs = (S.pinErreurs || 0) + 1;
       if (S.pinErreurs >= 3) { S.pinErreurs = 0; S.pinBloque = Date.now() + 30000; }
@@ -678,7 +694,7 @@ function questionAdulte(ok, intro) {
       if (+saisie === a * b) { S.qErreurs = 0; save(); return ok(); }
       S.qErreurs = (S.qErreurs || 0) + 1;
       if (S.qErreurs >= 3) { S.pinBloque = Date.now() + 30000 * Math.min(8, 2 ** ((S.qBlocages = (S.qBlocages || 0) + 1) - 1)); S.qErreurs = 0; }
-      save(); secoue(ecran, () => questionAdulte(ok, intro)); } }, "Valider"));
+      save(); secoue(ecran, () => ecran.isConnected && questionAdulte(ok, intro)); } }, "Valider"));
 }
 function nouveauCode(ok, etape = 1, premier = "") {
   let saisie = "";
@@ -695,7 +711,7 @@ function nouveauCode(ok, etape = 1, premier = "") {
           if (/^(\d)\1{3}$/.test(saisie) || "0123456789".includes(saisie) || "9876543210".includes(saisie)) { msg.textContent = "Ce code est trop facile à deviner, choisissez-en un autre."; return secoue(pts, () => { saisie = ""; majPoints(pts, 0); }); }
           return nouveauCode(ok, 2, saisie);
         }
-        if (saisie !== premier) { msg.textContent = "Les deux codes ne sont pas pareils. On recommence."; return secoue(pts, () => setTimeout(() => nouveauCode(ok), 900)); }
+        if (saisie !== premier) { msg.textContent = "Les deux codes ne sont pas pareils. On recommence."; return secoue(pts, () => setTimeout(() => pts.isConnected && nouveauCode(ok), 900)); }
         S.pin = saisie; S.pinErreurs = 0; S.pinBloque = 0; save(); fermerBoite(); sfx.bravo(); toast("Code parent enregistré 🔑"); ok && ok();
       }, 150);
     }));
@@ -724,7 +740,7 @@ function vueHistoires() {
       h("button", { class: "btn large soir-btn", onclick: () => { sfx.tap(); choisirSoir(); } }, "🌙 Histoire du soir")),
     h("div", { class: "row between wrap" }, h("h2", {}, "📖 Choisis une histoire"), h("span", { class: "muted small" }, `${lus} / ${HIST.length} lues`)),
     h("div", { class: "seg filtre", role: "group", "aria-label": "Trier les histoires" }, [["tout", "Toutes"], ["at", "📜 Ancien Testament"], ["nt", "✝️ Nouveau Testament"]].map(([k, t]) =>
-      h("button", { "aria-pressed": String(filtreH === k), onclick: () => { filtreH = k; sfx.tap(); rendre(); } }, t))),
+      h("button", { "aria-pressed": String(filtreH === k), onclick: () => { filtreH = k; sfx.tap(); const y = scrollY; rendre(); scrollTo(0, y); } }, t))),
     h("div", { class: "grille" }, [...HIST].filter(x => filtreH === "tout" || testament(x) === filtreH).sort((a, b) => ouvert(b) - ouvert(a)).map(x => {
       const ok = ouvert(x);
       return h("button", { class: "tuile" + (ok ? "" : " verrou"), style: `background:${grad(x.ciel)}`, "aria-label": x.titre + (ok ? "" : ", verrouillée"), onclick: () => ok ? lireHistoire(x) : verrouille() },
@@ -745,14 +761,20 @@ function carteDuJour(p) {
   return h("button", { class: "du-jour", style: `background:${grad(x.ciel)}`, "aria-label": "L'histoire du jour : " + x.titre + (fait ? ", déjà lue aujourd'hui" : ""), onclick: () => lireHistoire(x) },
     h("span", { class: "em" }, x.emoji),
     h("span", { class: "col" }, h("span", { class: "s" }, fait ? "Bravo, c'est fait pour aujourd'hui ! ✅" : "☀️ L'histoire du jour · +2 ⭐"), h("span", { class: "t" }, x.titre),
-      p.jour && p.jour.serie > 1 ? h("span", { class: "s" }, `🔥 ${p.jour.serie} jours de suite`) : null));
+      serieActive(p) > 1 ? h("span", { class: "s" }, `🔥 ${p.jour.serie} jours de suite`) : null));
+}
+function serieActive(p) {
+  if (!p.jour) return 0;
+  const hier = new Date(); hier.setDate(hier.getDate() - 1);
+  return p.jour.date === today() || p.jour.date === dateLocale(hier) ? p.jour.serie : 0;
 }
 function bonusDuJour(hist) {
   const p = P(), d = today();
   if (hist.id !== histoireDuJour().id || (p.jour && p.jour.date === d)) return;
   const hier = new Date(); hier.setDate(hier.getDate() - 1);
   const h2 = hier.getFullYear() + "-" + String(hier.getMonth() + 1).padStart(2, "0") + "-" + String(hier.getDate()).padStart(2, "0");
-  p.jour = { date: d, serie: p.jour && p.jour.date === h2 ? p.jour.serie + 1 : 1 };
+  const serie = p.jour && p.jour.date === h2 ? p.jour.serie + 1 : 1;
+  p.jour = { date: d, serie, max: Math.max(serie, (p.jour && p.jour.max) || 0) };
   gagne(2); save();
   setTimeout(() => toast(p.jour.serie > 1 ? `Histoire du jour : +2 ⭐ · 🔥 ${p.jour.serie} jours de suite !` : "Histoire du jour : +2 ⭐"), 600);
 }
@@ -806,7 +828,9 @@ function lireHistoire(hist, soir = false) {
 
   let texteCourant = "", fichier = null;
   // Le soir, les pages tournent toutes seules quand le conteur a fini (2 secondes de calme entre deux pages).
-  const lireAVoix = () => dire(texteCourant, fichier, true, soir && i <= n ? () => apres(2000, () => { i++; maj(); }) : null);
+  const actif = () => couche === lect && !document.hidden && !document.querySelector(".pause");
+  const lireAVoix = () => dire(texteCourant, fichier, true, soir && i <= n ? () => { const id = paroleId, ici = i;
+    apres(2000, () => { if (id === paroleId && ici === i && actif()) { i++; maj(); } }); } : null);
   const changeFx = type => { const nv = ambiance(type); fx.replaceWith(nv); fx = nv; };
   function maj() {
     clearTimeout(minuteur);
@@ -842,7 +866,7 @@ function lireHistoire(hist, soir = false) {
       { const j = journal(p); if (!j.h.includes(hist.id)) j.h.push(hist.id); save(); }
       bonusDuJour(hist);
       bas.append(h("button", { class: "btn blanc", "aria-label": "Page précédente", onclick: () => { sfx.page(); i--; maj(); } }, "⬅️"),
-        h("button", { class: "btn violet", onclick: () => { sfx.page(); i++; maj(); } }, "Le quiz ! ❓"));
+        h("button", { class: "btn violet", onclick: () => { sfx.page(); i++; maj(); } }, soir ? "Suite ➡️" : "Le quiz ! ❓"));
     } else if (soir) {
       changeFx("nuit");
       const pr = PRIERES.find(x => x.id === "soir");
@@ -860,7 +884,7 @@ function lireHistoire(hist, soir = false) {
       return;
     }
     tais();
-    if (S.reglages.voix || soir) { const ici = i; setTimeout(() => { if (ici === i && couche === lect) lireAVoix(); }, soir ? 900 : delai); }
+    if (S.reglages.voix || soir) { const ici = i; setTimeout(() => { if (ici === i && actif()) lireAVoix(); }, soir ? 900 : delai); }
   }
   ouvrirCouche(lect); maj();
 }
@@ -929,12 +953,17 @@ function coucheJeu(titre, couleurs, contenu) {
   return c;
 }
 function finJeu(id, etoiles, rejouer) {
-  const p = P(); p.jeux[id] = (p.jeux[id] || 0) + 1; gagne(etoiles); sfx.bravo(); confettis();
+  const p = P(); p.jeux[id] = (p.jeux[id] || 0) + 1;
+  // Les étoiles récompensent les 3 premières parties de chaque jeu dans la journée (on peut rejouer autant qu'on veut).
+  if (!p.jeuxJour || p.jeuxJour.date !== today()) p.jeuxJour = { date: today(), n: {} };
+  const nb = p.jeuxJour.n[id] = (p.jeuxJour.n[id] || 0) + 1;
+  if (nb > 3) etoiles = 0;
+  gagne(etoiles); save(); sfx.bravo(); confettis();
   boite(h("div", { html: MASCOTTE, class: "center saute" }), h("h1", { class: "center" }, "Super !"),
-    h("p", { class: "center", style: "font-size:1.6rem" }, `+${etoiles} ⭐`),
+    etoiles ? h("p", { class: "center", style: "font-size:1.6rem" }, `+${etoiles} ⭐`) : h("p", { class: "center muted" }, "Tu as déjà gagné tes étoiles pour ce jeu aujourd'hui. Mais tu peux rejouer autant que tu veux !"),
     h("button", { class: "btn vert large", onclick: () => { fermerBoite(); rejouer(); } }, "Rejouer 🔁"),
     h("button", { class: "btn blanc large", onclick: () => { fermerBoite(); fermerCouche(); rendre(); } }, "Retour aux jeux"));
-  dire("Super ! Tu as gagné " + etoiles + " étoile" + (etoiles > 1 ? "s" : ""));
+  dire(etoiles ? "Super ! Tu as gagné " + etoiles + " étoile" + (etoiles > 1 ? "s" : "") : "Super ! Bravo !");
 }
 
 /* Memory */
@@ -1142,7 +1171,7 @@ function jeuRelie() {
   }
   function partie(n) {
     const vus = new Set(), lot = [];
-    for (const x of shuffle(PERSONNAGES)) { if (!vus.has(x.emoji)) { vus.add(x.emoji); lot.push(x); } if (lot.length === n) break; }
+    for (const x of shuffle(PERSONNAGES.filter(x => x.nom !== "Noé"))) { if (!vus.has(x.emoji)) { vus.add(x.emoji); lot.push(x); } if (lot.length === n) break; }
     let choisi = null, trouves = 0, erreurs = 0;
     zone.innerHTML = "";
     const gauche = h("div", { class: "relie-col" }), droite = h("div", { class: "relie-col" });
@@ -1170,7 +1199,7 @@ function jeuRelie() {
   }
   choix();
 }
-const NOMS_OBJETS = { "🚢": "un bateau", "🪨": "une pierre", "🌊": "la mer", "🐋": "un grand poisson", "🦁": "un lion", "🌳": "un arbre", "👑": "une couronne", "🧥": "une tunique", "👶": "un bébé", "⭐": "une étoile", "👂": "une oreille", "🌾": "du blé", "🐦": "un oiseau", "🎺": "une trompette", "🛶": "une barque", "🍲": "une marmite", "🪜": "une échelle", "⛓️": "des chaînes", "👀": "des yeux" };
+const NOMS_OBJETS = { "🚢": "un bateau", "🪨": "une pierre", "🌊": "la mer", "🐋": "un grand poisson", "🦁": "un lion", "🌳": "un arbre", "👑": "une couronne", "🧥": "une tunique", "👶": "un bébé", "⭐": "une étoile", "👂": "une oreille", "🌾": "du blé", "🐦": "un oiseau", "🎺": "une trompette", "🛶": "une barque", "🍲": "une marmite", "🪜": "une échelle", "⛓️": "des chaînes", "👀": "des yeux", "📜": "un rouleau" };
 
 /* L'orchestre de David : les instruments jouent une mélodie de plus en plus longue, l'enfant la répète. */
 const INSTRUMENTS = [
@@ -1453,8 +1482,8 @@ function vueTresors() {
 }
 // Médailles : calculées à partir de la progression (rien à stocker, sauf les soirées).
 function medailles(p) {
-  const lus = HIST.filter(x => p.lus[x.id]).length, jeux = JEUX.filter(j => p.jeux[j.id]).length;
-  const pr = Object.keys(p.prieres || {}).length, serie = (p.jour && p.jour.serie) || 0, versets = Object.keys(p.versets).length;
+  const lus = HIST.filter(x => p.lus[x.id]).length, jeuxDispo = JEUX.filter(j => !j.premium || premium()), jeux = jeuxDispo.filter(j => p.jeux[j.id]).length;
+  const pr = Object.keys(p.prieres || {}).length, serie = Math.max(serieActive(p), (p.jour && p.jour.max) || 0), versets = Object.keys(p.versets).length;
   const parfaits = HIST.filter(x => p.quiz[x.id] === 3).length;
   return [
     ["📖", "Petit lecteur", "Lis 3 histoires", lus >= 3],
@@ -1463,7 +1492,7 @@ function medailles(p) {
     ["🌟", "Quiz parfait", "Réponds juste à tout un quiz", parfaits >= 1],
     ["🧠", "Petit savant", "Fais 10 quiz parfaits", parfaits >= 10],
     ["🎮", "Joueur", "Termine 3 jeux différents", jeux >= 3],
-    ["🕹️", "As des jeux", "Termine tous les jeux", jeux >= JEUX.length],
+    ["🕹️", "As des jeux", "Termine tous les jeux", jeux >= jeuxDispo.length],
     ["🏅", "Mémoire d'or", "Reconstitue 5 versets", versets >= 5],
     ["🙏", "Cœur qui prie", "Écoute toutes les petites prières", pr >= PRIERES.length],
     ["🔥", "Fidèle", "Lis l'histoire du jour 3 jours de suite", serie >= 3],
@@ -1508,6 +1537,7 @@ async function activerLicence(code) {
 async function licenceDansLien() {
   const m = location.hash.match(/licence=([\w.-]+)/);
   if (!m) return;
+  await new Promise(ok => { const t = setInterval(() => { if (!document.querySelector(".intro")) { clearInterval(t); ok(); } }, 300); });
   history.replaceState(null, "", location.pathname + location.search);
   try { const pr = await activerLicence(m[1]); sfx.bravo(); confettis(); rendre(); boite(h("div", { class: "center", style: "font-size:4rem" }, "🎉"), h("h2", { class: "center" }, "Premium est activé !"), h("p", { class: "center" }, "Toutes les histoires et tous les jeux sont débloqués jusqu'au " + new Date(pr.jusqua).toLocaleDateString("fr-FR") + "."), h("button", { class: "btn vert large", onclick: fermerBoite }, "Super !")); }
   catch (e) { boite(h("h2", { class: "center" }, "Activation impossible"), h("p", { class: "center" }, e.message), h("button", { class: "btn blanc large", onclick: fermerBoite }, "Fermer")); }
@@ -1638,12 +1668,15 @@ setInterval(() => {
 // Temps d'écran de l'appareil aujourd'hui (tous les enfants ensemble).
 const limiteAtteinte = () => !!S.reglages.limite && S.pauseLevee !== today() && S.temps.jour === today() && S.temps.min >= S.reglages.limite;
 function pause() {
-  fermerBoite(); tais();
+  fermerBoite(); tais(); if (couche) { fermerCouche(true); rendre(); }
   const v = h("div", { class: "voile pause", style: "background:var(--bg)" }, h("div", { class: "boite center", style: "box-shadow:none" },
     h("div", { html: MASCOTTE, class: "saute" }), h("h1", {}, "C'est l'heure de faire une pause !"),
     h("p", { class: "muted" }, "Tu as bien joué aujourd'hui. Va raconter une histoire à quelqu'un 💛"),
     h("button", { class: "btn blanc", onclick: () => porteParents(() => { S.pauseLevee = today(); save(); v.remove(); toast("Limite levée pour aujourd'hui"); }) }, "🔒 Parents")));
   document.body.append(v);
+  [...document.body.children].forEach(el => { if (el !== v && !el.inert) { el.inert = true; el.dataset.inertePause = "1"; } });
+  const leve = () => document.querySelectorAll("[data-inerte-pause]").forEach(el => { el.inert = false; delete el.dataset.inertePause; });
+  new MutationObserver((_, o) => { if (!v.isConnected) { leve(); o.disconnect(); } }).observe(document.body, { childList: true });
   dire("C'est l'heure de faire une pause ! Tu as bien joué aujourd'hui.");
 }
 
@@ -1777,7 +1810,7 @@ async function telechargerVoix(bouton) {
 rendre();
 document.addEventListener("visibilitychange", () => { if (document.hidden) tais(); });
 if (S.profils.length && limiteAtteinte()) pause();
-try { if (history.state && history.state.couche) history.replaceState(null, ""); } catch {}
+try { if (history.state && history.state.couche) history.replaceState({ garde: 1 }, ""); else garde(); } catch {}
 if (S.reglages.intro !== false) intro(() => {});
 licenceDansLien();
 addEventListener("hashchange", licenceDansLien);
