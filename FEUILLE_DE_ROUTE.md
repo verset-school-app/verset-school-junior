@@ -14,7 +14,6 @@ Un tour d'amélioration toutes les heures (depuis le 23/12 à 11 h 45 UTC, avant
 Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 
 ## À faire – qualité de l'existant
-- [ ] Reste de l'audit DA : fenêtre « Super ! » de fin de jeu plus festive, écrans de choix de niveau des jeux (médaillon + 2 cartes), verrou Premium (médaillon 🎁), légendes lisibles sur fond coloré, halo derrière 🔊, cartes Prières / Histoire du soir en dégradé
 - [ ] Jeux : confort, difficulté progressive, retours visuels et sonores plus soignés
 - [ ] Relecture complète des 42 textes (ton, orthographe, fidélité)
 
@@ -31,6 +30,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (suite de l'audit DA) : écrans de choix du niveau en cartes illustrées (icône, libellé, détail, cadenas doré en pastille), fenêtre « Super ! » de fin de jeu festive (halo doré, 3 étoiles qui s'allument une à une avec un son), verrou Premium avec médaillon cadeau, cartes Prières (bleu ciel) et Histoire du soir (nuit étoilée) du même poids, halo adouci, légendes lisibles sur fond coloré
 - Qualité visuelle (audit DA du 23/12 soir) : police Nunito intégrée (même rendu sur Android), confettis en rubans arc-en-ciel retirés à chaque changement d'écran et placés derrière le texte, flèches dessinées à la place des emoji bleus, bouton retour caché en page 1, boutons de nuit dans l'histoire du soir, fin de quiz avec 3 étoiles qui s'allument une à une (Parfait / Bravo / Bien essayé), mauvaise réponse en rose lisible, verset en parchemin avec référence en pastille, Memory avec dos de cartes décorés et vrai retournement, vignettes du coloriage dessinées, « Qui suis-je ? » ne déborde plus, tablette en paysage réparée (quiz, jeux), médailles verrouillées visibles en grisé, messages en haut en jaune, tuiles d'histoires plus grandes, filtres sur une ligne, « Dans l'ordre » plus lisible, brins de vent adoucis, contour de focus discret
 - Ouverture refaite : « le livre magique se réveille » (nuit étoilée, l'enfant touche le livre ou il s'ouvre seul, lever du jour, arc-en-ciel dessiné bande par bande avec notes de harpe, la colombe s'envole et se pose, les lettres montent du livre en étincelles sur une mélodie de boîte à musique, ruban « Junior » arc-en-ciel ; toucher le ciel fait naître une étoile qui chante), 10 à 11 s, portrait, paysage et tablette
 - Tour 13 : 2 nouvelles histoires Premium (Quatre amis et un toit, Marie au jardin du tombeau), versets vérifiés (Marc 2:5, Jean 20:16), 42 histoires ; histoires préférées : cœur 🤍/❤️ dans le lecteur et filtre « ❤️ Mes préférées » (affiché dès qu'il y a un favori)

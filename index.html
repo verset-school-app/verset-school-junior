@@ -411,6 +411,29 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 /* Dans l'ordre : cartes plus grandes et lisibles */
 .ordre-c{background:linear-gradient(180deg,#fff,#FFF6E8);min-height:130px}
 .ordre-c .sc{font-size:clamp(2.2rem,10vw,3.4rem);display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+/* Choix du niveau : cartes */
+.choix.niveaux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,40vw),1fr));gap:14px;width:100%;max-width:640px}
+.choix.niveaux .btn{position:relative;flex-direction:column;justify-content:center;gap:6px;min-height:124px;padding:16px 10px;border-radius:24px;background:linear-gradient(180deg,#fff,#FFF6E8)}
+.choix.niveaux .ic{font-size:2.8rem;line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
+.choix.niveaux .lib{font-size:1.1rem;font-weight:900;line-height:1.15;text-align:center}
+.choix.niveaux .det{font-size:.85rem;color:var(--muted,#6B6385);font-weight:800}
+.choix.niveaux .cad{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.85rem;background:linear-gradient(#FFE58A,#F5B800);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.choix.niveaux .btn.prem .ic{filter:saturate(.6)}
+.choix.niveaux:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.choix.niveaux:has(>:nth-child(3)) .lib{font-size:.98rem}
+/* Fin de jeu festive */
+.boite.fete{background:radial-gradient(circle at 50% 16%,#FFF1C2,var(--bg) 58%)}
+.boite.fete .mascotte{filter:drop-shadow(0 0 26px rgba(255,214,90,.85))}
+.titre-fete{font-size:2.3rem!important;margin:4px 0 0}
+/* Verrou Premium : médaillon cadeau */
+.medaillon-cadeau{width:110px;height:110px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;font-size:3.6rem;background:radial-gradient(#FFF3C4,#FFD66B);box-shadow:0 6px 0 #E8B43A,0 0 0 8px rgba(255,214,107,.25);animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+/* Prières / Histoire du soir : deux cartes du même poids */
+.duo .btn{min-height:76px;border-radius:22px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.duo .btn.blanc{background:linear-gradient(135deg,#0EA5E9,#38BDF8)!important;box-shadow:0 6px 0 #0369A1!important;color:#fff!important}
+.duo .soir-btn{background:radial-gradient(1.5px 1.5px at 18% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 72% 22%,#fff,transparent),radial-gradient(2px 2px at 85% 70%,#FFF3C4,transparent),radial-gradient(1.5px 1.5px at 40% 75%,#fff,transparent),linear-gradient(135deg,#1E1B4B,#4338CA)!important;box-shadow:0 6px 0 #1E1B4B!important}
+/* Halo plus doux, légendes lisibles sur fond coloré */
+.fx .halo{opacity:.55}
+.lecteur p.muted:not(.texte p):not(.famille p):not(.verset p):not(.boite p){color:rgba(255,255,255,.95);text-shadow:0 1px 0 rgba(0,0,0,.28)}
 /* ---- Finitions du 23/12 : paysage, lisibilité, accessibilité ---- */
 .lecteur{overflow-y:auto}
 .corps:has(.choix),.corps:has(.relie),.corps:has(.ordre-g),.corps:has(.prieres),.corps:has(.famille),.corps:has(.pads){flex-direction:column!important}
@@ -830,7 +853,7 @@ function nouveauCode(ok, etape = 1, premier = "") {
 /* Contenu verrouillé */
 function verrouille() {
   sfx.tap(); dire("C'est une surprise ! Demande à papa ou maman.");
-  boite(h("div", { class: "center", style: "font-size:4rem" }, "✨🔒✨"),
+  boite(h("div", { class: "medaillon-cadeau", "aria-hidden": "true" }, "🎁"),
     h("h2", { class: "center" }, "C'est une surprise Premium !"),
     h("p", { class: "center muted" }, "Demande à papa ou maman de débloquer toutes les histoires et tous les jeux."),
     h("button", { class: "btn violet large", onclick: () => { fermerBoite(); porteParents(() => ouvrirParents("abonnement")); } }, "Je suis un parent"),
@@ -1058,6 +1081,21 @@ function vueJeux() {
   return [h("h2", {}, "🎮 Choisis un jeu"),
     h("div", { class: "jeux" }, JEUX.map(j => { const ok = !j.premium || premium(); return h("button", { class: "jeu", style: `background:${grad(j.c)}`, onclick: () => { if (!ok) return verrouille(); sfx.tap(); j.f(); } }, h("b", {}, j.em), h("div", {}, h("p", { class: "t" }, j.nom), h("p", { class: "s" }, j.s)), ok ? null : h("span", { class: "verrou" }, "🔒")); }))];
 }
+function cartesNiveau(root) {
+  root.querySelectorAll(".choix:not(.niveaux)").forEach(ch => {
+    const bs = [...ch.children];
+    if (!bs.length || !bs.every(b => b.matches(".btn.blanc.large") && /^(🐣|🦁|🐘|🦊)\s/u.test(b.textContent))) return;
+    ch.classList.add("niveaux");
+    bs.forEach(b => {
+      const t = b.textContent.trim(), ver = / 🔒$/.test(t), m = t.replace(/ 🔒$/, "").match(/^(\S+)\s+(.*)$/u);
+      const lib = m[2].replace(/\s*\((.*)\)$/, ""), det = (m[2].match(/\((.*)\)$/) || [])[1];
+      b.textContent = "";
+      b.append(...[h("span", { class: "ic" }, m[1]), h("span", { class: "lib" }, lib), det ? h("span", { class: "det" }, det) : null, ver ? h("span", { class: "cad", "aria-label": "Premium" }, "🔒") : null].filter(Boolean));
+      if (ver) b.classList.add("prem");
+    });
+  });
+}
+new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && (n.matches?.(".choix") || n.querySelector?.(".choix"))) { cartesNiveau(n.parentNode || document); return; } }).observe(document.body, { childList: true, subtree: true });
 function coucheJeu(titre, couleurs, contenu) {
   const c = h("div", { class: "lecteur", style: `background:${grad(couleurs)};overflow:auto` },
     h("div", { class: "haut" }, h("button", { class: "rond", "aria-label": "Fermer", onclick: () => { fermerCouche(); rendre(); } }, "✖"), h("h2", { style: "flex:1;text-shadow:0 2px 0 rgba(0,0,0,.2)" }, titre)),
@@ -1072,10 +1110,12 @@ function finJeu(id, etoiles, rejouer) {
   const nb = p.jeuxJour.n[id] = (p.jeuxJour.n[id] || 0) + 1;
   if (nb > 3) etoiles = 0;
   gagne(etoiles); save(); sfx.bravo(); confettis();
-  boite(h("div", { html: MASCOTTE, class: "center saute" }), h("h1", { class: "center" }, "Super !"),
-    etoiles ? h("p", { class: "center", style: "font-size:1.6rem" }, `+${etoiles} ⭐`) : h("p", { class: "center muted" }, "Tu as déjà gagné tes étoiles pour ce jeu aujourd'hui. Mais tu peux rejouer autant que tu veux !"),
+  boite(h("div", { html: MASCOTTE, class: "center saute" }), h("h1", { class: "center titre-fete" }, "Super !"),
+    etoiles ? h("p", { class: "etoiles-res" }, [0, 1, 2].map(k => h("span", { class: "etoile-res" + (k < etoiles ? " ok" : ""), style: `animation-delay:${.3 + k * .3}s` }, "⭐"))) : h("p", { class: "center muted" }, "Tu as déjà gagné tes étoiles pour ce jeu aujourd'hui. Mais tu peux rejouer autant que tu veux !"),
     h("button", { class: "btn vert large", onclick: () => { fermerBoite(); rejouer(); } }, "Rejouer", chev("re", 24)),
     h("button", { class: "btn blanc large", onclick: () => { fermerBoite(); fermerCouche(); rendre(); } }, "Retour aux jeux"));
+  document.querySelector(".boite")?.classList.add("fete");
+  for (let k = 0; k < etoiles; k++) setTimeout(() => { try { SONS.pop(k * 4); } catch {} }, 300 + k * 300);
   dire(etoiles ? "Super ! Tu as gagné " + etoiles + " étoile" + (etoiles > 1 ? "s" : "") : "Super ! Bravo !");
 }
 
