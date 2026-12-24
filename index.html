@@ -624,7 +624,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .rond-n::before{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(#FFC93C var(--pct),rgba(255,255,255,.85) 0);z-index:-1;box-shadow:0 0 0 3px #fff}
 .rond-n .em{font-size:2.3rem;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
 .noeud.fini .rond-n::before{background:conic-gradient(#F59E0B,#FDE68A,#F59E0B);box-shadow:0 0 0 3px #fff,0 0 18px rgba(245,158,11,.7)}
-.noeud.verrou .rond-n{filter:grayscale(.85) brightness(.95);opacity:.75}
+.noeud.verrou .rond-n{background:linear-gradient(150deg,#8E95A3,#B8BDC7)!important}.noeud.verrou .rond-n .em{filter:grayscale(1) drop-shadow(0 3px 0 rgba(0,0,0,.18));opacity:.8}
 .noeud.ici .rond-n{animation:pulseN 1.8s ease-in-out infinite}
 @keyframes pulseN{0%,100%{box-shadow:0 6px 0 rgba(0,0,0,.18),0 0 0 8px rgba(255,201,60,0)}50%{box-shadow:0 6px 0 rgba(0,0,0,.18),0 0 0 20px rgba(255,201,60,.55)}}
 @keyframes pulse{50%{transform:scale(1.07)}}
