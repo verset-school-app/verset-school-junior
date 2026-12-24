@@ -516,7 +516,7 @@ window.HISTOIRES = [
   ]
 },
 {
-  id: "babel", titre: "La tour de Babel", emoji: "🗼", ref: "Genèse 11:1-9", gratuit: false,
+  id: "babel", titre: "La tour de Babel", emoji: "🗣️", ref: "Genèse 11:1-9", gratuit: false,
   ciel: ["#7C3AED", "#C4B5FD"],
   pages: [
     { scene: "👥 🗣️ 🌍", anim: "soleil", son: ["", "pas"], texte: "Il y a très longtemps, tous les hommes parlaient la même langue. Ils se comprenaient tous." },

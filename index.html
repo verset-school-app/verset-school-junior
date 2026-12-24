@@ -467,7 +467,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .rep .ecoute{margin-left:auto}
 .rep .ecoute{min-width:48px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;font-size:1.5rem;border-radius:14px;background:rgba(123,92,255,.12)}
 .btn,.jeu .t,.jeu .s{text-shadow:0 2px 0 rgba(0,0,0,.28)}
-.btn:not(.blanc):not(.vert):not(.violet):not(.soir-btn){background:#C9500B;box-shadow:0 6px 0 #8F3807}
+.btn:not(.blanc):not(.vert):not(.violet):not(.soir-btn):not(.rose){background:#C9500B;box-shadow:0 6px 0 #8F3807}
 .btn.blanc{text-shadow:none}
 .tuile.verrou .em,.tuile.verrou .t{opacity:.85}
 .passer{min-height:48px}
@@ -485,12 +485,91 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
   .page{padding-bottom:calc(70px + var(--safe-b))}
 }
 @media (prefers-reduced-motion: reduce){.onglets{backdrop-filter:none;background:rgba(255,247,236,.98)}}
+/* ===== Croissance : chemin, versets du cœur, fiches parents ===== */
+.btn.rose{background:#BE185D;box-shadow:0 6px 0 #831843;color:#fff}
+.croissance{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.carte-cr{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 14px 12px;border-radius:22px;color:#fff;text-align:left;min-height:118px;box-shadow:0 6px 0 rgba(0,0,0,.18);overflow:hidden}
+.carte-cr .em{font-size:2.2rem;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}
+.carte-cr .t{font-size:1.2rem;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.carte-cr .s{font-size:.9rem;font-weight:800;text-shadow:0 1px 0 rgba(0,0,0,.3);line-height:1.25}
+.chemin-cr{background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.35),transparent 40%),linear-gradient(150deg,#15803D,#4ADE80)}
+.chemin-cr::after{content:"";position:absolute;right:-18px;bottom:-26px;width:90px;height:90px;border-radius:50%;border:10px dashed rgba(255,255,255,.28)}
+.coeur-cr{background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.35),transparent 40%),linear-gradient(150deg,#BE185D,#F472B6)}
+.pastille-du{position:absolute;top:10px;right:10px;min-width:30px;height:30px;padding:0 8px;border-radius:15px;background:#FFC93C;color:#5B3A00;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.2);animation:pulse 1.6s ease-in-out infinite}
+.pastilles{display:inline-flex;gap:4px;margin-top:4px}
+.pastilles i{font-style:normal;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;background:rgba(255,255,255,.35);filter:grayscale(1);opacity:.65}
+.pastilles i.ok{background:#fff;filter:none;opacity:1;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.texte .pastilles{justify-content:center;margin:10px 0}
+.texte .pastilles i{width:44px;height:44px;font-size:1.4rem;background:#EDE9FE}
+.texte .pastilles i.ok{background:#FFF3C4;box-shadow:0 0 0 3px #FFC93C}
+.parle-btn{margin-top:10px;width:100%;min-height:52px;font-size:1rem}
+.parle-btn.fait{opacity:.85;color:#0F7F50!important}
+.famille.petite{margin:4px 0;box-shadow:none;border:3px solid #EDE9FE}
+/* Chemin */
+.chemin-couche{background:linear-gradient(#38BDF8 0,#BAE6FD 220px,#DCFCE7 700px,#86EFAC 100%)!important}
+.chemin-zone{width:100%;max-width:560px;margin:0 auto;padding:0 14px 60px}
+.chemin-tete{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.95);color:var(--fg);border-radius:22px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.1);margin:6px 0 10px}
+.chemin-tete .av{font-size:2.6rem}
+.jauge{height:14px;border-radius:8px;background:#E5E7EB;overflow:hidden}
+.jauge i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#22B573,#FFC93C);min-width:4px}
+.piste{position:relative;padding:10px 0 30px}
+.route{position:absolute;left:0;top:0;pointer-events:none;z-index:0}
+.chap{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin:22px auto 8px;width:max-content;max-width:100%;padding:8px 18px;border-radius:999px;background:#2B2147;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.chap span{font-size:1.3rem}.chap small{background:rgba(255,255,255,.2);border-radius:999px;padding:2px 8px;font-weight:800}
+.chap.fini{background:linear-gradient(135deg,#B45309,#F59E0B)}
+.noeud{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:120px;margin:14px 0 14px calc(var(--x) - 60px);background:none;color:var(--fg)}
+.rond-n{position:relative;width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.rond-n::before{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(#FFC93C var(--pct),rgba(255,255,255,.85) 0);z-index:-1;box-shadow:0 0 0 3px #fff}
+.rond-n .em{font-size:2.3rem;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+.noeud.fini .rond-n::before{background:conic-gradient(#F59E0B,#FDE68A,#F59E0B);box-shadow:0 0 0 3px #fff,0 0 18px rgba(245,158,11,.7)}
+.noeud.verrou .rond-n{filter:grayscale(.85) brightness(.95);opacity:.75}
+.noeud.ici .rond-n{animation:pulseN 1.8s ease-in-out infinite}
+@keyframes pulseN{50%{transform:scale(1.08)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.badge-n{position:absolute;top:-6px;right:14px;font-size:1.3rem;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.moi{position:absolute;left:-30px;top:14px;font-size:2.1rem;animation:flotte 2s ease-in-out infinite;filter:drop-shadow(0 3px 0 rgba(0,0,0,.2))}
+.nom-n{margin-top:12px;font-size:.82rem;font-weight:900;line-height:1.2;background:rgba(255,255,255,.92);border-radius:12px;padding:4px 8px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.arrivee{position:relative;z-index:1;width:78px;height:78px;margin:20px auto 0;border-radius:50%;background:linear-gradient(135deg,#F59E0B,#FDE68A);display:flex;align-items:center;justify-content:center;font-size:2.4rem;box-shadow:0 6px 0 rgba(0,0,0,.18),0 0 0 6px #fff}
+.etapes-liste{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.etapes-liste li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:#F5F3FF;font-weight:800}
+.etapes-liste li b{margin-left:auto}
+.etapes-liste li.ok{background:#ECFDF5}
+/* Versets du cœur */
+.coeurs{display:inline-flex;gap:3px;justify-content:center}
+.coeurs i{font-style:normal;font-size:1.25rem}
+.texte .coeurs i{font-size:2rem}
+.coeurs i.nouveau{animation:coeurPop .8s cubic-bezier(.3,1.6,.5,1) .3s both}
+@keyframes coeurPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.liste-coeur{display:flex;flex-direction:column;gap:10px;width:100%;max-width:640px}
+.ligne-coeur{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;color:var(--fg);border-radius:20px;padding:12px 14px;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.ligne-coeur .em{font-size:2rem}
+.ligne-coeur .col{display:flex;flex-direction:column;gap:3px;flex:1}
+.ligne-coeur .v{font-family:Georgia,serif;font-weight:600;line-height:1.3}
+.ligne-coeur .r{color:var(--violet-d);font-weight:900;font-size:.85rem}
+.ligne-coeur .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ligne-coeur small{font-weight:800;color:#6B7280}.ligne-coeur small.du{color:#BE185D}
+.trou{display:inline-block;min-width:3.2em;padding:0 .25em;border-bottom:4px dashed #BE185D;color:#BE185D;text-align:center;font-style:normal}
+.trou.actif{background:#FCE7F3;border-radius:8px 8px 0 0;animation:pulse 1.4s ease-in-out infinite}
+.trou.ok{border-bottom:4px solid #22B573;color:#0F7F50;background:#ECFDF5;border-radius:8px 8px 0 0}
+.priere-h q{font-size:clamp(1.2rem,4.6vw,1.6rem)}
+/* Fiches parents */
+.fiches-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.fiche-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;background:#F5F3FF;text-align:left;font-weight:800;font-size:.9rem;line-height:1.2}
+.fiche-btn span:first-child{font-size:1.5rem}
+.fiche-btn .mini{color:#22B573;letter-spacing:2px;font-size:.75rem}
+.fiche{display:flex;flex-direction:column;gap:10px;text-align:left}
+.fiche-tete{display:flex;gap:12px;align-items:center;color:#fff;border-radius:18px;padding:12px 14px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.fiche-tete .em{font-size:2.6rem}.fiche-tete h2{margin:0;font-size:1.2rem}
+.fiche-bloc{background:#FAFAFF;border-radius:14px;padding:10px 12px;border:2px solid #EDE9FE}
+.fiche-bloc p{margin:2px 0;line-height:1.4}
+@media (prefers-reduced-motion:reduce){.noeud.ici .rond-n,.moi,.pastille-du,.trou.actif{animation:none}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="config.js"></script>
 <script src="histoires.js"></script>
+<script src="fiches.js"></script>
 <script>
 "use strict";
 /* ============ Outils ============ */
@@ -893,6 +972,7 @@ function vueHistoires() {
   const lus = HIST.filter(x => p.lus[x.id]).length;
   return [
     carteDuJour(p),
+    cartesCroissance(p),
     h("div", { class: "duo" },
       h("button", { class: "btn blanc large", onclick: () => { sfx.tap(); ecranPrieres(); } }, "🙏 Prières"),
       h("button", { class: "btn large soir-btn", onclick: () => { sfx.tap(); choisirSoir(); } }, "🌙 Histoire du soir")),
@@ -910,6 +990,19 @@ function vueHistoires() {
   ];
 }
 
+// Accueil : « Mon chemin avec Dieu » et « Les versets de mon cœur ».
+function cartesCroissance(p) {
+  const ici = etapeActuelle(p), dus = versetsDus(p).length, nbV = Object.keys(coeurs(p)).length;
+  return h("div", { class: "croissance" },
+    h("button", { class: "carte-cr chemin-cr", onclick: ecranChemin, "aria-label": "Mon chemin avec Dieu" + (ici ? ", prochaine étape : " + ici.titre : "") },
+      h("span", { class: "em", "aria-hidden": "true" }, "👣"), h("span", { class: "t" }, "Mon chemin"),
+      h("span", { class: "s" }, ici ? ici.emoji + " " + ici.titre : "Chemin terminé ! 🏆"),
+      ici ? pastilles(p, ici.id) : null),
+    h("button", { class: "carte-cr coeur-cr", onclick: ecranVersets, "aria-label": "Les versets de mon cœur" + (dus ? ", " + pluriel(dus, "verset à revoir", "versets à revoir") : "") },
+      h("span", { class: "em", "aria-hidden": "true" }, "💖"), h("span", { class: "t" }, "Mes versets"),
+      h("span", { class: "s" }, dus ? pluriel(dus, "à revoir", "à revoir") : nbV ? pluriel(nbV, "verset gardé", "versets gardés") : "Bientôt ici !"),
+      dus ? h("span", { class: "pastille-du", "aria-hidden": "true" }, dus > 9 ? "9+" : String(dus)) : null));
+}
 // « L'histoire du jour » : une histoire ouverte, la même toute la journée. La lire jusqu'au verset donne 2 étoiles bonus une fois par jour.
 function histoireDuJour() {
   const dispo = HIST.filter(ouvert), d = today();
@@ -1098,13 +1191,318 @@ function quiz(hist, corps, bas, annonce, feteFin) {
       h("div", { class: "texte center" }, h("h1", {}, score === 3 ? "Parfait !" : score ? "Bravo !" : "Bien essayé !"),
         h("p", { class: "etoiles-res" }, [0, 1, 2].map(k => h("span", { class: "etoile-res" + (k < score ? " ok" : ""), style: `animation-delay:${.25 + k * .3}s` }, "⭐"))),
         h("p", { class: "muted" }, "Tu as gagné l'autocollant de l'histoire pour ton album !")),
-      hist.famille ? h("div", { class: "famille" }, h("p", { class: "muted small" }, "👨‍👩‍👧 Pour en parler en famille"), h("p", {}, typo(hist.famille))) : null);
+      hist.famille ? h("div", { class: "famille" }, h("p", { class: "muted small" }, "👨‍👩‍👧 Pour en parler en famille"), h("p", {}, typo(hist.famille)), boutonParle(hist)) : null);
     for (let k = 0; k < score; k++) setTimeout(() => { try { SONS.pop(k * 4); } catch {} }, 250 + k * 300);
     annonce(score === 3 ? "Bravo, parfait ! Tu as gagné l'autocollant de l'histoire." : "Bravo ! Tu as gagné l'autocollant de l'histoire.");
     bas.append(h("button", { class: "btn blanc", "aria-label": "Accueil", onclick: () => { fermerCouche(); rendre(); } }, "🏠"),
-      h("button", { class: "btn vert", onclick: () => { fermerCouche(); onglet = "jeux"; rendre(); } }, "Jouer 🎮"));
+      FICHES[hist.id] ? h("button", { class: "btn violet", onclick: () => { sfx.page(); pagePriere(hist, corps, bas, annonce, () => pageBilan(hist, corps, bas, annonce)); } }, "Prions 🙏", chev("d"))
+        : h("button", { class: "btn vert", onclick: () => { fermerCouche(); onglet = "jeux"; rendre(); } }, "Jouer 🎮"));
   }
   pose();
+}
+
+/* ============ Mon chemin avec Dieu ============ */
+// Chaque histoire est une étape complète : écouter, répondre au quiz, en parler en famille, prier, revoir le verset.
+const FICHES = window.FICHES || {};
+const CHAPITRES = [
+  { t: "Au commencement", em: "🌍", ids: ["creation", "noe", "babel", "abraham", "jacob", "joseph"] },
+  { t: "Dieu libère son peuple", em: "🌊", ids: ["moise", "jericho", "gedeon", "ruth", "samuel", "david"] },
+  { t: "Rois et prophètes", em: "👑", ids: ["elie", "naaman", "jonas", "josias"] },
+  { t: "Fidèles loin de chez eux", em: "🦁", ids: ["fournaise", "daniel", "esther", "nehemie"] },
+  { t: "Jésus vient parmi nous", em: "⭐", ids: ["noel", "temple", "peche", "toit", "tempete", "pains", "pierre"] },
+  { t: "Ce que Jésus enseigne", em: "🐑", ids: ["marthe", "samaritain", "brebis", "prodigue", "veuve"] },
+  { t: "Jésus guérit et pardonne", em: "🤗", ids: ["merci", "enfants", "bartimee", "zachee"] },
+  { t: "Jésus est vivant !", em: "✝️", ids: ["paques", "magdala", "emmaus", "pentecote", "ethiopien", "prison"] }
+];
+const CHEMIN = CHAPITRES.flatMap(c => c.ids).map(id => HIST.find(x => x.id === id)).filter(Boolean);
+const ETAPES = [
+  { k: "lu", em: "📖", t: "Écouter l'histoire" },
+  { k: "quiz", em: "❓", t: "Répondre au quiz" },
+  { k: "parle", em: "💬", t: "En parler en famille" },
+  { k: "prie", em: "🙏", t: "Prier" },
+  { k: "coeur", em: "💖", t: "Revoir le verset" }
+];
+function etapesFaites(p, id) {
+  return { lu: !!p.lus[id], quiz: p.quiz[id] !== undefined, parle: !!(p.parle && p.parle[id]), prie: !!(p.prie && p.prie[id]), coeur: !!(p.coeur && p.coeur[id] && p.coeur[id].n >= 1) };
+}
+const nbFaites = (p, id) => Object.values(etapesFaites(p, id)).filter(Boolean).length;
+const etapeActuelle = p => CHEMIN.find(x => ouvert(x) && nbFaites(p, x.id) < 5);
+function pastilles(p, id) {
+  const f = etapesFaites(p, id);
+  return h("span", { class: "pastilles", role: "img", "aria-label": `${nbFaites(p, id)} étapes sur 5` }, ETAPES.map(e => h("i", { class: f[e.k] ? "ok" : "" }, e.em)));
+}
+function marqueParle(hist) {
+  const p = P(); p.parle = p.parle || {};
+  if (p.parle[hist.id]) return false;
+  p.parle[hist.id] = 1; gagne(1); save(); sfx.bravo(); toast("💬 Bravo ! +1 ⭐");
+  return true;
+}
+function boutonParle(hist, apres) {
+  const fait = () => !!(P().parle && P().parle[hist.id]);
+  const b = h("button", { class: "btn blanc parle-btn" + (fait() ? " fait" : ""), disabled: fait() ? "" : null }, fait() ? "✅ Vous en avez parlé" : "✅ On en a parlé");
+  b.onclick = () => { if (marqueParle(hist)) { b.textContent = "✅ Vous en avez parlé"; b.classList.add("fait"); b.disabled = true; apres && apres(); } };
+  return b;
+}
+
+// La prière de l'histoire (dans le lecteur, ou seule depuis le chemin).
+function pagePriere(hist, corps, bas, annonce, finir) {
+  const p = P(), F = FICHES[hist.id];
+  corps.innerHTML = ""; bas.innerHTML = "";
+  if (!F) return finir();
+  corps.append(h("div", { class: "scene", "aria-hidden": "true" }, "🙏"),
+    h("div", { class: "verset priere-h" }, h("p", { class: "muted small" }, "Prions ensemble"), h("q", {}, typo(F.priere)),
+      h("p", { class: "muted small" }, "Dis-la avec papa ou maman, ou parle à Dieu avec tes mots.")));
+  annonce("Prions ensemble. " + F.priere);
+  bas.append(h("button", { class: "btn blanc", "aria-label": "Écouter la prière", onclick: () => { sfx.tap(); dire(F.priere, null, true); } }, "🔊"),
+    h("button", { class: "btn violet", onclick: () => {
+      p.prie = p.prie || {};
+      if (!p.prie[hist.id]) { p.prie[hist.id] = 1; gagne(1); toast("🙏 Amen ! +1 ⭐"); }
+      save(); SONS.harpe(); finir();
+    } }, "Amen 🙏"));
+}
+// Le bilan de l'étape : les 5 pastilles et la suite.
+function pageBilan(hist, corps, bas, annonce) {
+  const p = P(), n = nbFaites(p, hist.id);
+  corps.innerHTML = ""; bas.innerHTML = "";
+  const reste = ETAPES.filter(e => !etapesFaites(p, hist.id)[e.k]);
+  corps.append(h("div", { class: "scene saute", "aria-hidden": "true" }, n === 5 ? "🏅" : "👣"),
+    h("div", { class: "texte center" }, h("h1", {}, n === 5 ? "Étape réussie !" : "Bien avancé !"),
+      pastilles(p, hist.id),
+      h("p", { class: "muted" }, n === 5 ? "Tu as fait les 5 étapes de cette histoire. Tu avances sur ton chemin avec Dieu !" : "Il te reste : " + reste.map(e => e.t.toLowerCase()).join(", ") + ".")));
+  if (n === 5) { confettis(); sfx.bravo(); }
+  annonce(n === 5 ? "Bravo ! Tu as fait les cinq étapes de cette histoire." : "Bien avancé ! Il te reste : " + reste.map(e => e.t.toLowerCase()).join(", ") + ".");
+  const coeurDu = estDu(p, hist.id);
+  bas.append(h("button", { class: "btn blanc", "aria-label": "Accueil", onclick: () => { fermerCouche(); rendre(); } }, "🏠"),
+    coeurDu ? h("button", { class: "btn rose", onclick: () => { fermerCouche(); revoirVersets([hist.id]); } }, "💖 Le verset")
+      : h("button", { class: "btn vert", onclick: () => { fermerCouche(); ecranChemin(); } }, "👣 Mon chemin"));
+}
+// Prière seule (depuis le chemin) : même présentation que le lecteur.
+function priereSeule(hist) {
+  const lect = h("div", { class: "lecteur", style: `background:${grad(hist.ciel)}` });
+  const corps = h("div", { class: "corps" }), bas = h("div", { class: "bas" });
+  lect.append(ambiance("eclat"), h("div", { class: "haut" }, h("button", { class: "rond", "aria-label": "Fermer", onclick: () => fermerCouche() }, "✖"), h("h2", { style: "flex:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)" }, hist.emoji + " " + hist.titre)), corps, bas);
+  ouvrirCouche(lect);
+  const annonce = t => dire(t, null);
+  pagePriere(hist, corps, bas, annonce, () => pageBilan(hist, corps, bas, annonce));
+}
+
+function ecranChemin() {
+  sfx.tap();
+  const p = P(), ici = etapeActuelle(p);
+  const zone = h("div", { class: "chemin-zone" });
+  const c = coucheJeu("👣 Mon chemin avec Dieu", ["#38BDF8", "#7DD3FC"], zone);
+  c.classList.add("chemin-couche");
+  const total = CHEMIN.reduce((a, x) => a + nbFaites(p, x.id), 0), finies = CHEMIN.filter(x => nbFaites(p, x.id) === 5).length;
+  zone.append(h("div", { class: "chemin-tete" },
+    h("span", { class: "av", "aria-hidden": "true" }, p.avatar),
+    h("div", { class: "col", style: "flex:1;gap:6px" },
+      h("b", {}, ici ? (finies ? `${pluriel(finies, "étape réussie", "étapes réussies")} sur ${CHEMIN.length}` : "Ton chemin commence ici !") : "Tu as parcouru tout le chemin ! 🏆"),
+      h("div", { class: "jauge", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(CHEMIN.length * 5), "aria-valuenow": String(total), "aria-label": "Progression sur le chemin" }, h("i", { style: `width:${Math.round(total / (CHEMIN.length * 5) * 100)}%` })),
+      h("span", { class: "small" }, "Pour chaque histoire : 📖 écouter · ❓ quiz · 💬 en famille · 🙏 prier · 💖 verset"))));
+  const piste = h("div", { class: "piste" });
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "route"); svg.setAttribute("aria-hidden", "true");
+  piste.append(svg);
+  let k = 0;
+  for (const ch of CHAPITRES) {
+    const xs = ch.ids.map(id => HIST.find(x => x.id === id)).filter(Boolean);
+    const fin = xs.filter(x => nbFaites(p, x.id) === 5).length;
+    piste.append(h("div", { class: "chap" + (fin === xs.length ? " fini" : "") }, h("span", { "aria-hidden": "true" }, ch.em), h("b", {}, ch.t), h("small", {}, fin === xs.length ? "✅" : `${fin}/${xs.length}`)));
+    for (const x of xs) {
+      const ok = ouvert(x), n = nbFaites(p, x.id), cur = ici && x.id === ici.id;
+      const pos = 50 + Math.sin(k * 1.05) * 30; k++;
+      const noeud = h("button", { class: "noeud" + (n === 5 ? " fini" : "") + (ok ? "" : " verrou") + (cur ? " ici" : ""), style: `--x:${pos}%;--pct:${n * 20}%`, "aria-label": `${x.titre}, ${ok ? n + " étapes sur 5" : "verrouillée"}${cur ? ", tu es ici" : ""}`,
+        onclick: () => ok ? ficheEtape(x) : verrouille() },
+        h("span", { class: "rond-n", style: `background:${grad(x.ciel)}` }, h("span", { class: "em" }, x.emoji)),
+        !ok ? h("span", { class: "badge-n" }, "🔒") : n === 5 ? h("span", { class: "badge-n" }, "⭐") : null,
+        cur ? h("span", { class: "moi", "aria-hidden": "true" }, p.avatar) : null,
+        h("span", { class: "nom-n" }, x.titre));
+      piste.append(noeud);
+    }
+  }
+  piste.append(h("div", { class: "arrivee", "aria-hidden": "true" }, "🏆"));
+  zone.append(piste);
+  // La route passe derrière les étapes : on la dessine une fois les étapes en place.
+  const trace = () => {
+    const r = piste.getBoundingClientRect();
+    if (!r.width) return;
+    const pts = [...piste.querySelectorAll(".rond-n, .arrivee")].map(e => { const b = e.getBoundingClientRect(); return [b.left - r.left + b.width / 2, b.top - r.top + b.height / 2]; });
+    svg.setAttribute("viewBox", `0 0 ${r.width} ${piste.scrollHeight}`); svg.setAttribute("width", r.width); svg.setAttribute("height", piste.scrollHeight);
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], m = (y0 + y1) / 2; d += ` C${x0} ${m} ${x1} ${m} ${x1} ${y1}`; }
+    svg.innerHTML = `<path d="${d}" fill="none" stroke="#E9D5A8" stroke-width="30" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16" opacity=".9"/>`;
+  };
+  requestAnimationFrame(() => { trace(); const e = piste.querySelector(".noeud.ici"); if (e) e.scrollIntoView({ block: "center" }); });
+  const surRedim = () => { if (c.isConnected) trace(); else removeEventListener("resize", surRedim); };
+  addEventListener("resize", surRedim);
+  dire(ici ? "Mon chemin avec Dieu. Touche une étape pour continuer." : "Bravo ! Tu as parcouru tout le chemin.", null);
+}
+function ficheEtape(x) {
+  sfx.tap();
+  const p = P(), f = etapesFaites(p, x.id);
+  const liste = h("ul", { class: "etapes-liste" }, ETAPES.map(e => h("li", { class: f[e.k] ? "ok" : "" }, h("span", { "aria-hidden": "true" }, e.em), e.t, h("b", { "aria-label": f[e.k] ? "fait" : "à faire" }, f[e.k] ? "✅" : "⬜"))));
+  const actions = [h("button", { class: "btn", onclick: () => { fermerBoite(); lireHistoire(x); } }, f.lu ? "📖 Relire l'histoire" : "📖 Écouter l'histoire")];
+  if (f.lu && !f.prie && FICHES[x.id]) actions.push(h("button", { class: "btn violet", onclick: () => { fermerBoite(); priereSeule(x); } }, "🙏 Prier"));
+  if (f.lu && estDu(p, x.id)) actions.push(h("button", { class: "btn rose", onclick: () => { fermerBoite(); revoirVersets([x.id]); } }, "💖 Revoir le verset"));
+  boite(h("div", { class: "center", style: "font-size:3.2rem" }, x.emoji), h("h2", { class: "center" }, x.titre), h("p", { class: "center muted small" }, x.ref),
+    liste,
+    f.lu && !f.parle && x.famille ? h("div", { class: "famille petite" }, h("p", { class: "muted small" }, "💬 À demander à papa ou maman"), h("p", {}, typo(x.famille)), boutonParle(x, () => { fermerBoite(); ficheEtape(x); })) : null,
+    ...actions,
+    h("button", { class: "btn blanc", onclick: fermerBoite }, "Fermer"));
+  dire(x.titre, null);
+}
+
+/* ============ Les versets de mon cœur (révision espacée) ============ */
+// Un verset revu sans faute remplit un cœur de plus et revient plus tard : 1, 3, 7, 14 puis 30 jours. Après une erreur, il revient demain.
+const DELAIS = [0, 1, 3, 7, 14, 30];
+const plusJours = k => { const d = new Date(); d.setDate(d.getDate() + k); return dateLocale(d); };
+function coeurs(p) {
+  p.coeur = p.coeur && typeof p.coeur === "object" ? p.coeur : {};
+  for (const id of Object.keys(p.lus)) if (!p.coeur[id] && HIST.some(x => x.id === id)) p.coeur[id] = { n: 0, d: today() };
+  return p.coeur;
+}
+const estDu = (p, id) => { const c = coeurs(p)[id]; return !!c && c.d <= today(); };
+const versetsDus = p => Object.keys(coeurs(p)).map(id => HIST.find(x => x.id === id)).filter(x => x && ouvert(x) && estDu(p, x.id)).sort((a, b) => p.coeur[a.id].d.localeCompare(p.coeur[b.id].d) || p.coeur[a.id].n - p.coeur[b.id].n);
+const cinqCoeurs = n => h("span", { class: "coeurs", role: "img", "aria-label": `${n} cœurs sur 5` }, [0, 1, 2, 3, 4].map(k => h("i", { class: k < n ? "ok" : "" }, k < n ? "💖" : "🤍")));
+const MOTS_VIDES = new Set("dans pour avec vous nous elle elles mais comme cette ceux celui sont leur leurs quand point plus sera était avait ainsi alors aussi donc sans sous vers chez après avant entre lui toi moi qui que dit".split(" "));
+function decoupe(texte) {
+  return texte.split(" ").map(tok => {
+    const m = tok.match(/^([«"(]*)((?:[dlmnstjc]|qu)['’])?(.*?)([.,;:!?»")]*)$/i);
+    const mot = m[3];
+    return { tok, avant: m[1] + (m[2] || ""), mot, apres: m[4], bon: mot.length >= 4 && !MOTS_VIDES.has(mot.toLowerCase()) && /^[\p{L}-]+$/u.test(mot) };
+  });
+}
+let reserveMots = null;
+function leurres(mot) {
+  if (!reserveMots) reserveMots = [...new Set(HIST.flatMap(x => decoupe(x.verset.texte).filter(t => t.bon).map(t => t.mot)))];
+  const maj = /^\p{Lu}/u.test(mot), norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const ok = reserveMots.filter(w => norm(w) !== norm(mot) && /^\p{Lu}/u.test(w) === maj && Math.abs(w.length - mot.length) <= 3);
+  const choix = shuffle(ok.length >= 2 ? ok : reserveMots.filter(w => norm(w) !== norm(mot)));
+  const res = []; for (const w of choix) { if (!res.some(r => norm(r) === norm(w))) res.push(w); if (res.length === 2) break; }
+  return res;
+}
+function ecranVersets() {
+  sfx.tap();
+  const p = P(), C = coeurs(p); save();
+  const ids = Object.keys(C).map(id => HIST.find(x => x.id === id)).filter(x => x && ouvert(x));
+  const dus = versetsDus(p);
+  const zone = h("div", { class: "corps", style: "justify-content:flex-start" });
+  coucheJeu("💖 Les versets de mon cœur", ["#DB2777", "#F9A8D4"], zone);
+  if (!ids.length) {
+    zone.append(h("div", { class: "texte center" }, h("p", { style: "font-size:3rem" }, "📜"), h("p", {}, "Écoute une histoire jusqu'au verset : il viendra se ranger ici, dans ton cœur !")));
+    return dire("Écoute une histoire jusqu'au verset : il viendra se ranger ici.", null);
+  }
+  const graves = ids.filter(x => C[x.id].n >= 5).length;
+  zone.append(h("div", { class: "texte center" },
+    h("p", {}, dus.length ? `${pluriel(dus.length, "verset t'attend", "versets t'attendent")} aujourd'hui.` : "Bravo, tous tes versets sont revus pour aujourd'hui !"),
+    h("p", { class: "muted small" }, "Chaque verset revu sans faute remplit un cœur. À 5 cœurs, il est gravé dans ton cœur ! " + (graves ? `(${graves} déjà gravé${graves > 1 ? "s" : ""} ✨)` : ""))),
+    dus.length ? h("button", { class: "btn rose large", onclick: () => revoirVersets(dus.slice(0, 3).map(x => x.id)) }, `💖 Revoir ${dus.length > 3 ? "3 versets" : dus.length > 1 ? "mes " + dus.length + " versets" : "mon verset"}`)
+      : h("button", { class: "btn blanc large", onclick: () => revoirVersets(shuffle(ids).slice(0, 3).map(x => x.id), true) }, "🎯 M'entraîner quand même"),
+    h("div", { class: "liste-coeur" }, ids.sort((a, b) => C[a.id].d.localeCompare(C[b.id].d) || C[b.id].n - C[a.id].n).map(x => {
+      const c = C[x.id], du = c.d <= today();
+      const jours = Math.round((new Date(c.d + "T12:00") - new Date(today() + "T12:00")) / 864e5);
+      return h("button", { class: "ligne-coeur", "aria-label": `${x.titre}, ${x.verset.ref}, ${c.n} cœurs sur 5`, onclick: () => revoirVersets([x.id], !du) },
+        h("span", { class: "em", "aria-hidden": "true" }, x.emoji),
+        h("span", { class: "col" }, h("span", { class: "v" }, "« " + x.verset.texte + " »"), h("span", { class: "r" }, x.verset.ref),
+          h("span", { class: "row" }, cinqCoeurs(c.n), h("small", { class: du ? "du" : "" }, c.n >= 5 && !du ? "✨ Gravé" : du ? "À revoir" : jours === 1 ? "Demain" : `Dans ${jours} jours`))));
+    })));
+  dire(dus.length ? "Les versets de mon cœur. " + pluriel(dus.length, "verset t'attend", "versets t'attendent") + " aujourd'hui." : "Bravo, tous tes versets sont revus pour aujourd'hui !", null);
+}
+// Révision : on écoute le verset, puis on retrouve les mots qui manquent (1, 2 ou 3 selon le nombre de cœurs).
+function revoirVersets(ids, entrainement = false) {
+  sfx.tap();
+  const p = P(); coeurs(p);
+  const liste = ids.map(id => HIST.find(x => x.id === id)).filter(Boolean);
+  if (!liste.length) return;
+  const lect = h("div", { class: "lecteur", style: "background:linear-gradient(160deg,#DB2777,#F9A8D4)" });
+  const progres = h("div", { class: "progress" }, liste.map(() => h("i")));
+  const corps = h("div", { class: "corps" }), bas = h("div", { class: "bas" });
+  lect.append(ambiance("eclat"), h("div", { class: "haut" }, h("button", { class: "rond", "aria-label": "Fermer", onclick: () => { fermerCouche(); rendre(); } }, "✖"), progres,
+    h("button", { class: "rond", "aria-label": "Écouter", onclick: () => { sfx.tap(); dire(dernier, null, true); } }, "🔊")), corps, bas);
+  ouvrirCouche(lect);
+  let v = 0, reussis = 0, dernier = "";
+  const annonce = t => { dernier = t; dire(t, null); };
+  function ecoute() {
+    const x = liste[v];
+    [...progres.children].forEach((e, k) => e.classList.toggle("on", k <= v));
+    corps.innerHTML = ""; bas.innerHTML = "";
+    corps.append(h("div", { class: "scene", "aria-hidden": "true" }, x.emoji),
+      h("div", { class: "verset" }, h("p", { class: "muted small" }, x.titre), h("q", {}, x.verset.texte), h("p", { class: "ref" }, x.verset.ref)));
+    dernier = x.verset.texte + " " + x.verset.ref.replace(":", ", verset ");
+    dire("Le verset à retenir. " + dernier, fichierConteur(x.id, x.pages.length));
+    bas.append(h("span"), h("button", { class: "btn violet", onclick: () => { sfx.page(); trous(); } }, "Je suis prêt !", chev("d")));
+  }
+  function trous() {
+    const x = liste[v], c = p.coeur[x.id];
+    const toks = decoupe(x.verset.texte);
+    const cand = toks.map((t, i) => t.bon ? i : -1).filter(i => i >= 0);
+    const nb = Math.min(cand.length, c.n <= 1 ? 1 : c.n <= 3 ? 2 : 3);
+    const pris = shuffle(cand.sort((a, b) => toks[b].mot.length - toks[a].mot.length).slice(0, nb + 2)).slice(0, nb).sort((a, b) => a - b);
+    let t = 0, erreurs = 0;
+    corps.innerHTML = ""; bas.innerHTML = "";
+    const spans = toks.map((tk, i) => pris.includes(i) ? h("span", {}, tk.avant, h("span", { class: "trou", "aria-label": "mot manquant" }, "?"), tk.apres) : h("span", {}, tk.tok));
+    const q = h("q", {}, ...spans.flatMap((s, i) => i ? [" ", s] : [s]));
+    const choix = h("div", { class: "choix" });
+    corps.append(h("div", { class: "verset" }, h("p", { class: "muted small" }, "Quel mot manque ?"), q, h("p", { class: "ref" }, x.verset.ref)), choix);
+    function pose() {
+      const i = pris[t], bon = toks[i].mot;
+      const trou = spans[i].querySelector(".trou"); trou.classList.add("actif");
+      choix.innerHTML = "";
+      const opts = shuffle([bon, ...leurres(bon)]);
+      opts.forEach(w => choix.append(h("button", { class: "btn blanc large rep", onclick: e => {
+        if (e.target.closest(".ecoute")) return;
+        const b = e.currentTarget;
+        if (w === bon) {
+          sfx.bon(); b.classList.add("bon"); trou.textContent = bon; trou.classList.remove("actif"); trou.classList.add("ok");
+          choix.querySelectorAll(".btn").forEach(o => o.disabled = true);
+          t++; apres(700, () => t < pris.length ? pose() : fin(erreurs));
+        } else { sfx.faux(); erreurs++; b.classList.add("faux", "secoue"); b.disabled = true; }
+      } }, h("span", {}, w), h("span", { class: "ecoute", role: "button", "aria-label": "Écouter : " + w, onclick: e => { e.stopPropagation(); dire(w, null, true); } }, "🔊"))));
+      annonce("Quel mot manque ? " + opts.join(", ou, "));
+    }
+    pose();
+  }
+  function fin(erreurs) {
+    const x = liste[v], c = p.coeur[x.id], avant = c.n;
+    if (!entrainement) {
+      if (erreurs === 0) { c.n = Math.min(5, c.n + 1); c.d = plusJours(DELAIS[c.n]); gagne(1); reussis++; }
+      else { c.n = erreurs > 1 ? Math.max(0, c.n - 1) : c.n; c.d = plusJours(1); }
+      save();
+    } else if (erreurs === 0) reussis++;
+    corps.innerHTML = ""; bas.innerHTML = "";
+    const grave = c.n >= 5 && avant < 5;
+    corps.append(h("div", { class: "scene saute", "aria-hidden": "true" }, erreurs ? "🙂" : grave ? "✨" : "💖"),
+      h("div", { class: "texte center" }, h("h1", {}, erreurs === 0 ? (grave ? "Gravé dans ton cœur !" : "Bravo !") : "Bien essayé !"),
+        cinqCoeurs(c.n),
+        h("p", { class: "muted" }, entrainement ? "C'était pour t'entraîner." : erreurs === 0 ? (grave ? "Tu connais ce verset par cœur. Il reviendra dans un mois." : "Un cœur de plus ! Ce verset reviendra " + (DELAIS[c.n] === 1 ? "demain." : `dans ${DELAIS[c.n]} jours.`)) : "On le revoit demain, tu vas y arriver !")));
+    if (erreurs === 0) { confettis(); if (!entrainement) toast("+1 ⭐"); const nv = corps.querySelectorAll(".coeurs i")[c.n - 1]; if (nv && c.n > avant) nv.classList.add("nouveau"); }
+    annonce(erreurs === 0 ? (grave ? "Bravo ! Ce verset est gravé dans ton cœur." : "Bravo ! Un cœur de plus.") : "Bien essayé ! On le revoit demain.");
+    v++;
+    bas.append(h("span"), v < liste.length ? h("button", { class: "btn violet", onclick: () => { sfx.page(); ecoute(); } }, "Verset suivant", chev("d"))
+      : h("button", { class: "btn vert", onclick: () => { fermerCouche(); if (liste.length > 1 || reussis) ecranVersets(); else rendre(); } }, "Terminé ✅"));
+  }
+  ecoute();
+}
+
+/* ============ Fiches pour les parents ============ */
+function carteFiches() {
+  return h("section", { class: "carte", id: "fiches" }, h("h2", {}, "📚 Fiches pour les parents"),
+    h("p", { class: "small" }, "Pour chaque histoire : le message à retenir, le verset, une question, une petite prière et une activité à faire en famille, sans écran."),
+    h("div", { class: "fiches-grille" }, CHEMIN.map(x => h("button", { class: "fiche-btn", onclick: () => ouvrirFiche(x) },
+      h("span", { "aria-hidden": "true" }, x.emoji), h("span", { class: "t" }, x.titre),
+      S.profils.length ? h("span", { class: "mini", "aria-hidden": "true" }, "●".repeat(nbFaites(P(), x.id)) + "○".repeat(5 - nbFaites(P(), x.id))) : null))));
+}
+function ouvrirFiche(x) {
+  const F = FICHES[x.id] || {};
+  const bloc = (titre, ...contenu) => h("div", { class: "fiche-bloc" }, h("p", { class: "muted small", style: "font-weight:900" }, titre), ...contenu);
+  boite(h("div", { class: "fiche" },
+    h("div", { class: "fiche-tete", style: `background:${grad(x.ciel)}` }, h("span", { class: "em", "aria-hidden": "true" }, x.emoji), h("div", {}, h("h2", {}, x.titre), h("p", { class: "small" }, x.ref))),
+    F.message ? bloc("💡 Le message", h("p", {}, typo(F.message))) : null,
+    bloc("📜 Le verset à retenir", h("p", { style: "font-family:Georgia,serif;font-weight:600" }, "« " + x.verset.texte + " »"), h("p", { class: "small", style: "color:var(--violet-d);font-weight:800" }, x.verset.ref)),
+    x.famille ? bloc("💬 La question à poser", h("p", {}, typo(x.famille))) : null,
+    F.priere ? bloc("🙏 La prière à dire ensemble", h("p", {}, h("i", {}, typo(F.priere)))) : null,
+    F.activite ? bloc("🏡 Une activité sans écran", h("p", {}, typo(F.activite))) : null,
+    bloc("👣 Où en sont vos enfants", ...S.profils.map(p => h("div", { class: "row", style: "gap:10px" }, h("span", { style: "font-size:1.5rem" }, p.avatar), h("b", { style: "flex:1" }, p.nom), pastilles(p, x.id))))),
+    h("button", { class: "btn blanc", onclick: fermerBoite }, "Fermer"));
 }
 
 /* ============ Jeux ============ */
@@ -1758,7 +2156,7 @@ function ouvrirParents(section) {
   ouvrirCouche(c);
   function maj() {
     page.innerHTML = "";
-    page.append(...(CFG.modeCreateur ? [carteCreateur(maj)] : []), carteAbonnement(maj), carteEnfants(maj), carteReglages(maj), carteHorsLigne(), carteInfos(maj));
+    page.append(...(CFG.modeCreateur ? [carteCreateur(maj)] : []), carteAbonnement(maj), carteEnfants(maj), carteFiches(), carteReglages(maj), carteHorsLigne(), carteInfos(maj));
   }
   maj();
   if (section === "abonnement") setTimeout(() => $("#abonnement", c)?.scrollIntoView({ behavior: "smooth" }), 50);
@@ -1816,7 +2214,8 @@ function resumeSemaine(p) {
     h("p", { style: "font-weight:800" }, "Ces 7 derniers jours : ", min < 60 ? min + " min" : Math.floor(min / 60) + " h " + String(min % 60).padStart(2, "0"), " · ", pluriel(noms.length, "histoire lue", "histoires lues")),
     h("div", { class: "barres", "aria-hidden": "true" }, J.map((j, k) => h("div", { class: "barre" }, h("i", { style: `height:${Math.round(j.min / max * 100)}%` }), h("span", {}, "DLMMJVS"[jours[k].getDay()])))),
     noms.length ? h("p", { class: "muted small" }, noms.map(x => x.emoji + " " + x.titre).join(" · ")) : h("p", { class: "muted small" }, "Pas encore d'histoire lue cette semaine."),
-    derniere && derniere.famille ? h("p", { class: "small" }, "💬 Pour en parler : ", h("i", {}, typo(derniere.famille))) : null);
+    derniere && derniere.famille ? h("p", { class: "small" }, "💬 Pour en parler : ", h("i", {}, typo(derniere.famille))) : null,
+    h("p", { class: "small" }, "👣 Chemin avec Dieu : ", pluriel(CHEMIN.filter(x => nbFaites(p, x.id) === 5).length, "étape réussie", "étapes réussies"), " sur ", CHEMIN.length, " · 💖 ", pluriel(Object.values(coeurs(p)).filter(c => c.n >= 1).length, "verset revu", "versets revus"), versetsDus(p).length ? ` (${versetsDus(p).length} à revoir)` : ""));
 }
 function carteEnfants(maj) {
   const max = premium() ? 4 : 1;

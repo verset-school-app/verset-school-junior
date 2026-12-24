@@ -24,3 +24,12 @@ Relevés lors de la relecture du 23/12/2026 (textes vérifiés sur la Segond 191
 20. **Quatre amis et un toit** (Marc 2:1-12) : la discussion avec les scribes sur le pardon des péchés n'est pas racontée (trop abstraite pour 3-9 ans) ; le pardon reste dans le récit et le verset. À valider.
 21. **Marie au jardin du tombeau** (Jean 20:1-18) : « Ne me touche pas… » (v. 17) n'est pas raconté. À relire.
 22. **Relecture du 23/12 au soir** : précisions apportées pour coller au texte (Luc 24:21 « le troisième jour » ; Jean 6:10 « environ cinq mille hommes » ; Luc 10:34 « sa monture » ; Néhémie 6:16 ce sont les ennemis qui reconnaissent l'œuvre de Dieu ; 2 Rois 22:1 Josias règne à Jérusalem). Morale de Babel reformulée : « Dieu n'aime pas l'orgueil : il veut qu'on reste près de lui. » À valider.
+
+## 23. Fiches pour les parents et prières des histoires (nouveau, fichier `fiches.js`)
+Pour chacune des 42 histoires, trois textes originaux (ce ne sont pas des versets) :
+- **le message** en une phrase (l'idée principale de l'histoire) ;
+- **une petite prière** que l'enfant dit à la fin de l'histoire, après le quiz ;
+- **une activité à faire en famille, sans écran**.
+
+À vérifier en priorité : que chaque message reste fidèle au texte biblique, et que les prières restent simples et justes. Exemple à regarder : Pentecôte, « Seigneur, donne-moi ton Esprit, et du courage pour parler de Jésus ».
+
