@@ -29,6 +29,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (quiz) : 13 questions où la bonne réponse se repérait à sa longueur rééquilibrées (mauvaises réponses allongées, ton amusant gardé) ; relecture typographique des 951 textes (histoires, quiz, fiches) : aucune faute d'espace, de guillemet ni de majuscule
 - Qualité (chemin) : fête (confettis + message) dès qu'une histoire atteint ses 5 étapes, quelle que soit la dernière étape faite (verset revu, « On en a parlé ») ; annonce « Chapitre terminé » sur le bilan et à la révision ; vérifié hors connexion : chemin, 42 fiches, jeux
 - Qualité (illustrations) : derniers objets modernes remplacés dans les histoires : pneu 🛞 → cheval 🐎 (Éthiopien, Naaman), casques de chantier 👷 → 🧑, smoking 🤵 → 🧔, mégaphone 📣 → 🗣️, plage à parasol 🏖️ → 🏝️, pansement 🩹 → âne 🫏 et mains qui soignent 🤲 (Samaritain), cadenas 🔒 → porte 🚪, carton 📦 → ✨ (arche de l'alliance), enveloppe 📩 → rouleau 📜, loupe 🔍 → 👀, ville moderne 🌇 → 🌄, grimpeur équipé 🧗 → échelle 🪜
 - Qualité (cohérence) : l'écran Trésors montre les cœurs de chaque verset et un bouton « Revoir mes versets » ; 3 médailles liées au chemin et aux versets (Premier pas, Explorateur, Gravé dans mon cœur) ; Néhémie illustré par un marteau 🔨 au lieu d'une grue de chantier 🏗️

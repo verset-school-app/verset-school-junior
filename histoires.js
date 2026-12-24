@@ -72,7 +72,7 @@ window.HISTOIRES = [
   verset: { ref: "Genèse 37:3", texte: "il lui fit une tunique de plusieurs couleurs." },
   famille: "Les frères de Joseph étaient jaloux. Est-ce que ça t'arrive d'être jaloux ? Que peut-on faire ?",
   quiz: [
-    { q: "Quel cadeau Joseph a-t-il reçu ?", choix: ["Une tunique de couleurs", "Un chameau", "Une couronne"], bon: 0 },
+    { q: "Quel cadeau Joseph a-t-il reçu ?", choix: ["Une tunique de couleurs", "Un chameau tout blanc", "Une couronne en or"], bon: 0 },
     { q: "Pourquoi les frères étaient-ils méchants ?", choix: ["Ils étaient jaloux", "Ils avaient faim", "Ils étaient malades"], bon: 0 },
     { q: "Qu'a fait Joseph quand il a revu ses frères ?", choix: ["Il leur a pardonné", "Il les a chassés", "Il s'est caché"], bon: 0 }
   ]
@@ -165,7 +165,7 @@ window.HISTOIRES = [
   verset: { ref: "Josué 1:9", texte: "Ne t'effraie point et ne t'épouvante point, car l'Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras." },
   famille: "Esther a été courageuse pour aider son peuple. Qui pourrais-tu aider cette semaine ?",
   quiz: [
-    { q: "Qui s'occupait d'Esther ?", choix: ["Son cousin Mardochée", "Le roi", "Haman"], bon: 0 },
+    { q: "Qui s'occupait d'Esther ?", choix: ["Son cousin Mardochée", "Le roi de Perse", "Le méchant Haman"], bon: 0 },
     { q: "Qu'est devenue Esther ?", choix: ["Une reine", "Une bergère", "Une pêcheuse"], bon: 0 },
     { q: "Qu'a demandé Esther à son peuple avant d'aller voir le roi ?", choix: ["De jeûner avec elle", "De se cacher", "De faire la fête"], bon: 0 }
   ]
@@ -237,7 +237,7 @@ window.HISTOIRES = [
   verset: { ref: "Jean 6:35", texte: "Je suis le pain de vie." },
   famille: "Un garçon a donné son petit repas. Qu'est-ce que tu pourrais partager ?",
   quiz: [
-    { q: "Qu'avait le petit garçon ?", choix: ["5 pains et 2 poissons", "Un gâteau", "3 pommes"], bon: 0 },
+    { q: "Qu'avait le petit garçon ?", choix: ["5 pains et 2 poissons", "Un gros gâteau au miel", "3 pommes et du fromage"], bon: 0 },
     { q: "Qu'a fait Jésus avant de partager ?", choix: ["Il a remercié Dieu", "Il a dormi", "Il est parti"], bon: 0 },
     { q: "Combien de paniers de restes ?", choix: ["Douze", "Un", "Cent"], bon: 0 }
   ]
@@ -383,7 +383,7 @@ window.HISTOIRES = [
   quiz: [
     { q: "Comment l'ange a-t-il appelé Gédéon ?", choix: ["Vaillant héros", "Petit paresseux", "Grand roi"], bon: 0 },
     { q: "Combien d'hommes sont restés avec Gédéon ?", choix: ["Trois cents", "Trois", "Trois mille"], bon: 0 },
-    { q: "Qu'avaient-ils dans les mains ?", choix: ["Des trompettes et des torches", "Des épées d'or", "Des ballons"], bon: 0 }
+    { q: "Qu'avaient-ils dans les mains ?", choix: ["Des trompettes et des torches", "Des épées et des boucliers d'or", "Des tambours et des ballons"], bon: 0 }
   ]
 },
 {
@@ -493,7 +493,7 @@ window.HISTOIRES = [
   famille: "Simon était fatigué, mais il a fait confiance à Jésus. Qu'est-ce que ça veut dire, faire confiance ?",
   quiz: [
     { q: "Combien de poissons Simon avait-il pris pendant la nuit ?", choix: ["Aucun", "Cent", "Un seul"], bon: 0 },
-    { q: "Qu'est-il arrivé au filet ?", choix: ["Il se déchirait tant il y avait de poissons", "Il s'est envolé", "Il est resté vide"], bon: 0 },
+    { q: "Qu'est-il arrivé au filet ?", choix: ["Il se déchirait tant il y avait de poissons", "Il s'est envolé dans le ciel avec le vent", "Il est resté vide, sans un seul poisson"], bon: 0 },
     { q: "Qu'ont fait Simon et ses amis à la fin ?", choix: ["Ils ont suivi Jésus", "Ils sont allés dormir", "Ils ont vendu les poissons"], bon: 0 }
   ]
 },
@@ -568,7 +568,7 @@ window.HISTOIRES = [
   famille: "Le Saint-Esprit a donné du courage aux disciples pour parler de Jésus. À qui aimerais-tu parler de Jésus ?",
   quiz: [
     { q: "Quel bruit ont-ils entendu ?", choix: ["Comme un vent très fort", "Le tonnerre", "Des trompettes"], bon: 0 },
-    { q: "Qu'est-ce qui s'est posé sur chacun d'eux ?", choix: ["Des flammes, comme des langues de feu", "Des colombes", "Des étoiles"], bon: 0 },
+    { q: "Qu'est-ce qui s'est posé sur chacun d'eux ?", choix: ["Des flammes, comme des langues de feu", "Des colombes blanches qui chantaient", "Des étoiles qui tombaient du ciel"], bon: 0 },
     { q: "Qui a parlé de Jésus à la foule ?", choix: ["Pierre", "Moïse", "David"], bon: 0 }
   ]
 },
@@ -586,8 +586,8 @@ window.HISTOIRES = [
   verset: { ref: "Actes 16:31", texte: "Crois au Seigneur Jésus, et tu seras sauvé, toi et ta famille." },
   famille: "Paul et Silas chantaient même en prison ! Quelle chanson aimes-tu chanter pour Dieu ?",
   quiz: [
-    { q: "Que faisaient Paul et Silas au milieu de la nuit ?", choix: ["Ils priaient et chantaient", "Ils dormaient", "Ils pleuraient"], bon: 0 },
-    { q: "Qu'est-il arrivé à la prison ?", choix: ["Un tremblement de terre a ouvert les portes", "Elle a pris feu", "Elle s'est envolée"], bon: 0 },
+    { q: "Que faisaient Paul et Silas au milieu de la nuit ?", choix: ["Ils priaient et chantaient", "Ils dormaient profondément", "Ils pleuraient très fort"], bon: 0 },
+    { q: "Qu'est-il arrivé à la prison ?", choix: ["Un tremblement de terre a ouvert les portes", "Un gardien a perdu toutes ses clés", "Elle s'est envolée comme un oiseau"], bon: 0 },
     { q: "Paul et Silas se sont-ils enfuis ?", choix: ["Non, ils sont restés", "Oui, très vite", "Ils se sont cachés"], bon: 0 }
   ]
 },
@@ -626,7 +626,7 @@ window.HISTOIRES = [
   quiz: [
     { q: "Quel âge avait Jésus ?", choix: ["Douze ans", "Trois ans", "Trente ans"], bon: 0 },
     { q: "Où Marie et Joseph l'ont-ils trouvé ?", choix: ["Dans le Temple", "Au marché", "Au bord du lac"], bon: 0 },
-    { q: "Que faisait Jésus avec les maîtres ?", choix: ["Il les écoutait et posait des questions", "Il dormait", "Il jouait au ballon"], bon: 0 }
+    { q: "Que faisait Jésus avec les maîtres ?", choix: ["Il les écoutait et posait des questions", "Il dormait dans un coin du Temple", "Il jouait au ballon dans la cour"], bon: 0 }
   ]
 },
 {
@@ -646,7 +646,7 @@ window.HISTOIRES = [
   quiz: [
     { q: "Qui a parlé du prophète à la femme de Naaman ?", choix: ["Une petite fille", "Le roi", "Un soldat"], bon: 0 },
     { q: "Combien de fois Naaman devait-il se laver dans le Jourdain ?", choix: ["Sept fois", "Une fois", "Cent fois"], bon: 0 },
-    { q: "Qu'est-il arrivé à sa peau ?", choix: ["Elle est devenue douce comme celle d'un enfant", "Elle est devenue bleue", "Rien du tout"], bon: 0 }
+    { q: "Qu'est-il arrivé à sa peau ?", choix: ["Elle est devenue douce comme celle d'un enfant", "Elle est devenue toute bleue comme la mer", "Rien du tout, elle est restée malade"], bon: 0 }
   ]
 },
 {
@@ -683,7 +683,7 @@ window.HISTOIRES = [
   quiz: [
     { q: "Qu'est-ce qui était en ruines à Jérusalem ?", choix: ["Les murailles", "Le palais du roi", "Le grand bateau"], bon: 0 },
     { q: "Qu'a fait Néhémie avant de répondre au roi ?", choix: ["Il a prié Dieu", "Il s'est caché", "Il a chanté"], bon: 0 },
-    { q: "En combien de jours la muraille a-t-elle été finie ?", choix: ["Cinquante-deux jours", "Un jour", "Dix ans"], bon: 0 }
+    { q: "En combien de jours la muraille a-t-elle été finie ?", choix: ["Cinquante-deux jours", "Un seul petit jour", "Plus de cent ans"], bon: 0 }
   ]
 },
 {
@@ -702,7 +702,7 @@ window.HISTOIRES = [
   quiz: [
     { q: "Quel âge avait Josias quand il est devenu roi ?", choix: ["Huit ans", "Trente ans", "Deux ans"], bon: 0 },
     { q: "Qu'a-t-on trouvé dans le Temple ?", choix: ["Le livre de la loi", "Un trésor en or", "Une couronne"], bon: 0 },
-    { q: "Qu'a fait Josias avec le livre ?", choix: ["Il l'a lu à tout le peuple", "Il l'a caché", "Il l'a vendu"], bon: 0 }
+    { q: "Qu'a fait Josias avec le livre ?", choix: ["Il l'a lu à tout le peuple", "Il l'a caché sous son lit", "Il l'a vendu au marché"], bon: 0 }
   ]
 },
 {
@@ -721,7 +721,7 @@ window.HISTOIRES = [
   famille: "Le voyageur ne comprenait pas tout seul, et Philippe l'a aidé. Qui t'aide à comprendre la Bible ? Toi, à qui pourrais-tu raconter une histoire de Jésus ?",
   quiz: [
     { q: "Que lisait le voyageur sur son char ?", choix: ["Un livre du prophète Ésaïe", "Une carte du désert", "Une lettre de la reine"], bon: 0 },
-    { q: "Qu'a demandé Philippe au voyageur ?", choix: ["« Comprends-tu ce que tu lis ? »", "« Où vas-tu ? »", "« Tu as faim ? »"], bon: 0 },
+    { q: "Qu'a demandé Philippe au voyageur ?", choix: ["« Comprends-tu ce que tu lis ? »", "« Où vas-tu sur ce chemin ? »", "« As-tu faim et soif ? »"], bon: 0 },
     { q: "Comment était le voyageur à la fin ?", choix: ["Tout joyeux", "Fâché", "Perdu"], bon: 0 }
   ]
 },
