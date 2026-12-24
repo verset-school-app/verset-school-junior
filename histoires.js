@@ -141,7 +141,7 @@ window.HISTOIRES = [
     { scene: "🧔 🏃 ⛵", anim: "vagues", son: ["HOP !", "pas"], texte: "Mais Jonas ne voulait pas. Il est monté dans un bateau qui partait dans l'autre sens !" },
     { scene: "⛈️ 🌊 ⛵", anim: "orage", son: ["BOUM ! SPLASH !", "tonnerre"], texte: "Une énorme tempête a secoué le bateau. Jonas a dit aux marins : « C'est ma faute. Jetez-moi à la mer. »" },
     { scene: "🐋 🧔 🙏", anim: "bulles", son: ["GLOUP !", "glou"], texte: "Un grand poisson a avalé Jonas ! Pendant trois jours, dans le ventre du poisson, Jonas a prié Dieu." },
-    { scene: "🐋 🏖️", anim: "vagues", son: ["PTOUI !", "splash"], texte: "Le poisson a recraché Jonas sur la plage. Cette fois, Jonas est allé à Ninive." },
+    { scene: "🐋 🏝️", anim: "vagues", son: ["PTOUI !", "splash"], texte: "Le poisson a recraché Jonas sur la plage. Cette fois, Jonas est allé à Ninive." },
     { scene: "🏘️ 🙏 💛", anim: "coeurs", son: ["PARDON !", "coeur"], texte: "Les gens de Ninive ont écouté. Ils ont demandé pardon, et Dieu leur a pardonné. Dieu aime tout le monde !" }
   ],
   verset: { ref: "Jonas 2:2", texte: "Jonas, dans le ventre du poisson, pria l'Éternel, son Dieu." },
@@ -261,13 +261,13 @@ window.HISTOIRES = [
   ]
 },
 {
-  id: "samaritain", titre: "Le bon Samaritain", emoji: "🩹", ref: "Luc 10:25-37", gratuit: false,
+  id: "samaritain", titre: "Le bon Samaritain", emoji: "🫏", ref: "Luc 10:25-37", gratuit: false,
   ciel: ["#7A4E2D", "#E6B98A"],
   pages: [
     { scene: "🧔 🗣️ 👥", anim: "soleil", son: ["ÉCOUTEZ !", "chut"], texte: "Jésus a raconté une histoire pour expliquer ce que veut dire « aimer son prochain »." },
     { scene: "🚶 🦹 🦹", anim: "vent", son: ["AÏE !", "boum"], texte: "Un homme marchait sur la route. Des voleurs l'ont attaqué et l'ont laissé blessé au bord du chemin." },
     { scene: "🚶 ➡️ 🙈", anim: "vent", son: ["TIP TAP…", "pas"], texte: "Un prêtre est passé, puis un autre homme du temple. Ils ont vu le blessé… et ils ont continué leur route." },
-    { scene: "🫏 🧑 🩹", anim: "coeurs", son: ["DOUCEMENT…", "coeur"], texte: "Puis un Samaritain est arrivé. Il s'est arrêté, il a soigné les blessures et il a mis l'homme sur sa monture." },
+    { scene: "🫏 🧑 🤲", anim: "coeurs", son: ["DOUCEMENT…", "coeur"], texte: "Puis un Samaritain est arrivé. Il s'est arrêté, il a soigné les blessures et il a mis l'homme sur sa monture." },
     { scene: "🏠 🪙 💛", anim: "coeurs", son: ["MERCI !", "cloche"], texte: "Il l'a conduit dans une auberge et a payé pour qu'on s'occupe de lui. Jésus a dit : « Va, et toi, fais de même. »" }
   ],
   verset: { ref: "Matthieu 22:39", texte: "Tu aimeras ton prochain comme toi-même." },
@@ -411,7 +411,7 @@ window.HISTOIRES = [
   pages: [
     { scene: "🧑‍🦯 🪙 🌄", anim: "vent", son: ["S'IL VOUS PLAÎT…", "chut"], texte: "Bartimée était aveugle. Il était assis au bord de la route, près de Jéricho, et demandait un peu d'argent aux passants." },
     { scene: "👂 👥 🧔", anim: "vent", son: ["JÉSUS ! JÉSUS !", "boum"], texte: "Un jour, il a entendu que Jésus passait par là ! Il s'est mis à crier : « Jésus, aie pitié de moi ! »" },
-    { scene: "🤫 👥 📣", anim: "vent", son: ["ENCORE PLUS FORT !", "boum"], texte: "Les gens lui disaient : « Tais-toi ! » Mais Bartimée criait encore plus fort !" },
+    { scene: "🤫 👥 🗣️", anim: "vent", son: ["ENCORE PLUS FORT !", "boum"], texte: "Les gens lui disaient : « Tais-toi ! » Mais Bartimée criait encore plus fort !" },
     { scene: "🧔 ✋ 🧑‍🦯", anim: "eclat", son: ["STOP !", "cloche"], texte: "Jésus s'est arrêté. Il a demandé : « Que veux-tu que je fasse pour toi ? » Bartimée a répondu : « Que je voie ! »" },
     { scene: "👀 ✨ 😃", anim: "soleil", son: ["JE VOIS ! JE VOIS !", "hourra"], texte: "Jésus a dit : « Va, ta foi t'a sauvé. » Aussitôt, Bartimée a vu ! Tout joyeux, il a suivi Jésus sur la route." }
   ],
@@ -463,9 +463,9 @@ window.HISTOIRES = [
   id: "jericho", titre: "Les murailles de Jéricho", emoji: "🧱", ref: "Josué 6", gratuit: false,
   ciel: ["#B5651D", "#F4C27A"],
   pages: [
-    { scene: "🏰 🧱 🔒", anim: "soleil", son: ["", "boum"], texte: "La ville de Jéricho était entourée de grandes murailles. Ses portes étaient fermées : personne ne sortait, et personne n'entrait." },
+    { scene: "🏰 🧱 🚪", anim: "soleil", son: ["", "boum"], texte: "La ville de Jéricho était entourée de grandes murailles. Ses portes étaient fermées : personne ne sortait, et personne n'entrait." },
     { scene: "🧔 👂 ✨", anim: "eclat", son: ["", "magie"], texte: "Dieu a dit à Josué : « Je te donne Jéricho. Faites le tour de la ville une fois par jour, pendant six jours. »" },
-    { scene: "🎺 📦 🚶 🚶", anim: "vent", son: ["", "trompette"], texte: "Les prêtres marchaient devant l'arche de l'alliance en sonnant de la trompette. Le peuple suivait, sans dire un mot." },
+    { scene: "🎺 ✨ 🚶 🚶", anim: "vent", son: ["", "trompette"], texte: "Les prêtres marchaient devant l'arche de l'alliance en sonnant de la trompette. Le peuple suivait, sans dire un mot." },
     { scene: "7️⃣ 🔄 🏰", anim: "soleil", son: ["", "pas"], texte: "Le septième jour, ils se sont levés très tôt et ils ont fait sept fois le tour de la ville." },
     { scene: "🎺 🗣️ 🧱 💥", anim: "orage", son: ["", "boum"], texte: "À la septième fois, les trompettes ont sonné et Josué a dit : « Poussez des cris ! » Tout le peuple a crié très fort… et la muraille s'est écroulée !" },
     { scene: "🙌 💛 🏰", anim: "fete", son: ["", "hourra"], texte: "Le peuple avait obéi à Dieu, même si son plan semblait étrange. Et Dieu a tenu sa parole." }
@@ -520,7 +520,7 @@ window.HISTOIRES = [
   ciel: ["#7C3AED", "#C4B5FD"],
   pages: [
     { scene: "👥 🗣️ 🌍", anim: "soleil", son: ["", "pas"], texte: "Il y a très longtemps, tous les hommes parlaient la même langue. Ils se comprenaient tous." },
-    { scene: "🧱 🔥 👷", anim: "feu", son: ["", "toc"], texte: "Ils se sont dit : « Allons ! Faisons des briques et cuisons-les au feu. »" },
+    { scene: "🧱 🔥 🧑", anim: "feu", son: ["", "toc"], texte: "Ils se sont dit : « Allons ! Faisons des briques et cuisons-les au feu. »" },
     { scene: "🧱 ☁️ 😤", anim: "vent", son: ["", "toc"], texte: "« Bâtissons une ville et une tour qui touche le ciel. Faisons-nous un nom ! » Ils voulaient être grands et importants, sans Dieu." },
     { scene: "✨ 👀 🧱", anim: "eclat", son: ["", "magie"], texte: "L'Éternel est descendu pour voir la ville et la tour que les hommes bâtissaient." },
     { scene: "🗣️ ❓ 🤷", anim: "bulles", son: ["", "cloche"], texte: "Alors Dieu a mélangé leurs langues. Plus personne ne comprenait son voisin ! « Quoi ? » « Hein ? » Impossible de continuer à construire." },
@@ -562,7 +562,7 @@ window.HISTOIRES = [
     { scene: "💨 🌪️ 🏠", anim: "vent", son: ["", "vent"], texte: "Tout à coup, un bruit est venu du ciel, comme un vent très fort, et il a rempli toute la maison !" },
     { scene: "🔥 🔥 👥 ✨", anim: "feu", son: ["", "feu"], texte: "De petites flammes, comme des langues de feu, se sont posées sur chacun d'eux. Ils ont tous été remplis du Saint-Esprit." },
     { scene: "🗣️ 🌍 😲", anim: "eclat", son: ["", "cloche"], texte: "Ils se sont mis à parler d'autres langues ! Des gens venus de pays lointains les entendaient parler de Dieu dans leur propre langue." },
-    { scene: "🧔 📣 👥👥👥", anim: "fete", son: ["", "hourra"], texte: "Pierre a parlé de Jésus à la foule. Ce jour-là, environ trois mille personnes ont cru et ont été baptisées. L'Église était née !" }
+    { scene: "🧔 🗣️ 👥👥👥", anim: "fete", son: ["", "hourra"], texte: "Pierre a parlé de Jésus à la foule. Ce jour-là, environ trois mille personnes ont cru et ont été baptisées. L'Église était née !" }
   ],
   verset: { ref: "Actes 1:8", texte: "Mais vous recevrez une puissance, le Saint-Esprit survenant sur vous, et vous serez mes témoins" },
   famille: "Le Saint-Esprit a donné du courage aux disciples pour parler de Jésus. À qui aimerais-tu parler de Jésus ?",
@@ -616,7 +616,7 @@ window.HISTOIRES = [
   pages: [
     { scene: "👨 👩 👦 🚶", anim: "soleil", son: ["", "pas"], texte: "Chaque année, Marie et Joseph allaient à Jérusalem pour la fête de la Pâque. Cette année-là, Jésus avait douze ans." },
     { scene: "🐪 🚶🚶 🌅", anim: "soleil", son: ["", "pas"], texte: "Sur le chemin du retour, Marie et Joseph pensaient que Jésus marchait avec les autres voyageurs. Mais il était resté à Jérusalem !" },
-    { scene: "😟 🔍 🏘️", anim: "vent", son: ["", "pas"], texte: "Ils ne l'ont pas trouvé. Alors ils sont retournés à Jérusalem pour le chercher, très inquiets." },
+    { scene: "😟 👀 🏘️", anim: "vent", son: ["", "pas"], texte: "Ils ne l'ont pas trouvé. Alors ils sont retournés à Jérusalem pour le chercher, très inquiets." },
     { scene: "🕍 👦 👴👴", anim: "eclat", son: ["", "harpe"], texte: "Au bout de trois jours, ils l'ont trouvé dans le Temple, assis au milieu des maîtres. Il les écoutait et leur posait des questions. Tout le monde était étonné de ses réponses !" },
     { scene: "👩 💬 👦", anim: "coeurs", son: ["", "cloche"], texte: "Marie lui a dit : « Mon enfant, nous te cherchions, nous étions très inquiets ! » Jésus a répondu : « Ne saviez-vous pas qu'il faut que je m'occupe des affaires de mon Père ? »" },
     { scene: "🏡 👨 👩 👦", anim: "coeurs", son: ["", "coeur"], texte: "Puis il est rentré à Nazareth avec eux, et il leur obéissait. Et Jésus grandissait en sagesse et en taille." }
@@ -635,8 +635,8 @@ window.HISTOIRES = [
   pages: [
     { scene: "⚔️ 💪 😔", anim: "soleil", son: ["", "trompette"], texte: "Naaman était le chef de l'armée du roi de Syrie. Un homme fort et courageux… mais il avait une maladie de peau très grave : la lèpre." },
     { scene: "👧 💬 👩", anim: "coeurs", son: ["", "harpe"], texte: "Chez lui, une petite fille venue d'Israël servait sa femme. Elle a dit : « Si seulement mon maître allait voir le prophète de Samarie, il le guérirait ! »" },
-    { scene: "🐎 🛞 🏠", anim: "vent", son: ["", "pas"], texte: "Naaman est parti avec ses chevaux et son char jusqu'à la maison du prophète Élisée." },
-    { scene: "📩 🌊 7️⃣", anim: "vagues", son: ["", "splash"], texte: "Élisée lui a fait dire : « Va, et lave-toi sept fois dans le Jourdain, et tu seras guéri. » Naaman s'est fâché : « C'est tout ? Il y a de plus belles rivières chez moi ! »" },
+    { scene: "🐎 🐎 🏠", anim: "vent", son: ["", "pas"], texte: "Naaman est parti avec ses chevaux et son char jusqu'à la maison du prophète Élisée." },
+    { scene: "📜 🌊 7️⃣", anim: "vagues", son: ["", "splash"], texte: "Élisée lui a fait dire : « Va, et lave-toi sept fois dans le Jourdain, et tu seras guéri. » Naaman s'est fâché : « C'est tout ? Il y a de plus belles rivières chez moi ! »" },
     { scene: "🧑‍🤝‍🧑 💬 ⚔️", anim: "eclat", son: ["", "cloche"], texte: "Ses serviteurs lui ont dit : « Si le prophète t'avait demandé quelque chose de difficile, tu l'aurais fait. Alors fais ce qu'il t'a dit ! »" },
     { scene: "🌊 💦 ✨ 😃", anim: "vagues", son: ["", "splash"], texte: "Naaman s'est plongé sept fois dans le Jourdain… et sa peau est devenue douce comme celle d'un petit enfant ! Il était guéri." },
     { scene: "🙏 💛 ✨", anim: "fete", son: ["", "hourra"], texte: "Naaman est revenu voir Élisée et a dit : « Maintenant je sais : il n'y a pas d'autre Dieu sur toute la terre que le Dieu d'Israël ! » Et tout avait commencé grâce à une petite fille !" }
@@ -654,7 +654,7 @@ window.HISTOIRES = [
   ciel: ["#A16207", "#FDE68A"],
   pages: [
     { scene: "🕍 🧔 👀", anim: "soleil", son: ["", "pas"], texte: "Un jour, au Temple, Jésus s'est assis près du tronc où l'on mettait les offrandes, et il regardait." },
-    { scene: "🤵 💰💰 🤵", anim: "eclat", son: ["", "cloche"], texte: "Beaucoup de gens riches passaient et mettaient beaucoup d'argent." },
+    { scene: "🧔 💰💰 🧔", anim: "eclat", son: ["", "cloche"], texte: "Beaucoup de gens riches passaient et mettaient beaucoup d'argent." },
     { scene: "👵 🪙🪙", anim: "coeurs", son: ["", "harpe"], texte: "Puis une pauvre veuve est arrivée. Elle a mis seulement deux toutes petites pièces." },
     { scene: "🧔 💬 👥", anim: "eclat", son: ["", "magie"], texte: "Jésus a appelé ses disciples : « Cette pauvre veuve a donné plus que tous les autres ! »" },
     { scene: "👵 💛 ✨", anim: "coeurs", son: ["", "coeur"], texte: "« Les autres ont donné ce qu'ils avaient en trop. Elle, elle a donné tout ce qu'elle avait pour vivre. » Pour Dieu, ce qui compte, c'est le cœur avec lequel on donne." }
@@ -674,7 +674,7 @@ window.HISTOIRES = [
     { scene: "🏰 💥 😢", anim: "vent", son: ["", "vent"], texte: "Néhémie travaillait au palais d'un grand roi, loin de chez lui. Un jour, il a appris que les murailles de Jérusalem étaient en ruines et ses portes brûlées." },
     { scene: "🧔 😢 🙏", anim: "nuit", son: ["", "chut"], texte: "Néhémie a pleuré. Pendant plusieurs jours, il a jeûné et il a prié le Dieu des cieux." },
     { scene: "👑 ❓ 🧔", anim: "eclat", son: ["", "cloche"], texte: "Le roi lui a demandé : « Que demandes-tu ? » Néhémie a prié Dieu dans son cœur, puis il a répondu : « Envoie-moi là-bas, pour que je rebâtisse la ville. » Et le roi a dit oui !" },
-    { scene: "🧱 👷👷👷 💪", anim: "soleil", son: ["", "toc"], texte: "À Jérusalem, Néhémie a dit au peuple : « Venez, rebâtissons la muraille ! » Ils ont répondu : « Levons-nous, et bâtissons ! » Chacun a pris sa part du travail." },
+    { scene: "🧱 🧑🧑🧑 💪", anim: "soleil", son: ["", "toc"], texte: "À Jérusalem, Néhémie a dit au peuple : « Venez, rebâtissons la muraille ! » Ils ont répondu : « Levons-nous, et bâtissons ! » Chacun a pris sa part du travail." },
     { scene: "😠 🧔 🛡️", anim: "orage", son: ["", "tonnerre"], texte: "Des ennemis se moquaient d'eux et voulaient les arrêter. Néhémie a dit : « Ne les craignez pas ! Souvenez-vous du Seigneur. » Et ils ont continué à bâtir." },
     { scene: "🏰 ✅ 5️⃣2️⃣", anim: "fete", son: ["", "hourra"], texte: "La muraille a été finie en cinquante-deux jours seulement ! Même les ennemis ont compris que c'était grâce à Dieu. Quelle grande fête de joie !" }
   ],
@@ -691,7 +691,7 @@ window.HISTOIRES = [
   ciel: ["#6D28D9", "#DDD6FE"],
   pages: [
     { scene: "👦 👑 8️⃣", anim: "eclat", son: ["", "trompette"], texte: "Josias avait seulement huit ans quand il est devenu roi, à Jérusalem ! Et il faisait ce qui est droit aux yeux de l'Éternel." },
-    { scene: "🏛️ 🔨 👷", anim: "soleil", son: ["", "toc"], texte: "Quand il a grandi, le roi Josias a fait réparer la maison de l'Éternel, le Temple, qui était abîmé." },
+    { scene: "🏛️ 🔨 🧑", anim: "soleil", son: ["", "toc"], texte: "Quand il a grandi, le roi Josias a fait réparer la maison de l'Éternel, le Temple, qui était abîmé." },
     { scene: "👴 📜 ✨", anim: "eclat", son: ["", "magie"], texte: "Pendant les travaux, le prêtre Hilkija a fait une découverte : « J'ai trouvé le livre de la loi dans la maison de l'Éternel ! » C'était la Parole de Dieu, oubliée depuis longtemps." },
     { scene: "📜 👂 👑 😢", anim: "nuit", son: ["", "chut"], texte: "On a lu le livre au roi. En entendant les paroles de Dieu, Josias a été très touché : son peuple n'obéissait plus à Dieu depuis longtemps. Il a pleuré devant l'Éternel." },
     { scene: "👑 📜 👥👥👥", anim: "coeurs", son: ["", "cloche"], texte: "Alors Josias a réuni tout le peuple, du plus petit jusqu'au plus grand, et il a lu à voix haute toutes les paroles du livre." },
@@ -706,16 +706,16 @@ window.HISTOIRES = [
   ]
 },
 {
-  id: "ethiopien", titre: "Philippe et le voyageur d'Éthiopie", emoji: "🛞", ref: "Actes 8:26-39", gratuit: false,
+  id: "ethiopien", titre: "Philippe et le voyageur d'Éthiopie", emoji: "🐎", ref: "Actes 8:26-39", gratuit: false,
   ciel: ["#B45309", "#FDE68A"],
   pages: [
     { scene: "😇 🗣️ 🚶", anim: "eclat", son: ["", "magie"], texte: "Un ange du Seigneur a dit à Philippe : « Lève-toi, et va sur le chemin qui descend de Jérusalem à Gaza, dans le désert. » Philippe s'est levé, et il est parti." },
-    { scene: "🏜️ 🛞 🐴 📜", anim: "soleil", son: ["", "pas"], texte: "Sur ce chemin, un grand ministre de la reine d'Éthiopie rentrait chez lui. Assis sur son char, il lisait un livre du prophète Ésaïe." },
-    { scene: "🏃 🛞 ❓", anim: "vent", son: ["", "pas"], texte: "L'Esprit a dit à Philippe : « Approche-toi de ce char. » Philippe a couru et lui a demandé : « Comprends-tu ce que tu lis ? »" },
+    { scene: "🏜️ 🐎 🐴 📜", anim: "soleil", son: ["", "pas"], texte: "Sur ce chemin, un grand ministre de la reine d'Éthiopie rentrait chez lui. Assis sur son char, il lisait un livre du prophète Ésaïe." },
+    { scene: "🏃 🐎 ❓", anim: "vent", son: ["", "pas"], texte: "L'Esprit a dit à Philippe : « Approche-toi de ce char. » Philippe a couru et lui a demandé : « Comprends-tu ce que tu lis ? »" },
     { scene: "🤷 📜 🤝", anim: "coeurs", son: ["", "pop"], texte: "« Comment comprendre, si personne ne m'explique ? » a répondu le voyageur. Et il a invité Philippe à monter s'asseoir à côté de lui." },
     { scene: "📜 🐑 ✝️", anim: "eclat", son: ["", "harpe"], texte: "Le livre parlait d'un agneau qui ne se défend pas. Alors Philippe lui a annoncé la bonne nouvelle de Jésus." },
     { scene: "💧 🙌 😊", anim: "bulles", son: ["", "splash"], texte: "Plus loin, ils ont vu de l'eau. « Voici de l'eau ! » a dit le voyageur. Il a fait arrêter le char, et Philippe l'a baptisé." },
-    { scene: "🛞 😄 🌅", anim: "fete", son: ["", "hourra"], texte: "Puis Philippe a disparu, emmené par l'Esprit du Seigneur. Et le voyageur a continué sa route, tout joyeux !" }
+    { scene: "🐎 😄 🌅", anim: "fete", son: ["", "hourra"], texte: "Puis Philippe a disparu, emmené par l'Esprit du Seigneur. Et le voyageur a continué sa route, tout joyeux !" }
   ],
   verset: { ref: "Actes 8:35", texte: "Alors Philippe, ouvrant la bouche et commençant par ce passage, lui annonça la bonne nouvelle de Jésus." },
   famille: "Le voyageur ne comprenait pas tout seul, et Philippe l'a aidé. Qui t'aide à comprendre la Bible ? Toi, à qui pourrais-tu raconter une histoire de Jésus ?",
@@ -733,7 +733,7 @@ window.HISTOIRES = [
     { scene: "🚶 🚶 🚶 ❓", anim: "vent", son: ["", "pas"], texte: "Jésus s'est approché et a marché avec eux. Mais ils ne le reconnaissaient pas ! « De quoi parlez-vous ? » leur a-t-il demandé." },
     { scene: "😢 ✝️ 👩‍👩‍👧 😇", anim: "nuit", son: ["", "chut"], texte: "L'un d'eux, Cléopas, a raconté : « Jésus est mort. Et ce matin, des femmes sont allées au tombeau : des anges leur ont dit qu'il est vivant ! »" },
     { scene: "📜 🚶 🔥", anim: "eclat", son: ["", "harpe"], texte: "Alors, en chemin, Jésus leur a expliqué tout ce que les Écritures disaient de lui, en commençant par Moïse et tous les prophètes." },
-    { scene: "🏠 🌇 🙏", anim: "soleil", son: ["", "toc"], texte: "Le soir arrivait. « Reste avec nous ! » lui ont-ils dit. Et Jésus est entré dans la maison pour rester avec eux." },
+    { scene: "🏠 🌄 🙏", anim: "soleil", son: ["", "toc"], texte: "Le soir arrivait. « Reste avec nous ! » lui ont-ils dit. Et Jésus est entré dans la maison pour rester avec eux." },
     { scene: "🍞 🙏 👀 ✨", anim: "eclat", son: ["", "magie"], texte: "À table, Jésus a pris le pain, il a remercié Dieu, il l'a rompu et le leur a donné. Alors leurs yeux se sont ouverts : c'était Jésus ! Puis il a disparu." },
     { scene: "🏃 🏃 🌙 🎉", anim: "fete", son: ["", "hourra"], texte: "Tout de suite, ils ont couru jusqu'à Jérusalem. Les autres disciples leur ont dit : « Le Seigneur est réellement ressuscité ! »" }
   ],
@@ -752,7 +752,7 @@ window.HISTOIRES = [
     { scene: "🏠 👥👥👥👥", anim: "soleil", son: ["", "pas"], texte: "Jésus était dans une maison, à Capernaüm. Il y avait tellement de monde que plus personne ne pouvait entrer, même pas devant la porte !" },
     { scene: "🧑‍🤝‍🧑 🛏️ 🧑‍🤝‍🧑", anim: "vent", son: ["", "pas"], texte: "Quatre hommes sont arrivés. Ils portaient un ami couché sur un lit : il était paralysé, il ne pouvait pas marcher." },
     { scene: "😟 🚪 👥👥👥", anim: "nuit", son: ["", "chut"], texte: "Mais impossible d'approcher de Jésus, à cause de la foule ! Les quatre amis n'ont pas abandonné : ils avaient une idée." },
-    { scene: "🧗 🏠 🔨 🕳️", anim: "eclat", son: ["", "toc"], texte: "Ils sont montés sur le toit de la maison, ils ont fait une ouverture… et ils ont descendu leur ami sur son lit, juste devant Jésus !" },
+    { scene: "🪜 🏠 🔨 🕳️", anim: "eclat", son: ["", "toc"], texte: "Ils sont montés sur le toit de la maison, ils ont fait une ouverture… et ils ont descendu leur ami sur son lit, juste devant Jésus !" },
     { scene: "😊 💛 🛏️", anim: "coeurs", son: ["", "harpe"], texte: "Jésus, voyant leur foi, a dit au paralysé : « Mon enfant, tes péchés sont pardonnés. »" },
     { scene: "🗣️ 🛏️ ➡️ 🚶", anim: "eclat", son: ["", "magie"], texte: "Puis Jésus a ajouté : « Lève-toi, prends ton lit, et va dans ta maison. » À l'instant, l'homme s'est levé et il a pris son lit !" },
     { scene: "🚶 🛏️ 🎉 🙌", anim: "fete", son: ["", "hourra"], texte: "Il est sorti devant tout le monde. Les gens étaient étonnés et ils louaient Dieu : « Nous n'avons jamais rien vu de pareil ! »" }
@@ -775,7 +775,7 @@ window.HISTOIRES = [
     { scene: "😇 🤍 😇", anim: "eclat", son: ["", "magie"], texte: "Elle a vu deux anges vêtus de blanc. « Pourquoi pleures-tu ? » lui ont-ils demandé. Elle a répondu : « On a enlevé mon Seigneur, et je ne sais pas où on l'a mis. »" },
     { scene: "🌷 🧍 🚶‍♀️", anim: "soleil", son: ["", "harpe"], texte: "Elle s'est retournée et elle a vu Jésus, debout. Mais elle ne savait pas que c'était lui : elle pensait que c'était le jardinier !" },
     { scene: "🗣️ 💛 😮", anim: "coeurs", son: ["", "cloche"], texte: "Alors Jésus lui a dit : « Marie ! » Elle a reconnu sa voix tout de suite et s'est écriée : « Rabbouni ! », ce qui veut dire « Maître ! »" },
-    { scene: "🏃‍♀️ 📣 🎉", anim: "fete", son: ["", "hourra"], texte: "Marie a couru annoncer la grande nouvelle aux disciples : « J'ai vu le Seigneur ! »" }
+    { scene: "🏃‍♀️ 🗣️ 🎉", anim: "fete", son: ["", "hourra"], texte: "Marie a couru annoncer la grande nouvelle aux disciples : « J'ai vu le Seigneur ! »" }
   ],
   verset: { ref: "Jean 20:16", texte: "Jésus lui dit: Marie! Elle se retourna, et lui dit en hébreu: Rabbouni! C'est-à-dire, Maître!" },
   famille: "Marie a reconnu Jésus quand il l'a appelée par son prénom. Jésus connaît ton prénom à toi aussi ! Qu'aimerais-tu lui dire ?",

@@ -29,6 +29,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (illustrations) : derniers objets modernes remplacés dans les histoires : pneu 🛞 → cheval 🐎 (Éthiopien, Naaman), casques de chantier 👷 → 🧑, smoking 🤵 → 🧔, mégaphone 📣 → 🗣️, plage à parasol 🏖️ → 🏝️, pansement 🩹 → âne 🫏 et mains qui soignent 🤲 (Samaritain), cadenas 🔒 → porte 🚪, carton 📦 → ✨ (arche de l'alliance), enveloppe 📩 → rouleau 📜, loupe 🔍 → 👀, ville moderne 🌇 → 🌄, grimpeur équipé 🧗 → échelle 🪜
 - Qualité (cohérence) : l'écran Trésors montre les cœurs de chaque verset et un bouton « Revoir mes versets » ; 3 médailles liées au chemin et aux versets (Premier pas, Explorateur, Gravé dans mon cœur) ; Néhémie illustré par un marteau 🔨 au lieu d'une grue de chantier 🏗️
 - Qualité (révision des versets) : leurres accordés en genre (déduit de l'article du verset : la terre, le ciel, mon arc) ; écran compact qui tient sur un téléphone de 320 px même avec 3 mots manquants ; ponctuation et guillemets collés aux mots (plus de « » » seul en début de ligne)
 - Qualité (versets du cœur) : mots à retrouver choisis à la main pour chaque verset (noms, prénoms, quelques verbes) et leurres de la même sorte (un nom pour un nom, un prénom humain pour un nom divin) ; contraste AA de la référence du verset ; cartes de l'accueil lisibles sur petit téléphone
