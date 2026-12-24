@@ -419,6 +419,28 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 /* Dans l'ordre : cartes plus grandes et lisibles */
 .ordre-c{background:linear-gradient(180deg,#fff,#FFF6E8);min-height:130px}
 .ordre-c .sc{font-size:clamp(2.2rem,10vw,3.4rem);display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.ordre-c .em-arche svg{height:.82em;width:auto;vertical-align:.08em}
+@media (max-width:600px) and (orientation:portrait){
+  .ordre-g,.ordre-g.q{grid-template-columns:1fr;gap:14px;max-width:420px;margin:0 auto}
+  .ordre-c{min-height:0;padding:14px 12px 14px 22px}
+  .ordre-c .sc{flex-wrap:nowrap;gap:10px;font-size:clamp(2.4rem,12vw,3.4rem)}
+  .ordre-c .num{top:50%;left:-10px;transform:translateY(-50%)}
+}
+@media (max-width:600px) and (orientation:portrait) and (max-height:640px){
+  .ordre-g,.ordre-g.q{gap:10px}
+  .ordre-c{padding:8px 10px 8px 22px}
+  .ordre-c .sc{font-size:2.1rem}
+}
+@media (min-width:601px) and (min-height:521px){
+  .ordre-g,.ordre-g.q{grid-template-columns:repeat(2,1fr);gap:18px;max-width:760px;margin:0 auto}
+  .ordre-c{min-height:0;padding:20px 16px 20px 28px}
+  .ordre-c .sc{flex-wrap:nowrap;gap:14px;font-size:3.2rem}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .ordre-g,.ordre-g.q{grid-template-columns:repeat(2,1fr);gap:12px;max-width:680px;margin:0 auto}
+  .ordre-c{min-height:0;padding:8px 10px 8px 24px}
+  .ordre-c .sc{flex-wrap:nowrap;gap:8px;font-size:2.2rem}
+}
 /* Vrai ou faux : grands boutons pour les petits doigts */
 .vf .btn{min-height:104px;font-size:1.5rem;border-radius:26px}
 /* Contraste AA : texte blanc lisible sur les boutons verts et violets */
@@ -1820,7 +1842,7 @@ function jeuOrdre() {
     const aide = h("div", { class: "texte center" }, h("p", {}, x.emoji + " " + x.titre), h("p", { class: "muted small" }, "Touche les images dans l'ordre de l'histoire : d'abord le début !"));
     const grille = h("div", { class: "ordre-g" + (n === 4 ? " q" : "") });
     cartes.forEach(c => {
-      const b = h("button", { class: "ordre-c", "aria-label": "Image : " + c.pg.texte }, h("span", { class: "sc" }, c.pg.scene.split(" ").filter(Boolean).slice(0, 3).join(" ")), h("span", { class: "num" }, ""));
+      const b = h("button", { class: "ordre-c", "aria-label": "Image : " + c.pg.texte }, h("span", { class: "sc", "aria-hidden": "true" }, c.pg.scene.split(" ").filter(Boolean).slice(0, 4).map(e => e === "🚢" ? h("span", { class: "em-arche", html: ARCHE_SVG }) : h("span", {}, e))), h("span", { class: "num" }, ""));
       b.onclick = () => {
         if (b.classList.contains("ok")) return dire(c.pg.texte);
         if (c.rang === suivant) {

@@ -29,6 +29,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (jeux) : « Dans l'ordre » — chaque scène se lit en ligne comme une case de bande dessinée (au lieu d'émojis empilés dans des colonnes étroites), jusqu'à 4 images par scène, arche dessinée au lieu du paquebot ; 1 colonne sur téléphone, 2 colonnes en paysage et sur tablette ; vérifié sur 8 tailles d'écran
 - Qualité (jeux) : arche de Noé — la grille choisit seule le nombre de colonnes qui donne les plus grandes cartes sans rien couper (110 px au lieu de 80 sur téléphone en facile, 8 colonnes en paysage), arche dessinée plus petite sur les écrans bas ; labyrinthe — consigne dans une bulle lisible au lieu d'un texte blanc sur vert clair
 - Qualité (ton) : « papa ou maman » remplacé par « ta famille » / « un adulte de ta famille » (6 textes), pour les enfants qui vivent avec un seul parent, des grands-parents ou en famille d'accueil ; bouton « 🔊 Écouter » nommé sur la page de prière ; rendu du chemin vérifié sur tablette
 - Qualité (quiz) : 13 questions où la bonne réponse se repérait à sa longueur rééquilibrées (mauvaises réponses allongées, ton amusant gardé) ; relecture typographique des 951 textes (histoires, quiz, fiches) : aucune faute d'espace, de guillemet ni de majuscule
