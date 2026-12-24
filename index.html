@@ -157,8 +157,10 @@ h2{font-size:1.3rem;font-weight:900}
 
 /* Trésors */
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
-.sticker{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;background:#fff;box-shadow:0 5px 0 var(--line)}
-.sticker.vide{background:var(--soft);filter:grayscale(1);opacity:.4;box-shadow:none}
+.sticker{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;border:5px solid #fff;box-shadow:0 4px 10px rgba(60,40,10,.22),0 0 0 1px rgba(0,0,0,.05);transform:rotate(var(--rot,0deg))}
+.sticker:not(.vide) span{filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.sticker.vide{background:var(--soft)!important;border:3px dashed #D9CFC0;box-shadow:none;transform:none}
+.sticker.vide span{filter:grayscale(1);opacity:.3}
 
 /* Fenêtres */
 .voile{position:fixed;inset:0;z-index:50;background:rgba(43,33,71,.55);display:grid;place-items:center;padding:20px;animation:apparait .2s}
@@ -1148,10 +1150,10 @@ function bonusDuJour(hist) {
 
 // Petites prières à dire avec l'enfant (texte original, pas un verset biblique : relu par le pasteur, voir PASTEUR.md).
 const PRIERES = [
-  { id: "matin", em: "🌅", titre: "Le matin", c: ["#F59E0B", "#FDE68A"], texte: "Merci Seigneur pour cette nouvelle journée. Garde-moi aujourd'hui, et aide-moi à être gentil avec tout le monde. Amen." },
-  { id: "repas", em: "🍽️", titre: "Avant de manger", c: ["#22B573", "#9BE8B8"], texte: "Merci Seigneur pour ce bon repas, et pour ceux qui l'ont préparé. Pense à ceux qui n'ont pas assez à manger. Amen." },
-  { id: "merci", em: "💛", titre: "Merci", c: ["#E0539A", "#FFB3CF"], texte: "Merci Seigneur pour ma famille, pour mes amis, et pour tout ce que tu me donnes. Tu es si bon ! Amen." },
-  { id: "pardon", em: "🤗", titre: "Pardon", c: ["#7B5CFF", "#C4B5FD"], texte: "Seigneur, aujourd'hui je n'ai pas toujours été sage. Pardonne-moi, et aide-moi à faire mieux demain. Amen." },
+  { id: "matin", em: "🌅", titre: "Le matin", c: ["#C2410C", "#FBBF24"], texte: "Merci Seigneur pour cette nouvelle journée. Garde-moi aujourd'hui, et aide-moi à être gentil avec tout le monde. Amen." },
+  { id: "repas", em: "🍽️", titre: "Avant de manger", c: ["#15803D", "#4ADE80"], texte: "Merci Seigneur pour ce bon repas, et pour ceux qui l'ont préparé. Pense à ceux qui n'ont pas assez à manger. Amen." },
+  { id: "merci", em: "💛", titre: "Merci", c: ["#BE185D", "#F472B6"], texte: "Merci Seigneur pour ma famille, pour mes amis, et pour tout ce que tu me donnes. Tu es si bon ! Amen." },
+  { id: "pardon", em: "🤗", titre: "Pardon", c: ["#6D28D9", "#A78BFA"], texte: "Seigneur, aujourd'hui je n'ai pas toujours été sage. Pardonne-moi, et aide-moi à faire mieux demain. Amen." },
   { id: "soir", em: "🌙", titre: "Le soir", c: ["#1E3A8A", "#818CF8"], texte: "Merci Seigneur pour cette journée. Garde ceux que j'aime, et veille sur moi pendant que je dors. Amen." }
 ];
 // « Histoire du soir » : lumière douce, pas de bruitages, pages qui tournent seules, prière du soir à la fin.
@@ -2280,7 +2282,7 @@ function vueTresors() {
     carteMedailles(p),
     h("div", { class: "carte col" }, h("h2", {}, "Mon album d'autocollants"),
       h("p", { class: "muted small" }, "Termine le quiz d'une histoire pour gagner son autocollant."),
-      h("div", { class: "album" }, HIST.map(x => h("button", { class: "sticker" + (p.quiz[x.id] != null ? "" : " vide"), "aria-label": x.titre, onclick: () => { sfx.tap(); if (p.quiz[x.id] != null) dire(x.titre); else toast("Termine le quiz de « " + x.titre + " » pour le gagner !"); } }, x.emoji)))),
+      h("div", { class: "album" }, HIST.map(x => h("button", { class: "sticker" + (p.quiz[x.id] != null ? "" : " vide"), style: `background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 60%),${grad(x.ciel || ["#FFE29A", "#FFC93C"])};--rot:${(x.titre.length % 7) * 2 - 6}deg`, "aria-label": x.titre, onclick: () => { sfx.tap(); if (p.quiz[x.id] != null) dire(x.titre); else toast("Termine le quiz de « " + x.titre + " » pour le gagner !"); } }, h("span", {}, x.emoji))))),
     h("div", { class: "carte col" }, h("h2", {}, "💖 Mes versets"),
       appris.length ? [
         h("p", { class: "muted small" }, `${pluriel(appris.length, "verset découvert", "versets découverts")} · ${pluriel(appris.filter(x => (coeurs(p)[x.id] || {}).n >= 5).length, "gravé", "gravés")} dans ton cœur. Touche un verset pour l'écouter.`),

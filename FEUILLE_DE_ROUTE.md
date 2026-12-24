@@ -32,6 +32,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (prières + album) : boutons « Le matin », « Merci », « Avant de manger » et « Pardon » plus foncés (texte blanc lisible) ; album d'autocollants refait — autocollant gagné aux couleurs du ciel de son histoire, bord blanc, ombre douce et légèrement penché ; place vide en pointillés au lieu d'un rond blanc délavé ; Trésors et histoire du soir vérifiés sur téléphone et tablette
 - Qualité (version gratuite) : bug corrigé — sur le chemin, les étapes verrouillées étaient grisées avec un filtre qui faisait passer l'anneau blanc par-dessus l'image (ronds délavés, presque vides) → fond gris et image en niveaux de gris, cadenas net ; accueil, jeux, Puzzle image et message « surprise Premium » revus en version gratuite
 - Qualité (chemin) : bug corrigé — sur l'étape en cours, l'animation de pulsation faisait passer l'anneau de progression par-dessus l'image (rond pâle en forme de camembert) → halo lumineux doré à la place, l'image garde ses couleurs ; étapes un peu plus espacées (l'étiquette ne touche plus le rond suivant quand deux étapes sont alignées) ; accueil vérifié sur tablette et en paysage
 - Qualité (tablette + lisibilité) : espace parents centré sur tablette (largeur de lecture confortable, en-tête aligné) au lieu de lignes de texte de 950 px ; contrôle de contraste étendu aux 10 jeux, à la lecture d'une histoire et à la fin de partie ; étoiles « à trouver » du Memory plus visibles
