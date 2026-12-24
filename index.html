@@ -967,6 +967,20 @@ function ecranPrieres() {
   dire("Mes petites prières. Touche une prière pour l'écouter.");
 }
 
+// Une scène de 5 images ou plus ne doit jamais dépasser de l'écran : on réduit la taille juste ce qu'il faut.
+function ajusteScene(sc) {
+  const fit = () => {
+    if (!sc.isConnected) return removeEventListener("resize", fit);
+    sc.style.fontSize = "";
+    const par = sc.parentElement, cs = getComputedStyle(par), spans = [...sc.children];
+    if (!par || !spans.length) return;
+    let dispo = par.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const mw = getComputedStyle(sc).maxWidth; if (mw.endsWith("%")) dispo *= parseFloat(mw) / 100; else if (mw.endsWith("px")) dispo = Math.min(dispo, parseFloat(mw));
+    const besoin = sc.scrollWidth > sc.clientWidth ? sc.scrollWidth : Math.max(...spans.map(e => e.offsetLeft + e.offsetWidth)) - Math.min(...spans.map(e => e.offsetLeft));
+    if (besoin > dispo) sc.style.fontSize = (parseFloat(getComputedStyle(sc).fontSize) * dispo / besoin * .94) + "px";
+  };
+  requestAnimationFrame(fit); addEventListener("resize", fit);
+}
 function lireHistoire(hist, soir = false) {
   if (!soir) sfx.tap();
   const p = P();
@@ -1001,6 +1015,7 @@ function lireHistoire(hist, soir = false) {
         return s;
       }));
       corps.append(sc, h("p", { class: "texte" }, typo(pg.texte)));
+      ajusteScene(sc);
       texteCourant = (i === 0 ? hist.titre + ". " : "") + pg.texte;
       fichier = fichierConteur(hist.id, i);
       if (pg.son && !soir) {

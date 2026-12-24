@@ -137,12 +137,12 @@ window.HISTOIRES = [
   id: "jonas", titre: "Jonas et le grand poisson", emoji: "🐋", ref: "Jonas 1 à 3", gratuit: false,
   ciel: ["#0A3D62", "#3C9DD0"],
   pages: [
-    { scene: "🧔 🏙️ 👉", anim: "vent", son: ["QUOI ?!", "boum"], texte: "Dieu a dit à Jonas : « Va dans la ville de Ninive, dis aux gens d'arrêter de faire le mal. »" },
+    { scene: "🧔 🏘️ 👉", anim: "vent", son: ["QUOI ?!", "boum"], texte: "Dieu a dit à Jonas : « Va dans la ville de Ninive, dis aux gens d'arrêter de faire le mal. »" },
     { scene: "🧔 🏃 ⛵", anim: "vagues", son: ["HOP !", "pas"], texte: "Mais Jonas ne voulait pas. Il est monté dans un bateau qui partait dans l'autre sens !" },
     { scene: "⛈️ 🌊 ⛵", anim: "orage", son: ["BOUM ! SPLASH !", "tonnerre"], texte: "Une énorme tempête a secoué le bateau. Jonas a dit aux marins : « C'est ma faute. Jetez-moi à la mer. »" },
     { scene: "🐋 🧔 🙏", anim: "bulles", son: ["GLOUP !", "glou"], texte: "Un grand poisson a avalé Jonas ! Pendant trois jours, dans le ventre du poisson, Jonas a prié Dieu." },
     { scene: "🐋 🏖️", anim: "vagues", son: ["PTOUI !", "splash"], texte: "Le poisson a recraché Jonas sur la plage. Cette fois, Jonas est allé à Ninive." },
-    { scene: "🏙️ 🙏 💛", anim: "coeurs", son: ["PARDON !", "coeur"], texte: "Les gens de Ninive ont écouté. Ils ont demandé pardon, et Dieu leur a pardonné. Dieu aime tout le monde !" }
+    { scene: "🏘️ 🙏 💛", anim: "coeurs", son: ["PARDON !", "coeur"], texte: "Les gens de Ninive ont écouté. Ils ont demandé pardon, et Dieu leur a pardonné. Dieu aime tout le monde !" }
   ],
   verset: { ref: "Jonas 2:2", texte: "Jonas, dans le ventre du poisson, pria l'Éternel, son Dieu." },
   famille: "Jonas s'est enfui au lieu d'obéir. Que s'est-il passé ensuite ? Dieu lui a-t-il donné une deuxième chance ?",
@@ -409,7 +409,7 @@ window.HISTOIRES = [
   id: "bartimee", titre: "Bartimée voit enfin", emoji: "👀", ref: "Marc 10:46-52", gratuit: false,
   ciel: ["#B5552B", "#FFD08A"],
   pages: [
-    { scene: "🧑‍🦯 🛤️ 🪙", anim: "vent", son: ["S'IL VOUS PLAÎT…", "chut"], texte: "Bartimée était aveugle. Il était assis au bord de la route, près de Jéricho, et demandait un peu d'argent aux passants." },
+    { scene: "🧑‍🦯 🪙 🌄", anim: "vent", son: ["S'IL VOUS PLAÎT…", "chut"], texte: "Bartimée était aveugle. Il était assis au bord de la route, près de Jéricho, et demandait un peu d'argent aux passants." },
     { scene: "👂 👥 🧔", anim: "vent", son: ["JÉSUS ! JÉSUS !", "boum"], texte: "Un jour, il a entendu que Jésus passait par là ! Il s'est mis à crier : « Jésus, aie pitié de moi ! »" },
     { scene: "🤫 👥 📣", anim: "vent", son: ["ENCORE PLUS FORT !", "boum"], texte: "Les gens lui disaient : « Tais-toi ! » Mais Bartimée criait encore plus fort !" },
     { scene: "🧔 ✋ 🧑‍🦯", anim: "eclat", son: ["STOP !", "cloche"], texte: "Jésus s'est arrêté. Il a demandé : « Que veux-tu que je fasse pour toi ? » Bartimée a répondu : « Que je voie ! »" },
@@ -521,8 +521,8 @@ window.HISTOIRES = [
   pages: [
     { scene: "👥 🗣️ 🌍", anim: "soleil", son: ["", "pas"], texte: "Il y a très longtemps, tous les hommes parlaient la même langue. Ils se comprenaient tous." },
     { scene: "🧱 🔥 👷", anim: "feu", son: ["", "toc"], texte: "Ils se sont dit : « Allons ! Faisons des briques et cuisons-les au feu. »" },
-    { scene: "🗼 ☁️ 😤", anim: "vent", son: ["", "toc"], texte: "« Bâtissons une ville et une tour qui touche le ciel. Faisons-nous un nom ! » Ils voulaient être grands et importants, sans Dieu." },
-    { scene: "✨ 👀 🗼", anim: "eclat", son: ["", "magie"], texte: "L'Éternel est descendu pour voir la ville et la tour que les hommes bâtissaient." },
+    { scene: "🧱 ☁️ 😤", anim: "vent", son: ["", "toc"], texte: "« Bâtissons une ville et une tour qui touche le ciel. Faisons-nous un nom ! » Ils voulaient être grands et importants, sans Dieu." },
+    { scene: "✨ 👀 🧱", anim: "eclat", son: ["", "magie"], texte: "L'Éternel est descendu pour voir la ville et la tour que les hommes bâtissaient." },
     { scene: "🗣️ ❓ 🤷", anim: "bulles", son: ["", "cloche"], texte: "Alors Dieu a mélangé leurs langues. Plus personne ne comprenait son voisin ! « Quoi ? » « Hein ? » Impossible de continuer à construire." },
     { scene: "🚶 🌍 🚶", anim: "soleil", son: ["", "pas"], texte: "Ils ont arrêté de bâtir la ville et ils sont partis sur toute la terre. Cet endroit s'appelle Babel. Dieu n'aime pas l'orgueil : il veut qu'on reste près de lui." }
   ],
@@ -595,11 +595,11 @@ window.HISTOIRES = [
   id: "fournaise", titre: "Trois amis dans la fournaise", emoji: "🔥", ref: "Daniel 3", gratuit: false,
   ciel: ["#9A3412", "#FDBA74"],
   pages: [
-    { scene: "👑 🗿 ✨", anim: "soleil", son: ["", "trompette"], texte: "Le roi Nebucadnetsar avait fait une immense statue en or. Il a ordonné : « Quand la musique jouera, tout le monde se prosternera devant la statue ! »" },
-    { scene: "🎺 🙇🙇🙇 🧍🧍🧍", anim: "vent", son: ["", "trompette"], texte: "La musique a joué et tout le monde s'est prosterné… sauf trois amis : Schadrac, Méschac et Abed-Nego. Ils n'adoraient que Dieu." },
+    { scene: "👑 ✨ 🙇", anim: "soleil", son: ["", "trompette"], texte: "Le roi Nebucadnetsar avait fait une immense statue en or. Il a ordonné : « Quand la musique jouera, tout le monde se prosternera devant la statue ! »" },
+    { scene: "🎺 🙇🙇 🧍🧍🧍", anim: "vent", son: ["", "trompette"], texte: "La musique a joué et tout le monde s'est prosterné… sauf trois amis : Schadrac, Méschac et Abed-Nego. Ils n'adoraient que Dieu." },
     { scene: "👑 😡 🔥", anim: "feu", son: ["", "feu"], texte: "Le roi était furieux : « Si vous n'obéissez pas, vous serez jetés dans la fournaise ardente ! »" },
     { scene: "🧍🧍🧍 💪 🙏", anim: "eclat", son: ["", "cloche"], texte: "Les trois amis ont répondu : « Notre Dieu peut nous délivrer. Et même s'il ne le fait pas, nous n'adorerons pas ta statue. » Ils faisaient confiance à Dieu quoi qu'il arrive." },
-    { scene: "🔥 🔥 🧍🧍🧍🧍 🔥", anim: "feu", son: ["", "feu"], texte: "On les a jetés dans le feu. Mais le roi a regardé et s'est écrié : « Je vois quatre hommes qui marchent au milieu du feu, sans liens et sans aucun mal ! »" },
+    { scene: "🔥 🧍🧍🧍🧍 🔥", anim: "feu", son: ["", "feu"], texte: "On les a jetés dans le feu. Mais le roi a regardé et s'est écrié : « Je vois quatre hommes qui marchent au milieu du feu, sans liens et sans aucun mal ! »" },
     { scene: "🧍🧍🧍 ✨ 👑", anim: "fete", son: ["", "hourra"], texte: "Ils sont sortis : pas un cheveu brûlé, pas même l'odeur du feu ! Le roi a dit : « Béni soit leur Dieu, qui a envoyé son ange pour délivrer ceux qui ont eu confiance en lui. »" }
   ],
   verset: { ref: "Daniel 3:17", texte: "Voici, notre Dieu que nous servons peut nous délivrer de la fournaise ardente" },
@@ -616,7 +616,7 @@ window.HISTOIRES = [
   pages: [
     { scene: "👨 👩 👦 🚶", anim: "soleil", son: ["", "pas"], texte: "Chaque année, Marie et Joseph allaient à Jérusalem pour la fête de la Pâque. Cette année-là, Jésus avait douze ans." },
     { scene: "🐪 🚶🚶 🌅", anim: "soleil", son: ["", "pas"], texte: "Sur le chemin du retour, Marie et Joseph pensaient que Jésus marchait avec les autres voyageurs. Mais il était resté à Jérusalem !" },
-    { scene: "😟 🔍 🏙️", anim: "vent", son: ["", "pas"], texte: "Ils ne l'ont pas trouvé. Alors ils sont retournés à Jérusalem pour le chercher, très inquiets." },
+    { scene: "😟 🔍 🏘️", anim: "vent", son: ["", "pas"], texte: "Ils ne l'ont pas trouvé. Alors ils sont retournés à Jérusalem pour le chercher, très inquiets." },
     { scene: "🕍 👦 👴👴", anim: "eclat", son: ["", "harpe"], texte: "Au bout de trois jours, ils l'ont trouvé dans le Temple, assis au milieu des maîtres. Il les écoutait et leur posait des questions. Tout le monde était étonné de ses réponses !" },
     { scene: "👩 💬 👦", anim: "coeurs", son: ["", "cloche"], texte: "Marie lui a dit : « Mon enfant, nous te cherchions, nous étions très inquiets ! » Jésus a répondu : « Ne saviez-vous pas qu'il faut que je m'occupe des affaires de mon Père ? »" },
     { scene: "🏡 👨 👩 👦", anim: "coeurs", son: ["", "coeur"], texte: "Puis il est rentré à Nazareth avec eux, et il leur obéissait. Et Jésus grandissait en sagesse et en taille." }
@@ -633,11 +633,11 @@ window.HISTOIRES = [
   id: "naaman", titre: "Naaman et la petite servante", emoji: "🌊", ref: "2 Rois 5:1-15", gratuit: false,
   ciel: ["#0F766E", "#99F6E4"],
   pages: [
-    { scene: "🪖 💪 😔", anim: "soleil", son: ["", "trompette"], texte: "Naaman était le chef de l'armée du roi de Syrie. Un homme fort et courageux… mais il avait une maladie de peau très grave : la lèpre." },
+    { scene: "⚔️ 💪 😔", anim: "soleil", son: ["", "trompette"], texte: "Naaman était le chef de l'armée du roi de Syrie. Un homme fort et courageux… mais il avait une maladie de peau très grave : la lèpre." },
     { scene: "👧 💬 👩", anim: "coeurs", son: ["", "harpe"], texte: "Chez lui, une petite fille venue d'Israël servait sa femme. Elle a dit : « Si seulement mon maître allait voir le prophète de Samarie, il le guérirait ! »" },
     { scene: "🐎 🛞 🏠", anim: "vent", son: ["", "pas"], texte: "Naaman est parti avec ses chevaux et son char jusqu'à la maison du prophète Élisée." },
     { scene: "📩 🌊 7️⃣", anim: "vagues", son: ["", "splash"], texte: "Élisée lui a fait dire : « Va, et lave-toi sept fois dans le Jourdain, et tu seras guéri. » Naaman s'est fâché : « C'est tout ? Il y a de plus belles rivières chez moi ! »" },
-    { scene: "🧑‍🤝‍🧑 💬 🪖", anim: "eclat", son: ["", "cloche"], texte: "Ses serviteurs lui ont dit : « Si le prophète t'avait demandé quelque chose de difficile, tu l'aurais fait. Alors fais ce qu'il t'a dit ! »" },
+    { scene: "🧑‍🤝‍🧑 💬 ⚔️", anim: "eclat", son: ["", "cloche"], texte: "Ses serviteurs lui ont dit : « Si le prophète t'avait demandé quelque chose de difficile, tu l'aurais fait. Alors fais ce qu'il t'a dit ! »" },
     { scene: "🌊 💦 ✨ 😃", anim: "vagues", son: ["", "splash"], texte: "Naaman s'est plongé sept fois dans le Jourdain… et sa peau est devenue douce comme celle d'un petit enfant ! Il était guéri." },
     { scene: "🙏 💛 ✨", anim: "fete", son: ["", "hourra"], texte: "Naaman est revenu voir Élisée et a dit : « Maintenant je sais : il n'y a pas d'autre Dieu sur toute la terre que le Dieu d'Israël ! » Et tout avait commencé grâce à une petite fille !" }
   ],
@@ -729,7 +729,7 @@ window.HISTOIRES = [
   id: "emmaus", titre: "Sur le chemin d'Emmaüs", emoji: "🍞", ref: "Luc 24:13-35", gratuit: false,
   ciel: ["#9A3412", "#FED7AA"],
   pages: [
-    { scene: "🚶 🚶 😔 🛤️", anim: "nuit", son: ["", "pas"], texte: "Le troisième jour après la mort de Jésus, deux de ses disciples marchaient vers un village nommé Emmaüs. Ils étaient tout tristes." },
+    { scene: "🚶 🚶 😔 🌄", anim: "nuit", son: ["", "pas"], texte: "Le troisième jour après la mort de Jésus, deux de ses disciples marchaient vers un village nommé Emmaüs. Ils étaient tout tristes." },
     { scene: "🚶 🚶 🚶 ❓", anim: "vent", son: ["", "pas"], texte: "Jésus s'est approché et a marché avec eux. Mais ils ne le reconnaissaient pas ! « De quoi parlez-vous ? » leur a-t-il demandé." },
     { scene: "😢 ✝️ 👩‍👩‍👧 😇", anim: "nuit", son: ["", "chut"], texte: "L'un d'eux, Cléopas, a raconté : « Jésus est mort. Et ce matin, des femmes sont allées au tombeau : des anges leur ont dit qu'il est vivant ! »" },
     { scene: "📜 🚶 🔥", anim: "eclat", son: ["", "harpe"], texte: "Alors, en chemin, Jésus leur a expliqué tout ce que les Écritures disaient de lui, en commençant par Moïse et tous les prophètes." },
@@ -749,7 +749,7 @@ window.HISTOIRES = [
   id: "toit", titre: "Quatre amis et un toit", emoji: "🏠", ref: "Marc 2:1-12", gratuit: false,
   ciel: ["#0E7490", "#A5F3FC"],
   pages: [
-    { scene: "🏠 👥👥👥 👥👥", anim: "soleil", son: ["", "pas"], texte: "Jésus était dans une maison, à Capernaüm. Il y avait tellement de monde que plus personne ne pouvait entrer, même pas devant la porte !" },
+    { scene: "🏠 👥👥👥👥", anim: "soleil", son: ["", "pas"], texte: "Jésus était dans une maison, à Capernaüm. Il y avait tellement de monde que plus personne ne pouvait entrer, même pas devant la porte !" },
     { scene: "🧑‍🤝‍🧑 🛏️ 🧑‍🤝‍🧑", anim: "vent", son: ["", "pas"], texte: "Quatre hommes sont arrivés. Ils portaient un ami couché sur un lit : il était paralysé, il ne pouvait pas marcher." },
     { scene: "😟 🚪 👥👥👥", anim: "nuit", son: ["", "chut"], texte: "Mais impossible d'approcher de Jésus, à cause de la foule ! Les quatre amis n'ont pas abandonné : ils avaient une idée." },
     { scene: "🧗 🏠 🔨 🕳️", anim: "eclat", son: ["", "toc"], texte: "Ils sont montés sur le toit de la maison, ils ont fait une ouverture… et ils ont descendu leur ami sur son lit, juste devant Jésus !" },
@@ -769,7 +769,7 @@ window.HISTOIRES = [
   id: "magdala", titre: "Marie au jardin du tombeau", emoji: "🌷", ref: "Jean 20:1-18", gratuit: false,
   ciel: ["#BE185D", "#FBCFE8"],
   pages: [
-    { scene: "🌑 🚶‍♀️ 🪨", anim: "nuit", son: ["", "pas"], texte: "Le premier jour de la semaine, très tôt le matin, quand il faisait encore sombre, Marie de Magdala est allée au tombeau de Jésus. La pierre avait été enlevée !" },
+    { scene: "🌄 🚶‍♀️ 🪨", anim: "nuit", son: ["", "pas"], texte: "Le premier jour de la semaine, très tôt le matin, quand il faisait encore sombre, Marie de Magdala est allée au tombeau de Jésus. La pierre avait été enlevée !" },
     { scene: "🏃‍♀️ 🏃 🏃", anim: "vent", son: ["", "pas"], texte: "Elle a couru prévenir Pierre et un autre disciple. Ils sont venus en courant, ils ont vu le tombeau vide, puis ils sont rentrés chez eux." },
     { scene: "🚶‍♀️ 😢 🪨", anim: "nuit", son: ["", "chut"], texte: "Marie est restée dehors, près du tombeau, et elle pleurait. Elle s'est penchée pour regarder à l'intérieur." },
     { scene: "😇 🤍 😇", anim: "eclat", son: ["", "magie"], texte: "Elle a vu deux anges vêtus de blanc. « Pourquoi pleures-tu ? » lui ont-ils demandé. Elle a répondu : « On a enlevé mon Seigneur, et je ne sais pas où on l'a mis. »" },
