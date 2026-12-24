@@ -425,6 +425,10 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .lecteur.soir .bas .btn.blanc{background:rgba(255,248,235,.9)}
 /* Memory : dos de carte décoré, vrai retournement */
 .memo{perspective:900px}
+.memo-tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;padding:10px 16px;font-size:1.05rem}
+.memo-paires{display:inline-flex;gap:2px;font-size:1.25rem;color:#D8D2EE;letter-spacing:0}
+.memo-paires .ok{color:#F5B301;animation:pop .4s ease-out}
+@media (orientation:landscape) and (max-height:520px){.memo-tete{padding:6px 14px;font-size:.95rem}}
 .carteM{position:relative;border:4px solid #fff;background:radial-gradient(circle,rgba(255,255,255,.22) 0 22%,transparent 23%),repeating-linear-gradient(45deg,#7B5CFF 0 10px,#6F4FF5 10px 20px);box-shadow:0 5px 0 var(--violet-d),inset 0 0 0 3px rgba(255,255,255,.25);transition:transform .45s cubic-bezier(.3,1.4,.5,1),background .2s}
 .carteM:not(.ouverte):not(.trouvee)::before{content:"✦";position:absolute;color:#fff;font-size:1.8rem;opacity:.9}
 .carteM.ouverte,.carteM.trouvee{background:#fff;border-color:#fff}
@@ -517,7 +521,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .lecteur p.muted:not(.texte p):not(.famille p):not(.verset p):not(.boite p){color:rgba(255,255,255,.95);text-shadow:0 1px 0 rgba(0,0,0,.28)}
 /* ---- Finitions du 23/12 : paysage, lisibilité, accessibilité ---- */
 .lecteur{overflow-y:auto}
-.corps:has(.choix),.corps:has(.relie),.corps:has(.ordre-g),.corps:has(.prieres),.corps:has(.famille),.corps:has(.pads){flex-direction:column!important}
+.corps:has(.choix),.corps:has(.relie),.corps:has(.ordre-g),.corps:has(.prieres),.corps:has(.famille),.corps:has(.pads),.corps:has(.memo){flex-direction:column!important}
 .corps .scene{white-space:nowrap}
 @media (orientation:landscape) and (min-width:700px){.corps:has(.choix,.relie,.ordre-g,.prieres,.famille,.pads,.grille,.memo,.mots,.vf) .texte{flex:none}.corps:has(.grille){flex-direction:column}.corps .scene{font-size:clamp(3.5rem,9vw,7rem)}}
 .lecteur .haut,.bas{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
@@ -1721,14 +1725,18 @@ function jeuMemory() {
           coups++; bloque = true;
           const [a, b] = ouvertes;
           if (a.textContent === b.textContent) {
-            apres(400, () => { sfx.bon(); a.classList.add("trouvee"); b.classList.add("trouvee"); ouvertes = []; bloque = false; if (++trouvees === paires) finJeu("memory", coups <= paires * 2 ? 3 : coups <= paires * 3 ? 2 : 1, () => partie(paires, colonnes)); });
+            apres(400, () => { sfx.bon(); a.classList.add("trouvee"); b.classList.add("trouvee"); ouvertes = []; bloque = false; compte(trouvees + 1); if (++trouvees === paires) finJeu("memory", coups <= paires * 2 ? 3 : coups <= paires * 3 ? 2 : 1, () => partie(paires, colonnes)); });
           } else apres(900, () => { a.classList.remove("ouverte"); b.classList.remove("ouverte"); a.setAttribute("aria-label", "Carte cachée"); b.setAttribute("aria-label", "Carte cachée"); ouvertes = []; bloque = false; });
         }
       };
       grille.append(c);
     });
     zone.innerHTML = "";
-    zone.append(h("div", { class: "corps", style: "justify-content:flex-start" }, grille));
+    const etoilesP = h("span", { class: "memo-paires", "aria-live": "polite" });
+    const compte = k => { etoilesP.textContent = ""; for (let i = 0; i < paires; i++) etoilesP.append(h("span", { class: i < k ? "ok" : "", "aria-hidden": "true" }, "★")); etoilesP.setAttribute("aria-label", `${k} paire${k > 1 ? "s" : ""} sur ${paires}`); };
+    compte(0);
+    zone.append(h("div", { class: "corps", style: "justify-content:flex-start" },
+      h("div", { class: "texte center memo-tete" }, h("span", {}, "Trouve les images pareilles !"), etoilesP), grille));
     ajusteGrille(grille, cartes.length, ".carteM", 130);
     dire("Retourne deux cartes. Trouve les images pareilles !");
   }
