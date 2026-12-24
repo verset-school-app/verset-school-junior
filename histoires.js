@@ -483,11 +483,11 @@ window.HISTOIRES = [
   ciel: ["#0B7A75", "#7FD8C9"],
   pages: [
     { scene: "👥 🧔 🌊", anim: "vagues", son: ["", "splash"], texte: "Au bord du lac, une grande foule se pressait autour de Jésus pour écouter la parole de Dieu." },
-    { scene: "🛶 🧔 🗣️", anim: "vagues", son: ["", "splash"], texte: "Jésus est monté dans la barque de Simon et, depuis la barque, il enseignait la foule." },
+    { scene: "⛵ 🧔 🗣️", anim: "vagues", son: ["", "splash"], texte: "Jésus est monté dans la barque de Simon et, depuis la barque, il enseignait la foule." },
     { scene: "🕸️ 😕 🌙", anim: "nuit", son: ["", "chut"], texte: "Ensuite, il a dit à Simon : « Avance en pleine eau, et jetez vos filets. » Simon a répondu : « Maître, nous avons travaillé toute la nuit et nous n'avons rien pris. Mais puisque tu le dis, je vais jeter le filet. »" },
     { scene: "🐟 🐟 🐠 🐟 🕸️", anim: "bulles", son: ["", "splash"], texte: "Et là, tant de poissons ! Le filet se déchirait. Les amis de l'autre barque sont venus aider, et les deux barques étaient si pleines qu'elles s'enfonçaient." },
     { scene: "🙇 🧔 💛", anim: "coeurs", son: ["", "coeur"], texte: "Simon Pierre est tombé aux genoux de Jésus. Jésus lui a dit : « Ne crains point ; désormais tu seras pêcheur d'hommes. »" },
-    { scene: "🛶 🚶 🚶 🧔", anim: "soleil", son: ["", "pas"], texte: "Ils ont ramené les barques sur la plage, ils ont tout laissé, et ils ont suivi Jésus." }
+    { scene: "⛵ 🚶 🚶 🧔", anim: "soleil", son: ["", "pas"], texte: "Ils ont ramené les barques sur la plage, ils ont tout laissé, et ils ont suivi Jésus." }
   ],
   verset: { ref: "Luc 5:10", texte: "Ne crains point; désormais tu seras pêcheur d'hommes." },
   famille: "Simon était fatigué, mais il a fait confiance à Jésus. Qu'est-ce que ça veut dire, faire confiance ?",
@@ -803,7 +803,7 @@ window.PERSONNAGES = [
   { nom: "Ruth", emoji: "🌾", indices: ["Je n'ai pas voulu quitter ma belle-mère Noémi.", "J'ai ramassé des épis d'orge.", "J'ai épousé Booz."] },
   { nom: "Élie", emoji: "🐦", indices: ["J'ai dit au roi Achab qu'il ne pleuvrait plus.", "J'étais un prophète.", "Des corbeaux m'apportaient à manger."] },
   { nom: "Gédéon", emoji: "🎺", indices: ["Je battais mon blé en cachette.", "Un ange m'a appelé « vaillant héros ».", "Avec trois cents hommes, j'ai soufflé dans des trompettes."] },
-  { nom: "Pierre", emoji: "🛶", indices: ["J'étais pêcheur.", "J'étais un ami de Jésus.", "J'ai marché sur l'eau."] },
+  { nom: "Pierre", emoji: "⛵", indices: ["J'étais pêcheur.", "J'étais un ami de Jésus.", "J'ai marché sur l'eau."] },
   { nom: "Josué", emoji: "🧱", indices: ["J'ai conduit le peuple après Moïse.", "Nous avons fait sept fois le tour d'une ville.", "Les murailles de Jéricho sont tombées."] },
   { nom: "Marthe", emoji: "🍲", indices: ["J'ai reçu Jésus dans ma maison.", "Ma sœur s'appelle Marie.", "Je courais partout pour tout préparer."] },
   { nom: "Jacob", emoji: "🪜", indices: ["Je suis le petit-fils d'Abraham.", "J'ai dormi avec une pierre pour oreiller.", "J'ai rêvé d'une échelle jusqu'au ciel."] },

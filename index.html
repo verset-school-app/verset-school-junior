@@ -333,6 +333,11 @@ a{color:var(--violet-d)}
   .laby-aide{display:none}
 }
 .vf{display:flex;gap:14px;width:100%;max-width:560px}
+.pad-svg svg{width:52%;height:auto;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12));pointer-events:none}
+.vf .btn.vf-bon[disabled]{opacity:1;outline:5px solid #FFD84D;outline-offset:3px;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.vf .btn.vf-non[disabled]{opacity:.35}
+.vf-msg{margin-top:8px;padding:8px 12px;border-radius:14px;font-weight:900;animation:pop .3s ease-out}
+.vf-msg.ok{background:#E7F8EF;color:#0F6B3E}.vf-msg.ko{background:#FFF0E6;color:#A3410B}
 .vf .btn{flex:1;min-height:84px;font-size:1.5rem}
 .bandeau-createur{background:#2B2147;color:#FFE14D;border-radius:14px;padding:8px 12px;font-size:.85rem;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -1986,13 +1991,19 @@ function jeuRelie() {
   }
   choix();
 }
-const NOMS_OBJETS = { "🚢": "l'arche", "🪨": "une pierre", "🌊": "la mer", "🐋": "un grand poisson", "🦁": "un lion", "🌳": "un arbre", "👑": "une couronne", "🧥": "une tunique", "👶": "un bébé", "⭐": "une étoile", "👂": "une oreille", "🌾": "du blé", "🐦": "un oiseau", "🎺": "une trompette", "🛶": "une barque", "🍲": "une marmite", "🪜": "une échelle", "⛓️": "des chaînes", "👀": "des yeux", "📜": "un rouleau" };
+const NOMS_OBJETS = { "🚢": "l'arche", "🪨": "une pierre", "🌊": "la mer", "🐋": "un grand poisson", "🦁": "un lion", "🌳": "un arbre", "👑": "une couronne", "🧥": "une tunique", "👶": "un bébé", "⭐": "une étoile", "👂": "une oreille", "🌾": "du blé", "🐦": "un oiseau", "🎺": "une trompette", "⛵": "une barque", "🍲": "une marmite", "🪜": "une échelle", "⛓️": "des chaînes", "👀": "des yeux", "📜": "un rouleau" };
 
+// Harpe de David dessinée (pas d'émoji de harpe ; le banjo 🪕 n'existait pas à l'époque).
+const HARPE_SVG = `<svg viewBox="0 0 100 110" aria-hidden="true"><defs><linearGradient id="hb" x1="0" x2="1"><stop offset="0" stop-color="#C47A2C"/><stop offset="1" stop-color="#8A4A16"/></linearGradient></defs>
+<g stroke-linecap="round"><g stroke="#F4E3B5" stroke-width="2.2"><line x1="31" y1="24" x2="31" y2="86"/><line x1="40" y1="21" x2="40" y2="86"/><line x1="49" y1="20" x2="49" y2="86"/><line x1="58" y1="22" x2="58" y2="86"/><line x1="67" y1="27" x2="67" y2="86"/><line x1="76" y1="35" x2="76" y2="86"/></g>
+<path d="M22 96 L22 20 Q22 10 32 12 Q58 16 84 40 Q90 46 84 50" fill="none" stroke="url(#hb)" stroke-width="9"/>
+<rect x="16" y="84" width="72" height="12" rx="6" fill="url(#hb)"/><circle cx="22" cy="18" r="6" fill="#F5B800" stroke="#B8860B" stroke-width="2"/>
+<g fill="#F5B800"><circle cx="31" cy="23" r="2.4"/><circle cx="40" cy="20" r="2.4"/><circle cx="49" cy="19" r="2.4"/><circle cx="58" cy="21" r="2.4"/><circle cx="67" cy="26" r="2.4"/><circle cx="76" cy="34" r="2.4"/></g></g></svg>`;
 /* L'orchestre de David : les instruments jouent une mélodie de plus en plus longue, l'enfant la répète. */
 const INSTRUMENTS = [
   { em: "🎺", nom: "la trompette", f: 392, type: "square", c: "#F59E0B" },
   { em: "🥁", nom: "le tambour", f: 147, type: "triangle", c: "#EF4444" },
-  { em: "🪕", nom: "la harpe", f: 523, type: "sine", c: "#8B5CF6" },
+  { em: "harpe", nom: "la harpe", f: 523, type: "sine", c: "#8B5CF6" },
   { em: "🔔", nom: "la cloche", f: 784, type: "sine", c: "#10B981" }
 ];
 function jeuOrchestre() {
@@ -2011,7 +2022,7 @@ function jeuOrchestre() {
     zone.innerHTML = "";
     const info = h("div", { class: "texte center" }, "");
     const pads = INSTRUMENTS.map((x, k) => {
-      const b = h("button", { class: "pad", style: `--c:${x.c}`, "aria-label": x.nom }, x.em);
+      const b = x.em === "harpe" ? h("button", { class: "pad pad-svg", style: `--c:${x.c}`, "aria-label": x.nom, html: HARPE_SVG }) : h("button", { class: "pad", style: `--c:${x.c}`, "aria-label": x.nom }, x.em);
       b.onclick = () => {
         if (!ecoute) return;
         joue(k);
@@ -2058,18 +2069,22 @@ function jeuVraiFaux() {
       const vrai = Math.random() < .5;
       const propose = vrai ? q.choix[q.bon] : shuffle(q.choix.filter((_, k) => k !== q.bon))[0];
       const reponse = rep => {
-        const juste = rep === vrai;
-        zone.querySelectorAll(".vf .btn").forEach(b => b.disabled = true);
+        const juste = rep === vrai, bonne = q.choix[q.bon];
+        zone.querySelectorAll(".vf .btn").forEach(b => { b.disabled = true; b.classList.add(b.dataset.v === String(vrai) ? "vf-bon" : "vf-non"); });
         if (juste) { bons++; sfx.bon(); }
         else sfx.faux();
-        msg.textContent = (juste ? "✅ Oui ! " : "❌ Non… ") + "La bonne réponse : " + q.choix[q.bon];
-        dire((juste ? "Oui ! " : "Non. ") + "La bonne réponse est : " + q.choix[q.bon]);
+        // Message adapté aux 4 cas (on ne répète pas la bonne réponse quand c'était justement celle proposée).
+        const [txt, voix] = vrai
+          ? (juste ? ["✅ Oui, c'est vrai !", "Oui, c'est vrai !"] : ["❌ Eh si, c'était vrai !", "Eh si, c'était vrai !"])
+          : (juste ? [`✅ Bravo, c'était faux ! La bonne réponse : ${bonne}`, "Bravo, c'était faux ! La bonne réponse est : " + bonne] : [`❌ Non, c'était faux. La bonne réponse : ${bonne}`, "Non, c'était faux. La bonne réponse est : " + bonne]);
+        msg.textContent = typo(txt); msg.className = "vf-msg " + (juste ? "ok" : "ko");
+        dire(voix);
         apres(2400, () => { t++; t < qs.length ? tour() : finJeu("vraifaux", bons >= 7 ? 3 : bons >= 5 ? 2 : 1, partie); });
       };
       const msg = h("p", { class: "small", style: "min-height:1.5em;font-weight:900" });
       zone.innerHTML = "";
       zone.append(h("div", { class: "texte center" }, h("p", { class: "muted small" }, `${x.emoji} ${x.titre} · ${t + 1} / ${qs.length}`), h("p", {}, typo(q.q)), h("p", { style: "margin-top:10px;color:var(--violet-d);font-size:1.4em" }, typo(/^«/.test(propose) ? propose : "« " + propose + " »")), msg),
-        h("div", { class: "vf" }, h("button", { class: "btn vert", onclick: () => reponse(true) }, "👍 Vrai"), h("button", { class: "btn", style: "background:var(--rouge);box-shadow:0 6px 0 #B83232", onclick: () => reponse(false) }, "👎 Faux")));
+        h("div", { class: "vf" }, h("button", { class: "btn vert", "data-v": "true", onclick: () => reponse(true) }, "👍 Vrai"), h("button", { class: "btn", "data-v": "false", style: "background:var(--rouge);box-shadow:0 6px 0 #B83232", onclick: () => reponse(false) }, "👎 Faux")));
       dire(q.q + " Réponse : " + propose + ". Vrai ou faux ?");
     }
     tour();
