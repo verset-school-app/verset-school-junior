@@ -292,8 +292,9 @@ a{color:var(--violet-d)}
 .jeu .verrou{position:absolute;top:10px;right:10px;background:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:1rem}
 .arche{position:relative;width:min(92vw,520px);height:150px;margin:0 auto}
 .arche svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-height:560px){.arche{height:84px;width:min(60vw,300px)}}
 .pont{position:absolute;left:18%;right:18%;top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;font-size:1.6rem;line-height:1}
-.animaux{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:520px}
+.animaux{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:520px;margin:0 auto}
 .animal{aspect-ratio:1;border-radius:20px;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15);font-size:clamp(2.2rem,10vw,3.4rem);display:grid;place-items:center}
 .animal.choisi{outline:5px solid var(--jaune);transform:scale(1.08)}
 .animal.parti{visibility:hidden}
@@ -1778,6 +1779,17 @@ function jeuArche() {
     }));
     zone.innerHTML = "";
     zone.append(arche, h("p", { class: "texte center", style: "padding:10px 16px;font-size:1.05rem" }, "Touche deux animaux pareils pour les faire monter dans l'arche !"), grille);
+    // Grille la plus grande possible sans rien couper : on essaie chaque nombre de colonnes.
+    const ajuste = () => {
+      if (!grille.isConnected) return removeEventListener("resize", ajuste);
+      const n = paires * 2, g = 10, W = Math.min(innerWidth - 36, zone.getBoundingClientRect().width - 8, 620), H = innerHeight - grille.getBoundingClientRect().top - 18;
+      let best = null;
+      for (let c = 2; c <= n; c++) { if (n % c) continue; const rg = n / c, t = Math.min((W - (c - 1) * g) / c, (H - (rg - 1) * g) / rg); if (!best || t > best.t) best = { c, t }; }
+      const t = Math.max(44, Math.min(150, Math.floor(best.t)));
+      grille.style.gridTemplateColumns = `repeat(${best.c}, ${t}px)`; grille.style.width = grille.style.maxWidth = (best.c * t + (best.c - 1) * g) + "px";
+      grille.querySelectorAll(".animal").forEach(a => a.style.fontSize = Math.round(t * .52) + "px");
+    };
+    requestAnimationFrame(ajuste); addEventListener("resize", ajuste);
     dire("Aide Noé ! Touche deux animaux pareils pour les faire monter dans l'arche.");
   }
   zone.append(h("div", { class: "texte center" }, "🚢 Combien d'animaux ?"),
@@ -2078,7 +2090,7 @@ function jeuLabyrinthe() {
     dessine();
     zone.innerHTML = "";
     zone.append(grille, h("div", { class: "fleches" }, fl("⬆️", H, "grid-column:2"), fl("⬅️", G, "grid-column:1;grid-row:2"), fl("⬇️", B, "grid-column:2;grid-row:2"), fl("➡️", D, "grid-column:3;grid-row:2")),
-      h("p", { class: "muted small center" }, "Glisse ton doigt sur le chemin ou touche les flèches. Les fleurs 🌼 sont un petit goûter !"));
+      h("p", { class: "texte center", style: "padding:10px 16px;font-size:1rem" }, "Glisse ton doigt sur le chemin ou touche les flèches. Les fleurs 🌼 sont un petit goûter !"));
     dire("Aide la brebis à retrouver son berger !");
   }
   choix();
