@@ -515,6 +515,17 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .choix.niveaux:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .choix.niveaux:has(>:nth-child(3)) .lib{font-size:.98rem}
 /* Fin de jeu festive */
+.boite-g,.boite-d{display:contents}
+.boite:has(>.fiche){overflow:hidden}
+.boite>.fiche{overflow:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+@media (orientation:landscape) and (max-height:520px){
+  .boite:has(>.boite-g){max-width:720px;flex-direction:row;align-items:stretch;gap:20px;padding:16px 20px;overflow:hidden}
+  .boite:has(>.boite-g)>.boite-g,.boite:has(>.boite-g)>.boite-d{display:flex;flex-direction:column;gap:8px;flex:1 1 0;min-width:0;overflow:auto}
+  .boite-g{justify-content:center}
+  .boite-g h2{font-size:1.25rem;margin:0}
+  .boite-g>.center[style*="font-size:3"]{font-size:2.2rem!important;line-height:1}
+  .boite-d .pave .btn{min-height:46px}
+}
 .boite.fete{background:radial-gradient(circle at 50% 16%,#FFF1C2,var(--bg) 58%)}
 .boite.fete .mascotte{filter:drop-shadow(0 0 26px rgba(255,214,90,.85))}
 .titre-fete{font-size:2.3rem!important;margin:4px 0 0}
@@ -556,6 +567,8 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .qui-em{font-size:2.2rem;line-height:1}
 @media (max-height:700px){.boite{gap:10px;padding:18px}.pave .btn{min-height:52px}}
 @media (max-height:520px){.pave{grid-template-columns:repeat(6,1fr)}}
+@media (orientation:portrait) and (max-height:600px){.boite .center[style*="font-size:3"]{font-size:2.2rem!important;line-height:1}.boite .points{padding:2px}.boite{gap:7px;padding:14px 16px}.pave{gap:7px}.pave .btn{min-height:44px;font-size:1.3rem}.ecran-code{min-height:42px;font-size:1.6rem}.boite h2{font-size:1.2rem}}
+@media (orientation:landscape) and (max-height:520px){.boite-d .etapes-liste{gap:4px}.boite-d .etapes-liste li{padding-top:5px;padding-bottom:5px;min-height:0}.boite-d>.btn{min-height:48px}}
 @media (max-height:500px){
   .lecteur .haut{padding-top:calc(6px + var(--safe-t))} .lecteur .rond{width:52px;height:52px}
   .corps{gap:12px;padding:4px 16px} .scene{font-size:clamp(2.6rem,24vh,6rem)}
@@ -801,6 +814,8 @@ function grogne() {
 const pluriel = (n, un, plusieurs) => n + " " + (n > 1 ? (plusieurs || un + "s") : un);
 // Espaces insécables fines avant ! ? : ; » et après « (évite un « ! » seul en début de ligne)
 const typo = t => t.replace(/ ([!?:;»])/g, "\u202F$1").replace(/« /g, "«\u202F");
+// Verset à l'écran : texte Segond inchangé, seule l'espace fine française est ajoutée devant ! ? ; : (la source les colle au mot).
+const vt = t => typo(t).replace(/([^\s\u202F])([!?;:])/g, "$1\u202F$2");
 // Histoires enregistrées par le conteur (ElevenLabs). Les autres sont lues par la voix de l'appareil.
 const SANS_VOIX = ["jericho", "peche", "marthe", "babel", "jacob", "pentecote", "prison", "fournaise", "temple", "naaman", "veuve", "nehemie", "josias", "ethiopien", "emmaus", "toit", "magdala"]; // à enregistrer à la recharge des crédits (14/01/2027)
 const VOIX_CONTEUR = window.HISTOIRES.map(x => x.id).filter(id => !SANS_VOIX.includes(id)); // les 25 histoires ont leur voix de conteur
@@ -959,6 +974,8 @@ function choisirProfil() {
 /* ============ Fenêtres ============ */
 function boite(...kids) { fermerBoite(); const v = h("div", { class: "voile", onclick: e => { if (e.target === v) fermerBoite(); } }, h("div", { class: "boite", role: "dialog", "aria-modal": "true" }, ...kids)); document.body.append(v); [...document.body.children].forEach(el => { if (el !== v && !el.inert && !el.classList.contains("voile") && !el.classList.contains("intro")) { el.inert = true; el.dataset.inerte = "1"; } }); v.onkeydown = e => { if (e.key === "Escape") fermerBoite(); }; requestAnimationFrame(() => v.querySelector("input,button")?.focus({ preventScroll: true })); return v; }
 // Pendant qu'une fenêtre est ouverte, la page derrière est inerte (le lecteur d'écran et le clavier restent dans la fenêtre).
+// Fenêtre en deux parties : en paysage sur téléphone, le titre à gauche et les boutons à droite (rien de caché en bas).
+const deuxCol = (g, d) => [h("div", { class: "boite-g" }, ...g), h("div", { class: "boite-d" }, ...d)];
 function fermerBoite() { document.querySelectorAll(".voile:not(.pause)").forEach(v => v.remove()); document.querySelectorAll("[data-inerte]").forEach(el => { el.inert = false; delete el.dataset.inerte; }); }
 
 /* Porte parentale : un code à 4 chiffres choisi par le parent.
@@ -1003,8 +1020,8 @@ function porteParents(ok) {
       save(); secoue(pts, () => { saisie = ""; majPoints(pts, 0); bloque(); });
     }, 150);
   });
-  boite(h("h2", { class: "center" }, "🔒 Espace parents"), h("p", { class: "center muted" }, "Entrez votre code parent."), pts, msg, pave,
-    h("button", { class: "small", style: "color:var(--violet-d);font-weight:800;padding:8px", onclick: () => questionAdulte(() => nouveauCode(ok), "Code oublié : répondez à cette question pour en choisir un nouveau.") }, "Code oublié ?"));
+  boite(...deuxCol([h("h2", { class: "center" }, "🔒 Espace parents"), h("p", { class: "center muted" }, "Entrez votre code parent."), pts, msg], [pave,
+    h("button", { class: "small", style: "color:var(--violet-d);font-weight:800;padding:8px", onclick: () => questionAdulte(() => nouveauCode(ok), "Code oublié : répondez à cette question pour en choisir un nouveau.") }, "Code oublié ?")]));
   bloque();
 }
 function questionAdulte(ok, intro) {
@@ -1012,23 +1029,23 @@ function questionAdulte(ok, intro) {
   let saisie = "";
   const ecran = h("div", { class: "ecran-code" }, " ");
   const maj = () => { ecran.textContent = saisie || " "; };
-  boite(h("h2", { class: "center" }, "🔒 Question pour les grands"), h("p", { class: "center muted small" }, intro),
+  boite(...deuxCol([h("h2", { class: "center" }, "🔒 Question pour les grands"), h("p", { class: "center muted small" }, intro),
     h("p", { class: "center" }, "Combien font :"), h("p", { class: "center", style: "font-size:1.3rem;font-weight:900" }, `${enLettres(a)} fois ${enLettres(b)} ?`),
-    ecran, clavier(v => { if (v === "⌫") saisie = saisie.slice(0, -1); else if (saisie.length < 3) saisie += v; maj(); }),
+    ecran], [clavier(v => { if (v === "⌫") saisie = saisie.slice(0, -1); else if (saisie.length < 3) saisie += v; maj(); }),
     h("button", { class: "btn vert large", onclick: () => {
       const r = (S.pinBloque || 0) - Date.now();
       if (r > 0) return toast(`Trop d'essais. Réessayez dans ${Math.ceil(r / 1000)} secondes.`);
       if (+saisie === a * b) { S.qErreurs = 0; save(); return ok(); }
       S.qErreurs = (S.qErreurs || 0) + 1;
       if (S.qErreurs >= 3) { S.pinBloque = Date.now() + 30000 * Math.min(8, 2 ** ((S.qBlocages = (S.qBlocages || 0) + 1) - 1)); S.qErreurs = 0; }
-      save(); secoue(ecran, () => ecran.isConnected && questionAdulte(ok, intro)); } }, "Valider"));
+      save(); secoue(ecran, () => ecran.isConnected && questionAdulte(ok, intro)); } }, "Valider")]));
 }
 function nouveauCode(ok, etape = 1, premier = "") {
   let saisie = "";
   const pts = points(), msg = h("p", { class: "center small", role: "status", style: "min-height:1.4em;color:var(--rouge)" });
-  boite(h("h2", { class: "center" }, etape === 1 ? "🔑 Choisissez votre code parent" : "🔑 Confirmez le code"),
+  boite(...deuxCol([h("h2", { class: "center" }, etape === 1 ? "🔑 Choisissez votre code parent" : "🔑 Confirmez le code"),
     h("p", { class: "center muted small" }, etape === 1 ? "4 chiffres, à garder pour vous. Il protège l'espace parents, les achats et la limite de temps d'écran." : "Tapez le même code une deuxième fois."),
-    pts, msg, clavier(v => {
+    pts, msg], [clavier(v => {
       if (v === "⌫") { saisie = saisie.slice(0, -1); return majPoints(pts, saisie.length); }
       if (saisie.length >= 4) return;
       saisie += v; majPoints(pts, saisie.length);
@@ -1041,7 +1058,7 @@ function nouveauCode(ok, etape = 1, premier = "") {
         if (saisie !== premier) { msg.textContent = "Les deux codes ne sont pas pareils. On recommence."; return secoue(pts, () => setTimeout(() => pts.isConnected && nouveauCode(ok), 900)); }
         S.pin = saisie; S.pinErreurs = 0; S.pinBloque = 0; save(); fermerBoite(); sfx.bravo(); toast("Code parent enregistré 🔑"); ok && ok();
       }, 150);
-    }));
+    })]));
 }
 
 /* Contenu verrouillé */
@@ -1133,10 +1150,10 @@ const PRIERES = [
 // « Histoire du soir » : lumière douce, pas de bruitages, pages qui tournent seules, prière du soir à la fin.
 function choisirSoir() {
   const dispo = shuffle(HIST.filter(ouvert)).slice(0, 3);
-  boite(h("div", { class: "center", style: "font-size:3rem" }, "🌙"), h("h2", { class: "center" }, "Quelle histoire ce soir ?"),
-    h("p", { class: "center muted small" }, "Le conteur lit doucement et tourne les pages tout seul. Installe-toi bien !"),
-    ...dispo.map(x => h("button", { class: "btn blanc large", onclick: () => { fermerBoite(); lireHistoire(x, true); } }, x.emoji + " " + x.titre)),
-    h("button", { class: "btn blanc", onclick: fermerBoite }, "Plus tard"));
+  boite(...deuxCol([h("div", { class: "center", style: "font-size:3rem" }, "🌙"), h("h2", { class: "center" }, "Quelle histoire ce soir ?"),
+    h("p", { class: "center muted small" }, "Le conteur lit doucement et tourne les pages tout seul. Installe-toi bien !")],
+    [...dispo.map(x => h("button", { class: "btn blanc large", onclick: () => { fermerBoite(); lireHistoire(x, true); } }, x.emoji + " " + x.titre)),
+    h("button", { class: "btn blanc", onclick: fermerBoite }, "Plus tard")]));
   dire("Quelle histoire ce soir ?", null);
 }
 function ecranPrieres() {
@@ -1221,7 +1238,7 @@ function lireHistoire(hist, soir = false) {
     } else if (i === n) {
       changeFx("eclat");
       corps.append(h("div", { class: "scene", "aria-hidden": "true" }, "📜"),
-        h("div", { class: "verset" }, h("p", { class: "muted small" }, "Le verset à retenir"), h("q", {}, hist.verset.texte), h("p", { class: "ref" }, hist.verset.ref)));
+        h("div", { class: "verset" }, h("p", { class: "muted small" }, "Le verset à retenir"), h("q", {}, vt(hist.verset.texte)), h("p", { class: "ref" }, hist.verset.ref)));
       texteCourant = "Le verset à retenir. " + hist.verset.texte + " " + hist.verset.ref.replace(":", ", verset ");
       fichier = fichierConteur(hist.id, n);
       if (!soir) SONS.magie();
@@ -1446,11 +1463,10 @@ function ficheEtape(x) {
   const actions = [h("button", { class: "btn", onclick: () => { fermerBoite(); lireHistoire(x); } }, f.lu ? "📖 Relire l'histoire" : "📖 Écouter l'histoire")];
   if (f.lu && !f.prie && FICHES[x.id]) actions.push(h("button", { class: "btn violet", onclick: () => { fermerBoite(); priereSeule(x); } }, "🙏 Prier"));
   if (f.lu && estDu(p, x.id)) actions.push(h("button", { class: "btn rose", onclick: () => { fermerBoite(); revoirVersets([x.id]); } }, "💖 Revoir le verset"));
-  boite(h("div", { class: "center", style: "font-size:3.2rem" }, x.emoji), h("h2", { class: "center" }, x.titre), h("p", { class: "center muted small" }, x.ref),
-    liste,
-    f.lu && !f.parle && x.famille ? h("div", { class: "famille petite" }, h("p", { class: "muted small" }, "💬 À demander en famille"), h("p", {}, typo(x.famille)), boutonParle(x, () => { fermerBoite(); ficheEtape(x); })) : null,
-    ...actions,
-    h("button", { class: "btn blanc", onclick: fermerBoite }, "Fermer"));
+  boite(...deuxCol([h("div", { class: "center", style: "font-size:3.2rem" }, x.emoji), h("h2", { class: "center" }, x.titre), h("p", { class: "center muted small" }, x.ref),
+    f.lu && !f.parle && x.famille ? h("div", { class: "famille petite" }, h("p", { class: "muted small" }, "💬 À demander en famille"), h("p", {}, typo(x.famille)), boutonParle(x, () => { fermerBoite(); ficheEtape(x); })) : null],
+    [liste, ...actions,
+    h("button", { class: "btn blanc", onclick: fermerBoite }, "Fermer")]));
   dire(x.titre, null);
 }
 
@@ -1544,7 +1560,7 @@ function ecranVersets() {
       const jours = Math.round((new Date(c.d + "T12:00") - new Date(today() + "T12:00")) / 864e5);
       return h("button", { class: "ligne-coeur", "aria-label": `${x.titre}, ${x.verset.ref}, ${c.n} cœurs sur 5`, onclick: () => revoirVersets([x.id], !du) },
         h("span", { class: "em", "aria-hidden": "true" }, x.emoji),
-        h("span", { class: "col" }, h("span", { class: "v" }, "« " + x.verset.texte + " »"), h("span", { class: "r" }, x.verset.ref),
+        h("span", { class: "col" }, h("span", { class: "v" }, "« " + vt(x.verset.texte) + " »"), h("span", { class: "r" }, x.verset.ref),
           h("span", { class: "row" }, cinqCoeurs(c.n), h("small", { class: du ? "du" : "" }, c.n >= 5 && !du ? "✨ Gravé" : du ? "À revoir" : jours === 1 ? "Demain" : `Dans ${jours} jours`))));
     })));
   dire(dus.length ? "Les versets de mon cœur. " + pluriel(dus.length, "verset t'attend", "versets t'attendent") + " aujourd'hui." : "Bravo, tous tes versets sont revus pour aujourd'hui !", null);
@@ -1568,7 +1584,7 @@ function revoirVersets(ids, entrainement = false) {
     [...progres.children].forEach((e, k) => e.classList.toggle("on", k <= v));
     corps.innerHTML = ""; bas.innerHTML = "";
     corps.append(h("div", { class: "scene", "aria-hidden": "true" }, x.emoji),
-      h("div", { class: "verset" }, h("p", { class: "muted small" }, x.titre), h("q", {}, x.verset.texte), h("p", { class: "ref" }, x.verset.ref)));
+      h("div", { class: "verset" }, h("p", { class: "muted small" }, x.titre), h("q", {}, vt(x.verset.texte)), h("p", { class: "ref" }, x.verset.ref)));
     dernier = x.verset.texte + " " + x.verset.ref.replace(":", ", verset ");
     dire("Le verset à retenir. " + dernier, fichierConteur(x.id, x.pages.length));
     bas.append(h("span"), h("button", { class: "btn violet", onclick: () => { sfx.page(); trous(); } }, "Je suis prêt !", chev("d")));
@@ -1645,7 +1661,7 @@ function ouvrirFiche(x) {
   boite(h("div", { class: "fiche" },
     h("div", { class: "fiche-tete", style: `background:${grad(x.ciel)}` }, h("span", { class: "em", "aria-hidden": "true" }, x.emoji), h("div", {}, h("h2", {}, x.titre), h("p", { class: "small" }, x.ref))),
     F.message ? bloc("💡 Le message", h("p", {}, typo(F.message))) : null,
-    bloc("📜 Le verset à retenir", h("p", { style: "font-family:Georgia,serif;font-weight:600" }, "« " + x.verset.texte + " »"), h("p", { class: "small", style: "color:var(--violet-d);font-weight:800" }, x.verset.ref)),
+    bloc("📜 Le verset à retenir", h("p", { style: "font-family:Georgia,serif;font-weight:600" }, "« " + vt(x.verset.texte) + " »"), h("p", { class: "small", style: "color:var(--violet-d);font-weight:800" }, x.verset.ref)),
     x.famille ? bloc("💬 La question à poser", h("p", {}, typo(x.famille))) : null,
     F.priere ? bloc("🙏 La prière à dire ensemble", h("p", {}, h("i", {}, typo(F.priere)))) : null,
     F.activite ? bloc("🏡 Une activité sans écran", h("p", {}, typo(F.activite))) : null,
@@ -2254,7 +2270,7 @@ function vueTresors() {
         versetsDus(p).length ? h("button", { class: "btn rose", onclick: ecranVersets }, `💖 Revoir mes versets (${versetsDus(p).length})`) : null,
         ...appris.map(x => h("button", { class: "row", style: "text-align:left;padding:8px 0;border-bottom:2px dashed var(--line)", "aria-label": x.titre + ", " + x.verset.ref + ", " + ((coeurs(p)[x.id] || {}).n || 0) + " cœurs sur 5. Écouter.", onclick: () => dire(x.verset.texte + " " + x.verset.ref.replace(":", ", verset "), null, true) },
           h("span", { style: "font-size:2rem", "aria-hidden": "true" }, (coeurs(p)[x.id] || {}).n >= 5 ? "✨" : p.versets[x.id] ? "🏅" : x.emoji),
-          h("span", { "aria-hidden": "true" }, h("span", { style: "font-family:Georgia,serif;font-weight:600" }, "« " + x.verset.texte + " »"), h("br"),
+          h("span", { "aria-hidden": "true" }, h("span", { style: "font-family:Georgia,serif;font-weight:600" }, "« " + vt(x.verset.texte) + " »"), h("br"),
             h("span", { class: "muted small" }, x.verset.ref, " 🔊 "), cinqCoeurs((coeurs(p)[x.id] || {}).n || 0))))]
         : h("p", { class: "muted" }, "Lis ta première histoire pour découvrir ton premier verset !"))
   ];
