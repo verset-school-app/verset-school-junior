@@ -518,6 +518,17 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .boite.fete{background:radial-gradient(circle at 50% 16%,#FFF1C2,var(--bg) 58%)}
 .boite.fete .mascotte{filter:drop-shadow(0 0 26px rgba(255,214,90,.85))}
 .titre-fete{font-size:2.3rem!important;margin:4px 0 0}
+@media (orientation:landscape) and (max-height:520px){
+  .boite.fete{max-width:620px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row;column-gap:20px;row-gap:10px;align-items:center;padding:16px 20px}
+  .boite.fete>:not(button){grid-column:1}
+  .boite.fete>button{grid-column:2}
+  .boite.fete>:first-child{grid-row:1 / span 2}
+  .boite.fete .mascotte{width:110px;height:110px}
+  .boite.fete .titre-fete{font-size:1.9rem!important;grid-row:3}
+  .boite.fete .etoiles-res{grid-row:4;margin:0}
+  .boite.fete>button:nth-of-type(1){grid-row:1}.boite.fete>button:nth-of-type(2){grid-row:2}.boite.fete>button:nth-of-type(3){grid-row:3}
+  .boite.fete>p.center{grid-row:4;font-size:.9rem;margin:0}
+}
 /* Verrou Premium : médaillon cadeau */
 .medaillon-cadeau{width:110px;height:110px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;font-size:3.6rem;background:radial-gradient(#FFF3C4,#FFD66B);box-shadow:0 6px 0 #E8B43A,0 0 0 8px rgba(255,214,107,.25);animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 /* Prières / Histoire du soir : deux cartes du même poids */
@@ -1683,6 +1694,7 @@ function coucheJeu(titre, couleurs, contenu) {
   ouvrirCouche(c);
   return c;
 }
+const JEUX_NIVEAUX = ["memory", "arche", "image", "labyrinthe", "orchestre", "ordre", "relie"];
 function finJeu(id, etoiles, rejouer) {
   const p = P(); p.jeux[id] = (p.jeux[id] || 0) + 1;
   // Les étoiles récompensent les 3 premières parties de chaque jeu dans la journée (on peut rejouer autant qu'on veut).
@@ -1693,6 +1705,7 @@ function finJeu(id, etoiles, rejouer) {
   boite(h("div", { html: MASCOTTE, class: "center saute" }), h("h1", { class: "center titre-fete" }, "Super !"),
     etoiles ? h("p", { class: "etoiles-res" }, [0, 1, 2].map(k => h("span", { class: "etoile-res" + (k < etoiles ? " ok" : ""), style: `animation-delay:${.3 + k * .3}s` }, "⭐"))) : h("p", { class: "center muted" }, "Tu as déjà gagné tes étoiles pour ce jeu aujourd'hui. Mais tu peux rejouer autant que tu veux !"),
     h("button", { class: "btn vert large", onclick: () => { fermerBoite(); rejouer(); } }, "Rejouer", chev("re", 24)),
+    JEUX_NIVEAUX.includes(id) ? h("button", { class: "btn violet large", onclick: () => { sfx.tap(); fermerBoite(); fermerCouche(); JEU(id).f(); } }, etoiles === 3 ? "🦁 Plus difficile ?" : "🐣🦁 Changer de niveau") : null,
     h("button", { class: "btn blanc large", onclick: () => { fermerBoite(); fermerCouche(); rendre(); } }, "Retour aux jeux"));
   document.querySelector(".boite")?.classList.add("fete");
   for (let k = 0; k < etoiles; k++) setTimeout(() => { try { SONS.pop(k * 4); } catch {} }, 300 + k * 300);
