@@ -29,6 +29,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (jeux, tous écrans) : contrôle automatique des 11 jeux à tous les niveaux sur 4 tailles d'écran ; Memory en paysage ne dépasse plus à droite (grille adaptative partagée avec l'arche) ; labyrinthe en paysage avec les flèches à côté du labyrinthe ; « Verset en désordre » : en-tête compact avec bouton « 🔊 Écouter » intégré, zone de réponse plus basse sur petit écran, mots à côté de la réponse en paysage
 - Qualité (jeux) : « Qui va avec quoi ? » — cartes plus grandes sur téléphone (76 px au lieu de 58), tout tient à l'écran sur petit téléphone et en paysage (2 colonnes de chaque côté) ; plus aucun paquebot 🚢 dans les jeux : exemple « Noé va avec l'arche » et Noé dans « Qui suis-je ? » avec l'arche dessinée, icône du jeu de l'arche 🦒
 - Qualité (jeux) : « Dans l'ordre » — chaque scène se lit en ligne comme une case de bande dessinée (au lieu d'émojis empilés dans des colonnes étroites), jusqu'à 4 images par scène, arche dessinée au lieu du paquebot ; 1 colonne sur téléphone, 2 colonnes en paysage et sur tablette ; vérifié sur 8 tailles d'écran
 - Qualité (jeux) : arche de Noé — la grille choisit seule le nombre de colonnes qui donne les plus grandes cartes sans rien couper (110 px au lieu de 80 sur téléphone en facile, 8 colonnes en paysage), arche dessinée plus petite sur les écrans bas ; labyrinthe — consigne dans une bulle lisible au lieu d'un texte blanc sur vert clair

@@ -123,6 +123,18 @@ h2{font-size:1.3rem;font-weight:900}
 
 .puzzle-zone{min-height:120px;width:100%;max-width:720px;background:#fff;border-radius:var(--r);padding:16px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;box-shadow:0 6px 0 var(--line);font-family:Georgia,serif;font-size:1.3rem;font-weight:600}
 .mots{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:720px}
+.puzzle-tete{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.puzzle-ecoute{min-height:0;padding:10px 16px;font-size:1rem;box-shadow:0 4px 0 var(--line)}
+.puzzle-jeu{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:720px}
+@media (max-height:640px){
+  .puzzle-zone{min-height:64px;padding:10px;font-size:1.1rem}
+  .mots{gap:7px}
+  .mot{padding:9px 12px;font-size:1.05rem}
+}
+@media (orientation:landscape) and (max-height:600px){
+  .puzzle-jeu{flex-direction:row;align-items:flex-start;max-width:900px}
+  .puzzle-jeu>*{flex:1 1 50%}
+}
 .mot{background:var(--jaune);color:var(--fg);border-radius:16px;padding:12px 16px;font-size:1.15rem;font-weight:900;box-shadow:0 5px 0 #D9A21E}
 .mot:active{transform:translateY(4px);box-shadow:0 1px 0 #D9A21E}
 .mot.place{background:var(--soft);box-shadow:none;font-family:Georgia,serif;font-weight:600;padding:6px 10px}
@@ -302,10 +314,16 @@ a{color:var(--violet-d)}
 .piece{border-radius:6px;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);transition:transform .15s}
 .piece.choisie{outline:4px solid var(--jaune);transform:scale(.92);z-index:1}
 .piece.bien{box-shadow:none}
-.labyrinthe{display:grid;width:min(92vw,62vh,480px);aspect-ratio:1;background:#B7E08A;border:5px solid #5B3A1E;border-radius:10px;touch-action:none}
+.laby-jeu{display:flex;flex-direction:column;align-items:center;gap:14px}
+.labyrinthe{--taille:min(92vw,62vh,480px);display:grid;width:var(--taille);aspect-ratio:1;background:#B7E08A;border:5px solid #5B3A1E;border-radius:10px;touch-action:none}
 .case{position:relative;display:grid;place-items:center;font-size:var(--fs);line-height:1;border-color:#5B3A1E;border-style:solid;border-width:0}
 .fleches{display:grid;grid-template-columns:repeat(3,70px);grid-template-rows:repeat(2,62px);gap:8px;justify-content:center}
 .fleches .btn{min-height:0;padding:0;font-size:1.6rem}
+@media (orientation:landscape) and (max-height:600px){
+  .laby-jeu{flex-direction:row;gap:28px;justify-content:center}
+  .labyrinthe{--taille:min(calc(100svh - 96px),56vw)}
+  .laby-aide{display:none}
+}
 .vf{display:flex;gap:14px;width:100%;max-width:560px}
 .vf .btn{flex:1;min-height:84px;font-size:1.5rem}
 .bandeau-createur{background:#2B2147;color:#FFE14D;border-radius:14px;padding:8px 12px;font-size:.85rem;text-align:center}
@@ -1667,6 +1685,19 @@ function finJeu(id, etoiles, rejouer) {
 }
 
 /* Memory */
+// Grille de cartes carrées la plus grande possible sans rien couper : on essaie chaque nombre de colonnes.
+function ajusteGrille(grille, n, sel, max = 150) {
+  const ajuste = () => {
+    if (!grille.isConnected) return removeEventListener("resize", ajuste);
+    const g = 10, W = Math.min(innerWidth - 36, grille.parentElement.getBoundingClientRect().width - 8, 900), H = innerHeight - grille.getBoundingClientRect().top - 18;
+    let best = null;
+    for (let c = 2; c <= n; c++) { if (n % c) continue; const rg = n / c, t = Math.min((W - (c - 1) * g) / c, (H - (rg - 1) * g) / rg); if (!best || t > best.t) best = { c, t }; }
+    const t = Math.max(40, Math.min(max, Math.floor(best.t)));
+    grille.style.gridTemplateColumns = `repeat(${best.c}, ${t}px)`; grille.style.width = grille.style.maxWidth = (best.c * t + (best.c - 1) * g) + "px";
+    grille.querySelectorAll(sel).forEach(a => a.style.fontSize = Math.round(t * .5) + "px");
+  };
+  requestAnimationFrame(ajuste); addEventListener("resize", ajuste);
+}
 function jeuMemory() {
   const choixNiv = h("div", { class: "corps" },
     h("div", { class: "texte center" }, "Choisis ton niveau"),
@@ -1680,8 +1711,7 @@ function jeuMemory() {
     const pool = shuffle([...new Set(HIST.map(x => x.emoji).concat(["🕊️", "🐑", "🌈", "🐟", "🦁", "⭐", "🍞", "🌳"]))]).slice(0, paires);
     const cartes = shuffle(pool.concat(pool));
     let ouvertes = [], trouvees = 0, coups = 0, bloque = false;
-    const cols = innerWidth > innerHeight * 1.3 ? Math.ceil(cartes.length / 2) : colonnes;
-    const grille = h("div", { class: "memo", style: `grid-template-columns:repeat(${cols},1fr);max-width:${cols > 4 ? 900 : 560}px` });
+    const grille = h("div", { class: "memo", style: `grid-template-columns:repeat(${colonnes},1fr)` });
     cartes.forEach(em => {
       const c = h("button", { class: "carteM", "aria-label": "Carte cachée" }, h("span", {}, em));
       c.onclick = () => {
@@ -1699,6 +1729,7 @@ function jeuMemory() {
     });
     zone.innerHTML = "";
     zone.append(h("div", { class: "corps", style: "justify-content:flex-start" }, grille));
+    ajusteGrille(grille, cartes.length, ".carteM", 130);
     dire("Retourne deux cartes. Trouve les images pareilles !");
   }
 }
@@ -1741,9 +1772,10 @@ function jeuPuzzle() {
     });
     zone.innerHTML = "";
     zone.append(h("div", { class: "corps", style: "justify-content:flex-start" },
-      h("div", { class: "texte center" }, x.emoji, " Touche les mots dans le bon ordre", h("br"), h("span", { class: "muted small" }, x.verset.ref)),
-      h("button", { class: "btn blanc", onclick: () => dire(x.verset.texte, null, true) }, "🔊 Écouter le verset"),
-      cible, tas));
+      h("div", { class: "texte center puzzle-tete" },
+        h("div", {}, x.emoji, " Touche les mots dans le bon ordre", h("br"), h("span", { class: "muted small" }, x.verset.ref)),
+        h("button", { class: "btn blanc puzzle-ecoute", "aria-label": "Écouter le verset", onclick: () => dire(x.verset.texte, null, true) }, "🔊 Écouter")),
+      h("div", { class: "puzzle-jeu" }, cible, tas)));
     dire("Écoute le verset, puis touche les mots dans le bon ordre. " + x.verset.texte);
   }
   choix();
@@ -1818,17 +1850,7 @@ function jeuArche() {
     }));
     zone.innerHTML = "";
     zone.append(arche, h("p", { class: "texte center", style: "padding:10px 16px;font-size:1.05rem" }, "Touche deux animaux pareils pour les faire monter dans l'arche !"), grille);
-    // Grille la plus grande possible sans rien couper : on essaie chaque nombre de colonnes.
-    const ajuste = () => {
-      if (!grille.isConnected) return removeEventListener("resize", ajuste);
-      const n = paires * 2, g = 10, W = Math.min(innerWidth - 36, zone.getBoundingClientRect().width - 8, 620), H = innerHeight - grille.getBoundingClientRect().top - 18;
-      let best = null;
-      for (let c = 2; c <= n; c++) { if (n % c) continue; const rg = n / c, t = Math.min((W - (c - 1) * g) / c, (H - (rg - 1) * g) / rg); if (!best || t > best.t) best = { c, t }; }
-      const t = Math.max(44, Math.min(150, Math.floor(best.t)));
-      grille.style.gridTemplateColumns = `repeat(${best.c}, ${t}px)`; grille.style.width = grille.style.maxWidth = (best.c * t + (best.c - 1) * g) + "px";
-      grille.querySelectorAll(".animal").forEach(a => a.style.fontSize = Math.round(t * .52) + "px");
-    };
-    requestAnimationFrame(ajuste); addEventListener("resize", ajuste);
+    ajusteGrille(grille, paires * 2, ".animal");
     dire("Aide Noé ! Touche deux animaux pareils pour les faire monter dans l'arche.");
   }
   zone.append(h("div", { class: "texte center" }, "🦒 Combien d'animaux ?"),
@@ -2102,7 +2124,7 @@ function jeuLabyrinthe() {
     let pos = 0, pas = 0, fini = false;
     const but = n * n - 1;
     const fleurs = new Set(shuffle([...Array(n * n).keys()].slice(1, -1)).slice(0, Math.floor(n * 1.2)));
-    const grille = h("div", { class: "labyrinthe", style: `grid-template-columns:repeat(${n},1fr);--fs:calc(min(92vw,62vh,480px) / ${n} * .62)` });
+    const grille = h("div", { class: "labyrinthe", style: `grid-template-columns:repeat(${n},1fr);--fs:calc(var(--taille) / ${n} * .62)` });
     const cases = L.map((c, k) => h("div", { class: "case", style: `border-top-width:${c.n ? 3 : 0}px;border-right-width:${c.e ? 3 : 0}px;border-bottom-width:${c.s ? 3 : 0}px;border-left-width:${c.o ? 3 : 0}px` }));
     grille.append(...cases);
     const dessine = () => cases.forEach((e, k) => e.textContent = k === pos ? "🐑" : k === but ? "🧑‍🌾" : fleurs.has(k) ? "🌼" : "");
@@ -2128,8 +2150,8 @@ function jeuLabyrinthe() {
     onkeydown = e => { const k = { ArrowUp: H, ArrowDown: B, ArrowLeft: G, ArrowRight: D }[e.key]; if (k && document.body.contains(grille)) { e.preventDefault(); k(); } };
     dessine();
     zone.innerHTML = "";
-    zone.append(grille, h("div", { class: "fleches" }, fl("⬆️", H, "grid-column:2"), fl("⬅️", G, "grid-column:1;grid-row:2"), fl("⬇️", B, "grid-column:2;grid-row:2"), fl("➡️", D, "grid-column:3;grid-row:2")),
-      h("p", { class: "texte center", style: "padding:10px 16px;font-size:1rem" }, "Glisse ton doigt sur le chemin ou touche les flèches. Les fleurs 🌼 sont un petit goûter !"));
+    zone.append(h("div", { class: "laby-jeu" }, grille, h("div", { class: "fleches" }, fl("⬆️", H, "grid-column:2"), fl("⬅️", G, "grid-column:1;grid-row:2"), fl("⬇️", B, "grid-column:2;grid-row:2"), fl("➡️", D, "grid-column:3;grid-row:2"))),
+      h("p", { class: "texte center laby-aide", style: "padding:10px 16px;font-size:1rem" }, "Glisse ton doigt sur le chemin ou touche les flèches. Les fleurs 🌼 sont un petit goûter !"));
     dire("Aide la brebis à retrouver son berger !");
   }
   choix();
