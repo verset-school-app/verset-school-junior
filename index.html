@@ -79,6 +79,14 @@ h2{font-size:1.3rem;font-weight:900}
 .progress i{flex:1;height:10px;border-radius:9px;background:rgba(255,255,255,.3)}
 .progress i.on{background:#fff}
 .corps{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:10px 22px;text-align:center;max-width:900px;margin:0 auto;width:100%}
+.quiz-em{font-size:clamp(3.4rem,13vw,5.5rem);line-height:1;filter:drop-shadow(0 6px 0 rgba(0,0,0,.15));animation:pop .45s cubic-bezier(.3,1.6,.5,1) both,flotte 3.5s ease-in-out .45s infinite}
+.quiz-q{display:flex;flex-direction:column;align-items:center;gap:8px}
+.quiz-pas{display:flex;gap:7px}
+.quiz-pas i{width:12px;height:12px;border-radius:50%;background:#DCD6EE;transition:background .3s,transform .3s}
+.quiz-pas i.fait{background:var(--vert)}
+.quiz-pas i.ici{background:var(--violet);transform:scale(1.25)}
+@media (orientation:landscape) and (max-height:520px){.quiz-em{display:none} .choix.longues{grid-template-columns:1fr!important;max-width:560px;gap:8px} .choix.longues .btn{min-height:50px;padding-top:6px;padding-bottom:6px}}
+@media (max-height:640px) and (orientation:portrait){.quiz-em{font-size:2.8rem} .corps:has(.choix.longues) .quiz-em{display:none}}
 .scene{font-size:clamp(4.2rem,17vw,8.5rem);line-height:1.1;letter-spacing:.06em;filter:drop-shadow(0 8px 0 rgba(0,0,0,.18));animation:flotte 3.5s ease-in-out infinite}
 .scene span{display:inline-block;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
 .texte{background:rgba(255,255,255,.96);color:var(--fg);border-radius:var(--r);padding:20px 22px;font-size:clamp(1.2rem,4.6vw,1.6rem);line-height:1.45;font-weight:800;box-shadow:0 8px 0 rgba(0,0,0,.15);max-width:720px}
@@ -1240,8 +1248,11 @@ function quiz(hist, corps, bas, annonce, feteFin) {
     corps.innerHTML = ""; bas.innerHTML = "";
     const Q = hist.quiz[q];
     const bonne = Q.choix[Q.bon], melange = shuffle(Q.choix);
-    corps.append(h("p", { class: "texte" }, `Question ${q + 1} / ${hist.quiz.length}`, h("br"), typo(Q.q)),
-      h("div", { class: "choix" }, melange.map(c => h("button", { class: "btn blanc large rep", onclick: e => {
+    corps.append(h("div", { class: "quiz-em", "aria-hidden": "true" }, hist.emoji),
+      h("p", { class: "texte quiz-q" },
+        h("span", { class: "quiz-pas", role: "img", "aria-label": `Question ${q + 1} sur ${hist.quiz.length}` }, hist.quiz.map((_, k) => h("i", { class: k < q ? "fait" : k === q ? "ici" : "" }))),
+        typo(Q.q)),
+      h("div", { class: "choix" + (melange.some(c => c.length > 24) ? " longues" : "") }, melange.map(c => h("button", { class: "btn blanc large rep", onclick: e => {
         if (e.target.closest(".ecoute")) return;
         const b = e.currentTarget;
         if (c === bonne) {
