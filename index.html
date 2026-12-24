@@ -407,7 +407,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 /* Le verset : un parchemin */
 .verset{background:linear-gradient(#FFFDF5,#FFF1D0);border:3px solid #F2CF7A;box-shadow:0 8px 0 rgba(0,0,0,.12),0 0 0 8px rgba(255,255,255,.18)}
 .verset q{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif}
-.verset .ref{display:inline-block;background:var(--violet);color:#fff;border-radius:999px;padding:4px 14px}
+.verset .ref{display:inline-block;background:#6440E8;color:#fff;border-radius:999px;padding:4px 14px}
 @media (max-height:500px){.corps:has(.verset){gap:10px}.corps:has(.verset) .scene{font-size:3.4rem}.verset{padding:12px 18px;box-shadow:0 5px 0 rgba(0,0,0,.12)}.verset .ref{margin-top:6px;padding:2px 12px}.verset q{font-size:clamp(1.05rem,3.6vh + .4rem,1.4rem);line-height:1.3}}
 /* Accueil : filtres sur une ligne, bouton hasard discret */
 .filtre{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -562,6 +562,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .fiche-tete .em{font-size:2.6rem}.fiche-tete h2{margin:0;font-size:1.2rem}
 .fiche-bloc{background:#FAFAFF;border-radius:14px;padding:10px 12px;border:2px solid #EDE9FE}
 .fiche-bloc p{margin:2px 0;line-height:1.4}
+@media (max-width:370px){.carte-cr{padding:12px 10px 10px;min-height:110px}.carte-cr .t{font-size:1.05rem}.carte-cr .em{font-size:1.9rem}.pastilles{gap:3px}.carte-cr .pastilles i{width:21px;height:21px;font-size:.7rem}}
 @media (prefers-reduced-motion:reduce){.noeud.ici .rond-n,.moi,.pastille-du,.trou.actif{animation:none}}
 </style>
 </head>
@@ -1371,13 +1372,34 @@ function decoupe(texte) {
     return { tok, avant: m[1] + (m[2] || ""), mot, apres: m[4], bon: mot.length >= 4 && !MOTS_VIDES.has(mot.toLowerCase()) && /^[\p{L}-]+$/u.test(mot) };
   });
 }
+// Les mots à retrouver dans chaque verset : des noms (ou des verbes, marqués ~). Les leurres sont de la même sorte,
+// pour que la phrase reste naturelle : un nom remplace un nom, un prénom un prénom, un verbe un verbe.
+const MOTS_CLES = {
+  creation: "commencement Dieu cieux terre", noe: "arc signe alliance terre", abraham: "ciel étoiles postérité", joseph: "tunique couleurs",
+  moise: "Éternel silence", david: "Dieu", daniel: "crainte", jonas: "Jonas ventre poisson", esther: "Éternel Dieu",
+  noel: "ville David Sauveur Christ Seigneur", enfants: "enfants", tempete: "~crains", pains: "pain vie", zachee: "Fils homme ~chercher ~sauver",
+  samaritain: "prochain ~aimeras", brebis: "berger vie brebis", paques: "résurrection vie", samuel: "serviteur ~écoute ~Parle", ruth: "peuple Dieu",
+  elie: "corbeaux pain viande matin soir", gedeon: "Éternel héros", pierre: "peur", bartimee: "foi", merci: "grâces choses",
+  prodigue: "père compassion cou", jericho: "foi murailles Jéricho tour jours", peche: "pêcheur hommes", marthe: "chose Marie part",
+  babel: "Éternel maison", jacob: "~garderai", pentecote: "puissance Saint-Esprit témoins", prison: "Seigneur Jésus famille",
+  fournaise: "Dieu fournaise", temple: "Jésus sagesse stature grâce hommes", naaman: "Dieu terre Israël", veuve: "veuve tronc",
+  nehemie: "joie Éternel force", josias: "parole lampe pieds lumière sentier", ethiopien: "Philippe bouche passage nouvelle Jésus",
+  emmaus: "Seigneur ~ressuscité", toit: "Jésus foi paralytique enfant péchés", magdala: "Jésus Marie Rabbouni Maître"
+};
+const DIVIN = new Set("Dieu Éternel Seigneur Jésus Christ Sauveur Fils Saint-Esprit Maître Rabbouni".split(" "));
+const sorte = w => w.startsWith("~") ? "verbe" : /^\p{Lu}/u.test(w) ? (DIVIN.has(w) ? "divin" : "nom-propre") : /[sx]$/.test(w) ? "noms" : "nom";
 let reserveMots = null;
-function leurres(mot) {
-  if (!reserveMots) reserveMots = [...new Set(HIST.flatMap(x => decoupe(x.verset.texte).filter(t => t.bon).map(t => t.mot)))];
-  const maj = /^\p{Lu}/u.test(mot), norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  const ok = reserveMots.filter(w => norm(w) !== norm(mot) && /^\p{Lu}/u.test(w) === maj && Math.abs(w.length - mot.length) <= 3);
-  const choix = shuffle(ok.length >= 2 ? ok : reserveMots.filter(w => norm(w) !== norm(mot)));
-  const res = []; for (const w of choix) { if (!res.some(r => norm(r) === norm(w))) res.push(w); if (res.length === 2) break; }
+function leurres(mot, verset = "") {
+  if (!reserveMots) reserveMots = [...new Set(Object.values(MOTS_CLES).flatMap(l => l.split(" ")))];
+  const cle = reserveMots.find(w => w.replace("~", "").toLowerCase() === mot.toLowerCase()) || mot;
+  const voulue = sorte(cle) === "divin" ? "nom-propre" : sorte(cle), norm = s => s.replace("~", "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const dans = new Set(verset.split(/[\s,.;:!?«»']+/).map(norm));
+  const res = [];
+  for (const w of shuffle(reserveMots.filter(w => sorte(w) === voulue))) {
+    if (norm(w) === norm(mot) || dans.has(norm(w)) || res.some(x => norm(x) === norm(w))) continue;
+    let v = w.replace("~", ""); if (voulue === "verbe") v = /^\p{Lu}/u.test(mot) ? v[0].toUpperCase() + v.slice(1) : v.toLowerCase();
+    res.push(v); if (res.length === 2) break;
+  }
   return res;
 }
 function ecranVersets() {
@@ -1434,7 +1456,10 @@ function revoirVersets(ids, entrainement = false) {
   function trous() {
     const x = liste[v], c = p.coeur[x.id];
     const toks = decoupe(x.verset.texte);
-    const cand = toks.map((t, i) => t.bon ? i : -1).filter(i => i >= 0);
+    const cles = (MOTS_CLES[x.id] || "").split(" ").filter(Boolean).map(w => w.replace("~", ""));
+    let cand = toks.map((t, i) => cles.includes(t.mot) ? i : -1).filter(i => i >= 0);
+    cand = cand.filter((i, k) => cand.findIndex(j => toks[j].mot === toks[i].mot) === k);
+    if (!cand.length) cand = toks.map((t, i) => t.bon ? i : -1).filter(i => i >= 0);
     const nb = Math.min(cand.length, c.n <= 1 ? 1 : c.n <= 3 ? 2 : 3);
     const pris = shuffle(cand.sort((a, b) => toks[b].mot.length - toks[a].mot.length).slice(0, nb + 2)).slice(0, nb).sort((a, b) => a - b);
     let t = 0, erreurs = 0;
@@ -1447,7 +1472,7 @@ function revoirVersets(ids, entrainement = false) {
       const i = pris[t], bon = toks[i].mot;
       const trou = spans[i].querySelector(".trou"); trou.classList.add("actif");
       choix.innerHTML = "";
-      const opts = shuffle([bon, ...leurres(bon)]);
+      const opts = shuffle([bon, ...leurres(bon, x.verset.texte)]);
       opts.forEach(w => choix.append(h("button", { class: "btn blanc large rep", onclick: e => {
         if (e.target.closest(".ecoute")) return;
         const b = e.currentTarget;

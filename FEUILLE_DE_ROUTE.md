@@ -29,6 +29,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (versets du cœur) : mots à retrouver choisis à la main pour chaque verset (noms, prénoms, quelques verbes) et leurres de la même sorte (un nom pour un nom, un prénom humain pour un nom divin) ; contraste AA de la référence du verset ; cartes de l'accueil lisibles sur petit téléphone
 - Croissance (demandé par le propriétaire le 24/12) : « Mon chemin avec Dieu » (42 histoires en 8 chapitres, 5 étapes par histoire : écouter, quiz, en parler en famille, prier, revoir le verset), « Les versets de mon cœur » (révision espacée : 1, 3, 7, 14, 30 jours, mots manquants), fiches pour les parents (message, verset, question, prière, activité sans écran) et prière à la fin de chaque histoire
 - Qualité (lecture des histoires) : la page tourne avec un glissement doux dans le sens de la lecture (vers la gauche en avançant, vers la droite en revenant) et le ciel change en fondu ; l'arche de Noé est dessinée en bois (même dessin que le jeu) au lieu de l'émoji 🚢 qui s'affiche en paquebot moderne
 - Qualité (illustrations des histoires) : revue visuelle des 42 histoires ; images anachroniques remplacées (rails 🛤️ → 🌄, tour Eiffel 🗼 → briques 🧱 pour Babel, ville moderne 🏙️ → 🏘️, casque militaire 🪖 → ⚔️, statue 🗿 retirée) ; bug corrigé : les scènes de 5 images ou plus débordaient de l'écran (13 pages sur téléphone, davantage sur petit écran) → taille ajustée automatiquement, 0 débordement sur 3 formats ; scènes trop chargées allégées
