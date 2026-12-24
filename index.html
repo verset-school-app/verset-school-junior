@@ -2131,9 +2131,14 @@ function vueTresors() {
     h("div", { class: "carte col" }, h("h2", {}, "Mon album d'autocollants"),
       h("p", { class: "muted small" }, "Termine le quiz d'une histoire pour gagner son autocollant."),
       h("div", { class: "album" }, HIST.map(x => h("button", { class: "sticker" + (p.quiz[x.id] != null ? "" : " vide"), "aria-label": x.titre, onclick: () => { sfx.tap(); if (p.quiz[x.id] != null) dire(x.titre); else toast("Termine le quiz de « " + x.titre + " » pour le gagner !"); } }, x.emoji)))),
-    h("div", { class: "carte col" }, h("h2", {}, "Mes versets"),
-      appris.length ? appris.map(x => h("button", { class: "row", style: "text-align:left;padding:8px 0;border-bottom:2px dashed var(--line)", onclick: () => dire(x.verset.texte + " " + x.verset.ref.replace(":", ", verset ")) },
-        h("span", { style: "font-size:2rem" }, p.versets[x.id] ? "🏅" : x.emoji), h("span", {}, h("span", { style: "font-family:Georgia,serif;font-weight:600" }, "« " + x.verset.texte + " »"), h("br"), h("span", { class: "muted small" }, x.verset.ref, " 🔊"))))
+    h("div", { class: "carte col" }, h("h2", {}, "💖 Mes versets"),
+      appris.length ? [
+        h("p", { class: "muted small" }, `${pluriel(appris.length, "verset découvert", "versets découverts")} · ${pluriel(appris.filter(x => (coeurs(p)[x.id] || {}).n >= 5).length, "gravé", "gravés")} dans ton cœur. Touche un verset pour l'écouter.`),
+        versetsDus(p).length ? h("button", { class: "btn rose", onclick: ecranVersets }, `💖 Revoir mes versets (${versetsDus(p).length})`) : null,
+        ...appris.map(x => h("button", { class: "row", style: "text-align:left;padding:8px 0;border-bottom:2px dashed var(--line)", "aria-label": x.titre + ", " + x.verset.ref + ", " + ((coeurs(p)[x.id] || {}).n || 0) + " cœurs sur 5. Écouter.", onclick: () => dire(x.verset.texte + " " + x.verset.ref.replace(":", ", verset "), null, true) },
+          h("span", { style: "font-size:2rem", "aria-hidden": "true" }, (coeurs(p)[x.id] || {}).n >= 5 ? "✨" : p.versets[x.id] ? "🏅" : x.emoji),
+          h("span", { "aria-hidden": "true" }, h("span", { style: "font-family:Georgia,serif;font-weight:600" }, "« " + x.verset.texte + " »"), h("br"),
+            h("span", { class: "muted small" }, x.verset.ref, " 🔊 "), cinqCoeurs((coeurs(p)[x.id] || {}).n || 0))))]
         : h("p", { class: "muted" }, "Lis ta première histoire pour découvrir ton premier verset !"))
   ];
 }
@@ -2154,7 +2159,10 @@ function medailles(p) {
     ["🙏", "Cœur qui prie", "Écoute toutes les petites prières", pr >= PRIERES.length],
     ["🔥", "Fidèle", "Lis l'histoire du jour 3 jours de suite", serie >= 3],
     ["🌈", "Super fidèle", "Lis l'histoire du jour 7 jours de suite", serie >= 7],
-    ["🌙", "Bonne nuit", "Écoute une histoire du soir jusqu'au bout", (p.soirs || 0) >= 1]
+    ["🌙", "Bonne nuit", "Écoute une histoire du soir jusqu'au bout", (p.soirs || 0) >= 1],
+    ["👣", "Premier pas", "Fais les 5 étapes d'une histoire", CHEMIN.some(x => nbFaites(p, x.id) === 5)],
+    ["🧭", "Explorateur", "Termine un chapitre de ton chemin", CHAPITRES.some(c => c.ids.every(id => nbFaites(p, id) === 5))],
+    ["💖", "Gravé dans mon cœur", "Remplis les 5 cœurs d'un verset", Object.values(coeurs(p)).some(c => c.n >= 5)]
   ];
 }
 function carteMedailles(p) {

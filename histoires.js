@@ -668,7 +668,7 @@ window.HISTOIRES = [
   ]
 },
 {
-  id: "nehemie", titre: "Néhémie rebâtit la muraille", emoji: "🏗️", ref: "Néhémie 1, 2, 4, 6 et 8", gratuit: false,
+  id: "nehemie", titre: "Néhémie rebâtit la muraille", emoji: "🔨", ref: "Néhémie 1, 2, 4, 6 et 8", gratuit: false,
   ciel: ["#92400E", "#FCD34D"],
   pages: [
     { scene: "🏰 💥 😢", anim: "vent", son: ["", "vent"], texte: "Néhémie travaillait au palais d'un grand roi, loin de chez lui. Un jour, il a appris que les murailles de Jérusalem étaient en ruines et ses portes brûlées." },

@@ -29,6 +29,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (cohérence) : l'écran Trésors montre les cœurs de chaque verset et un bouton « Revoir mes versets » ; 3 médailles liées au chemin et aux versets (Premier pas, Explorateur, Gravé dans mon cœur) ; Néhémie illustré par un marteau 🔨 au lieu d'une grue de chantier 🏗️
 - Qualité (révision des versets) : leurres accordés en genre (déduit de l'article du verset : la terre, le ciel, mon arc) ; écran compact qui tient sur un téléphone de 320 px même avec 3 mots manquants ; ponctuation et guillemets collés aux mots (plus de « » » seul en début de ligne)
 - Qualité (versets du cœur) : mots à retrouver choisis à la main pour chaque verset (noms, prénoms, quelques verbes) et leurres de la même sorte (un nom pour un nom, un prénom humain pour un nom divin) ; contraste AA de la référence du verset ; cartes de l'accueil lisibles sur petit téléphone
 - Croissance (demandé par le propriétaire le 24/12) : « Mon chemin avec Dieu » (42 histoires en 8 chapitres, 5 étapes par histoire : écouter, quiz, en parler en famille, prier, revoir le verset), « Les versets de mon cœur » (révision espacée : 1, 3, 7, 14, 30 jours, mots manquants), fiches pour les parents (message, verset, question, prière, activité sans écran) et prière à la fin de chaque histoire
