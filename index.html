@@ -552,6 +552,13 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .trou.actif{background:#FCE7F3;border-radius:8px 8px 0 0;animation:pulse 1.4s ease-in-out infinite}
 .trou.ok{border-bottom:4px solid #22B573;color:#0F7F50;background:#ECFDF5;border-radius:8px 8px 0 0}
 .priere-h q{font-size:clamp(1.2rem,4.6vw,1.6rem)}
+.mot-v{white-space:nowrap}
+.verset q.sans-guillemets{quotes:none}
+.revision .corps{gap:14px}
+.revision .verset{padding:16px 18px}
+.revision .verset q{font-size:clamp(1.1rem,4.6vw,1.6rem);line-height:1.5}
+.revision .choix{gap:10px}
+.revision .choix .rep{min-height:58px;padding-top:8px;padding-bottom:8px}
 /* Fiches parents */
 .fiches-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
 .fiche-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;background:#F5F3FF;text-align:left;font-weight:800;font-size:.9rem;line-height:1.2}
@@ -1388,18 +1395,36 @@ const MOTS_CLES = {
 };
 const DIVIN = new Set("Dieu Éternel Seigneur Jésus Christ Sauveur Fils Saint-Esprit Maître Rabbouni".split(" "));
 const sorte = w => w.startsWith("~") ? "verbe" : /^\p{Lu}/u.test(w) ? (DIVIN.has(w) ? "divin" : "nom-propre") : /[sx]$/.test(w) ? "noms" : "nom";
-let reserveMots = null;
+let reserveMots = null, GENRE = null;
+function genres() {
+  if (GENRE) return GENRE;
+  GENRE = {};
+  const F = /^(la|une|ma|ta|sa|cette|grande|bonne|seule|pauvre)$/i, M = /^(le|un|du|au|ce|cet|bon|grand|mon|ton|son)$/i;
+  for (const x of HIST) {
+    const cles = (MOTS_CLES[x.id] || "").split(" "), toks = decoupe(x.verset.texte);
+    toks.forEach((t, i) => {
+      if (!cles.includes(t.mot) || /^\p{Lu}/u.test(t.mot)) return;
+      const av = i ? toks[i - 1].tok.toLowerCase() : "";
+      if (/^l['’]/i.test(t.avant) || !av) return;
+      if (F.test(av)) GENRE[t.mot] = "f"; else if (M.test(av)) GENRE[t.mot] = "m";
+    });
+  }
+  return GENRE;
+}
 function leurres(mot, verset = "") {
   if (!reserveMots) reserveMots = [...new Set(Object.values(MOTS_CLES).flatMap(l => l.split(" ")))];
+  const G = genres(), g = G[mot];
   const cle = reserveMots.find(w => w.replace("~", "").toLowerCase() === mot.toLowerCase()) || mot;
   const voulue = sorte(cle) === "divin" ? "nom-propre" : sorte(cle), norm = s => s.replace("~", "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const dans = new Set(verset.split(/[\s,.;:!?«»']+/).map(norm));
   const res = [];
   for (const w of shuffle(reserveMots.filter(w => sorte(w) === voulue))) {
     if (norm(w) === norm(mot) || dans.has(norm(w)) || res.some(x => norm(x) === norm(w))) continue;
+    if (g && voulue.startsWith("nom") && voulue !== "nom-propre" && G[w] !== g) continue;
     let v = w.replace("~", ""); if (voulue === "verbe") v = /^\p{Lu}/u.test(mot) ? v[0].toUpperCase() + v.slice(1) : v.toLowerCase();
     res.push(v); if (res.length === 2) break;
   }
+  if (res.length < 2 && g) { const G0 = G[mot]; delete G[mot]; const plus = leurres(mot, verset).filter(w => !res.includes(w)); G[mot] = G0; res.push(...plus.slice(0, 2 - res.length)); }
   return res;
 }
 function ecranVersets() {
@@ -1435,7 +1460,7 @@ function revoirVersets(ids, entrainement = false) {
   const p = P(); coeurs(p);
   const liste = ids.map(id => HIST.find(x => x.id === id)).filter(Boolean);
   if (!liste.length) return;
-  const lect = h("div", { class: "lecteur", style: "background:linear-gradient(160deg,#DB2777,#F9A8D4)" });
+  const lect = h("div", { class: "lecteur revision", style: "background:linear-gradient(160deg,#DB2777,#F9A8D4)" });
   const progres = h("div", { class: "progress" }, liste.map(() => h("i")));
   const corps = h("div", { class: "corps" }), bas = h("div", { class: "bas" });
   lect.append(ambiance("eclat"), h("div", { class: "haut" }, h("button", { class: "rond", "aria-label": "Fermer", onclick: () => { fermerCouche(); rendre(); } }, "✖"), progres,
@@ -1464,8 +1489,10 @@ function revoirVersets(ids, entrainement = false) {
     const pris = shuffle(cand.sort((a, b) => toks[b].mot.length - toks[a].mot.length).slice(0, nb + 2)).slice(0, nb).sort((a, b) => a - b);
     let t = 0, erreurs = 0;
     corps.innerHTML = ""; bas.innerHTML = "";
-    const spans = toks.map((tk, i) => pris.includes(i) ? h("span", {}, tk.avant, h("span", { class: "trou", "aria-label": "mot manquant" }, "?"), tk.apres) : h("span", {}, tk.tok));
-    const q = h("q", {}, ...spans.flatMap((s, i) => i ? [" ", s] : [s]));
+    // Chaque mot reste collé à sa ponctuation ; les guillemets aussi (« … ») pour qu'aucun signe ne se retrouve seul sur une ligne.
+    const dernier = toks.length - 1;
+    const spans = toks.map((tk, i) => h("span", { class: "mot-v" }, i === 0 ? "«\u00a0" : "", pris.includes(i) ? [tk.avant, h("span", { class: "trou", "aria-label": "mot manquant" }, "?"), tk.apres] : tk.tok, i === dernier ? "\u00a0»" : ""));
+    const q = h("q", { class: "sans-guillemets" }, ...spans.flatMap((s, i) => i ? [" ", s] : [s]));
     const choix = h("div", { class: "choix" });
     corps.append(h("div", { class: "verset" }, h("p", { class: "muted small" }, "Quel mot manque ?"), q, h("p", { class: "ref" }, x.verset.ref)), choix);
     function pose() {
