@@ -572,8 +572,8 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .qui-em{font-size:2.2rem;line-height:1}
 @media (max-height:700px){.boite{gap:10px;padding:18px}.pave .btn{min-height:52px}}
 @media (max-height:520px){.pave{grid-template-columns:repeat(6,1fr)}}
-@media (orientation:portrait) and (max-height:600px){.boite .center[style*="font-size:3"]{font-size:2.2rem!important;line-height:1}.boite .points{padding:2px}.boite{gap:7px;padding:14px 16px}.pave{gap:7px}.pave .btn{min-height:44px;font-size:1.3rem}.ecran-code{min-height:42px;font-size:1.6rem}.boite h2{font-size:1.2rem}}
-@media (orientation:landscape) and (max-height:520px){.boite-d .etapes-liste{gap:4px}.boite-d .etapes-liste li{padding-top:5px;padding-bottom:5px;min-height:0}.boite-d>.btn{min-height:48px}}
+@media (orientation:portrait) and (max-height:600px){.boite .avatar{width:48px;height:48px;font-size:1.55rem}.boite .row.wrap{gap:8px;justify-content:center}.boite .center[style*="font-size:3"]{font-size:2.2rem!important;line-height:1}.boite .points{padding:2px}.boite{gap:7px;padding:14px 16px}.pave{gap:6px}.pave .btn{min-height:40px;font-size:1.25rem}.ecran-code{min-height:42px;font-size:1.6rem}.boite h2{font-size:1.2rem}}
+@media (orientation:landscape) and (max-height:520px){.boite-d>.row.wrap{gap:8px;justify-content:center}.boite-d .avatar{width:52px;height:52px;font-size:1.7rem}.boite-d .etapes-liste{gap:4px}.boite-d .etapes-liste li{padding-top:5px;padding-bottom:5px;min-height:0}.boite-d>.btn{min-height:48px}}
 @media (max-height:500px){
   .lecteur .haut{padding-top:calc(6px + var(--safe-t))} .lecteur .rond{width:52px;height:52px}
   .corps{gap:12px;padding:4px 16px} .scene{font-size:clamp(2.6rem,24vh,6rem)}
@@ -2444,7 +2444,7 @@ function ajouterEnfant(maj) {
   let avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
   const nom = h("input", { class: "champ", placeholder: "Prénom de l'enfant", maxlength: 16 });
   const avs = h("div", { class: "row wrap" }, AVATARS.map(a => h("button", { class: "avatar", style: a === avatar ? "outline:4px solid var(--violet)" : "", onclick: e => { avatar = a; avs.querySelectorAll(".avatar").forEach(b => b.style.outline = ""); e.currentTarget.style.outline = "4px solid var(--violet)"; } }, a)));
-  boite(h("h2", {}, "Nouvel enfant"), nom, avs, h("button", { class: "btn vert large", onclick: () => { nouveauProfil(nom.value.trim(), avatar); fermerBoite(); maj(); toast("Profil ajouté"); } }, "Ajouter"), h("button", { class: "btn blanc large", onclick: fermerBoite }, "Annuler"));
+  boite(...deuxCol([h("h2", {}, "Nouvel enfant"), nom, h("p", { class: "muted small" }, "Choisis un animal :")], [avs, h("button", { class: "btn vert large", onclick: () => { nouveauProfil(nom.value.trim(), avatar); fermerBoite(); maj(); toast("Profil ajouté"); } }, "Ajouter"), h("button", { class: "btn blanc large", onclick: fermerBoite }, "Annuler")]));
 }
 function carteReglages(maj) {
   const inter = (cle, nom, desc) => h("div", { class: "row" }, h("div", { style: "flex:1" }, h("p", { style: "font-weight:800" }, nom), h("p", { class: "muted small" }, desc)),

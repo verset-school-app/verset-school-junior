@@ -23,12 +23,16 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Réenregistrer les 27 passages corrigés (liste `A_REENREGISTRER` dans index.html, texte prêt dans `outils/a_reenregistrer.txt`, ordre dans `outils/a_reenregistrer_ordre.json`) puis vider la liste
 - [ ] Voix des nouvelles histoires : jericho, peche, marthe, babel, jacob, pentecote, prison, fournaise, temple, naaman, veuve, nehemie, josias, ethiopien, emmaus, toit, magdala (liste `SANS_VOIX` dans index.html ; d'ici là : voix de l'appareil)
 
+## Pour les vraies illustrations (janvier)
+- [ ] Joseph : l'émoji 🧥 ressemble à un manteau moderne ; à remplacer par une vraie tunique de plusieurs couleurs dans l'illustration (aucun émoji d'époque ne convient)
+
 ## Attend le propriétaire
 - [ ] Liens de paiement, `demo: false`, `modeCreateur: false`
 - [ ] Pages légales complétées (identité, SIRET, médiateur)
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (fenêtres, suite) : « Nouvel enfant » sur deux colonnes en paysage (prénom à gauche, animaux et boutons à droite), consigne « Choisis un animal » ajoutée, avatars plus petits sur petit téléphone : le bouton « Annuler » n'est plus caché ; revue visuelle du puzzle image, du coloriage et du labyrinthe (rien d'autre à corriger)
 - Qualité (jeux) : « Vrai ou faux » — message clair selon les 4 cas (« Oui, c'est vrai ! », « Eh si, c'était vrai ! », « Bravo, c'était faux ! La bonne réponse : … », « Non, c'était faux… »), dans une bulle verte ou orange, et le bon bouton entouré de jaune ; orchestre de David — le banjo 🪕 (anachronique) remplacé par une harpe en bois dessinée ; barque de Pierre ⛵ au lieu d'un canoë 🛶 (Qui suis-je, Qui va avec quoi, pêche miraculeuse)
 - Qualité (fenêtres) : contrôle automatique des 9 fenêtres de l'appli sur 5 écrans ; en paysage, code parent, question pour les grands, choix du code, « Quelle histoire ce soir ? » et étapes d'une histoire passent sur deux colonnes (titre à gauche, boutons à droite : plus rien de caché en bas) ; sur petit téléphone, clavier du code plus compact ; fiche parents : le bouton « Fermer » reste toujours visible pendant qu'on lit ; versets affichés avec l'espace fine française devant ! ? ; : (texte Segond inchangé, 8 versets concernés)
 - Qualité (fin de partie) : bouton « 🐣🦁 Changer de niveau » (ou « 🦁 Plus difficile ? » après 3 étoiles) à la fin des 7 jeux à niveaux, qui rouvre directement le choix du niveau ; en paysage, la fenêtre « Super ! » cachait ses boutons sous la colombe (il fallait faire défiler) → colombe, titre et étoiles à gauche, boutons à droite, tout visible d'un coup
