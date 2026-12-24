@@ -348,8 +348,25 @@ a{color:var(--violet-d)}
 .barre span{font-size:.7rem;font-weight:800;color:var(--muted)}
 .relie{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:640px}
 .relie-col{display:flex;flex-direction:column;gap:10px}
-.relie-n{min-height:58px;font-size:1.1rem}
-.relie-o{min-height:58px;font-size:2rem;padding:6px}
+.relie-n{min-height:clamp(58px,9svh,84px);font-size:1.15rem}
+.relie-o{min-height:clamp(58px,9svh,84px);font-size:clamp(2rem,6svh,2.8rem);padding:6px}
+.texte .em-arche svg{height:1.2em;width:auto;vertical-align:-.25em}
+.qui-em.em-arche svg{height:1em;width:auto;vertical-align:-.12em}
+@media (max-height:640px){
+  .relie-col{gap:6px}
+  .relie-n,.relie-o{min-height:44px;padding-top:4px;padding-bottom:4px}
+  .relie-o{font-size:1.7rem}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .relie-col{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .relie-n,.relie-o{min-height:44px}
+  .relie-o{font-size:1.6rem}
+}
+@media (orientation:portrait) and (max-height:600px){
+  .consigne-relie{padding:8px 12px;font-size:.95rem}
+  .relie-col{gap:5px}
+  .relie-n,.relie-o{min-height:42px}
+}
 .relie .choisi{outline:4px solid var(--violet);transform:scale(1.03)}
 .relie .ok{background:#DCFCE7;box-shadow:0 6px 0 var(--vert);opacity:.9}
 .filtre{margin:4px 0 14px;flex-wrap:wrap}
@@ -1595,7 +1612,7 @@ function ouvrirFiche(x) {
 /* ============ Jeux ============ */
 const JEUX = [
   { id: "memory", nom: "Memory", em: "🃏", s: "Retrouve les paires", c: ["#7B5CFF", "#B49CFF"], f: jeuMemory },
-  { id: "arche", nom: "L'arche de Noé", em: "🚢", s: "Les animaux deux par deux", c: ["#2FA8F5", "#8FD3FE"], f: jeuArche },
+  { id: "arche", nom: "L'arche de Noé", em: "🦒", s: "Les animaux deux par deux", c: ["#2FA8F5", "#8FD3FE"], f: jeuArche },
   { id: "labyrinthe", nom: "La brebis perdue", em: "🐑", s: "Trouve le chemin du berger", c: ["#4FAE3A", "#9BDB7A"], f: jeuLabyrinthe },
   { id: "puzzle", nom: "Verset en désordre", em: "🧩", s: "Remets les mots dans l'ordre", c: ["#FF8A3D", "#FFC371"], f: jeuPuzzle },
   { id: "image", nom: "Puzzle image", em: "🖼️", s: "Reconstitue l'image", c: ["#FF6FA8", "#FFB3CF"], f: jeuImage, premium: true },
@@ -1755,7 +1772,7 @@ function jeuQui() {
           dire("Oui ! C'est " + perso.nom);
           apres(1300, () => { t++; t < tours.length ? tour() : finJeu("qui", Math.max(1, Math.round(pts / tours.length)), partie); });
         } else { sfx.faux(); b.classList.add("faux", "secoue"); b.disabled = true; if (indice < 2) { indice++; montre(); } }
-      } }, h("span", { class: "qui-em", "aria-hidden": "true" }, x.emoji), " ", x.nom))),
+      } }, x.emoji === "🚢" ? h("span", { class: "qui-em em-arche", "aria-hidden": "true", html: ARCHE_SVG }) : h("span", { class: "qui-em", "aria-hidden": "true" }, x.emoji), " ", x.nom))),
       ...(premium() ? [] : [h("button", { class: "btn violet", onclick: verrouille }, "🔒 Plus de personnages")]));
       montre();
     }
@@ -1769,7 +1786,7 @@ const NOMS_ANIMAUX = { "🐘": "Les éléphants", "🦒": "Les girafes", "🦁":
 const ARCHE_SVG = `<svg viewBox="0 0 400 150" aria-hidden="true"><path d="M10 80 L390 80 L350 140 L50 140Z" fill="#9C5B2E" stroke="#5B3A1E" stroke-width="5" stroke-linejoin="round"/><path d="M40 100 H360 M55 120 H345" stroke="#7A4421" stroke-width="4"/><rect x="110" y="18" width="180" height="64" fill="#C98B4E" stroke="#5B3A1E" stroke-width="5"/><path d="M96 22 L200 -2 L304 22Z" fill="#E05A3A" stroke="#5B3A1E" stroke-width="5" stroke-linejoin="round"/><rect x="185" y="44" width="30" height="38" rx="4" fill="#5B3A1E"/></svg>`;
 function jeuArche() {
   const zone = h("div", { class: "corps", style: "justify-content:flex-start" });
-  coucheJeu("🚢 L'arche de Noé", ["#2FA8F5", "#9FE0FF"], zone);
+  coucheJeu("🦒 L'arche de Noé", ["#2FA8F5", "#9FE0FF"], zone);
   function partie(paires) {
     sfx.tap();
     const choisis = shuffle(Object.keys(NOMS_ANIMAUX)).slice(0, paires);
@@ -1814,7 +1831,7 @@ function jeuArche() {
     requestAnimationFrame(ajuste); addEventListener("resize", ajuste);
     dire("Aide Noé ! Touche deux animaux pareils pour les faire monter dans l'arche.");
   }
-  zone.append(h("div", { class: "texte center" }, "🚢 Combien d'animaux ?"),
+  zone.append(h("div", { class: "texte center" }, "🦒 Combien d'animaux ?"),
     h("div", { class: "choix" },
       h("button", { class: "btn blanc large", onclick: () => partie(4) }, "🐣 4 paires"),
       h("button", { class: "btn blanc large", onclick: () => premium() ? partie(6) : verrouille() }, "🦁 6 paires", premium() ? "" : " 🔒"),
@@ -1893,13 +1910,13 @@ function jeuRelie() {
       };
       droite.append(b);
     });
-    zone.append(h("div", { class: "texte center" }, h("p", {}, "Touche un personnage, puis l'objet de son histoire."), h("p", { class: "muted small" }, "Exemple : Noé va avec le bateau 🚢")),
+    zone.append(h("div", { class: "texte center consigne-relie" }, h("p", {}, "Touche un personnage, puis l'objet de son histoire."), h("p", { class: "muted small" }, "Exemple : Noé va avec ", h("span", { style: "white-space:nowrap" }, "l'arche ", h("span", { class: "em-arche", html: ARCHE_SVG })))),
       h("div", { class: "relie" }, gauche, droite));
     dire("Touche un personnage, puis l'objet de son histoire.");
   }
   choix();
 }
-const NOMS_OBJETS = { "🚢": "un bateau", "🪨": "une pierre", "🌊": "la mer", "🐋": "un grand poisson", "🦁": "un lion", "🌳": "un arbre", "👑": "une couronne", "🧥": "une tunique", "👶": "un bébé", "⭐": "une étoile", "👂": "une oreille", "🌾": "du blé", "🐦": "un oiseau", "🎺": "une trompette", "🛶": "une barque", "🍲": "une marmite", "🪜": "une échelle", "⛓️": "des chaînes", "👀": "des yeux", "📜": "un rouleau" };
+const NOMS_OBJETS = { "🚢": "l'arche", "🪨": "une pierre", "🌊": "la mer", "🐋": "un grand poisson", "🦁": "un lion", "🌳": "un arbre", "👑": "une couronne", "🧥": "une tunique", "👶": "un bébé", "⭐": "une étoile", "👂": "une oreille", "🌾": "du blé", "🐦": "un oiseau", "🎺": "une trompette", "🛶": "une barque", "🍲": "une marmite", "🪜": "une échelle", "⛓️": "des chaînes", "👀": "des yeux", "📜": "un rouleau" };
 
 /* L'orchestre de David : les instruments jouent une mélodie de plus en plus longue, l'enfant la répète. */
 const INSTRUMENTS = [
