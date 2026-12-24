@@ -698,7 +698,7 @@ window.HISTOIRES = [
     { scene: "🙌 💛 📜", anim: "fete", son: ["", "harpe"], texte: "Le roi a promis de suivre l'Éternel de tout son cœur, et tout le peuple a fait la même promesse. La Parole de Dieu avait été retrouvée !" }
   ],
   verset: { ref: "Psaume 119:105", texte: "Ta parole est une lampe à mes pieds, Et une lumière sur mon sentier." },
-  famille: "Le livre de Dieu avait été oublié, puis retrouvé. Où est ta Bible à la maison ? Quand pourrais-tu la lire avec papa ou maman ?",
+  famille: "Le livre de Dieu avait été oublié, puis retrouvé. Où est ta Bible à la maison ? Quand pourrais-tu la lire en famille ?",
   quiz: [
     { q: "Quel âge avait Josias quand il est devenu roi ?", choix: ["Huit ans", "Trente ans", "Deux ans"], bon: 0 },
     { q: "Qu'a-t-on trouvé dans le Temple ?", choix: ["Le livre de la loi", "Un trésor en or", "Une couronne"], bon: 0 },

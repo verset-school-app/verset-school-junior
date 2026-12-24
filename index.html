@@ -965,10 +965,10 @@ function nouveauCode(ok, etape = 1, premier = "") {
 
 /* Contenu verrouillé */
 function verrouille() {
-  sfx.tap(); dire("C'est une surprise ! Demande à papa ou maman.");
+  sfx.tap(); dire("C'est une surprise ! Demande à un adulte de ta famille.");
   boite(h("div", { class: "medaillon-cadeau", "aria-hidden": "true" }, "🎁"),
     h("h2", { class: "center" }, "C'est une surprise Premium !"),
-    h("p", { class: "center muted" }, "Demande à papa ou maman de débloquer toutes les histoires et tous les jeux."),
+    h("p", { class: "center muted" }, "Demande à un adulte de ta famille de débloquer toutes les histoires et tous les jeux."),
     h("button", { class: "btn violet large", onclick: () => { fermerBoite(); porteParents(() => ouvrirParents("abonnement")); } }, "Je suis un parent"),
     h("button", { class: "btn blanc large", onclick: fermerBoite }, "Plus tard"));
 }
@@ -1061,7 +1061,7 @@ function choisirSoir() {
 function ecranPrieres() {
   const zone = h("div", { class: "corps", style: "justify-content:flex-start" });
   coucheJeu("🙏 Mes petites prières", ["#0EA5E9", "#BAE6FD"], zone);
-  zone.append(h("div", { class: "texte center" }, h("p", {}, "Touche une prière pour l'écouter, puis dis-la avec papa ou maman."), h("p", { class: "muted small" }, "Tu peux aussi parler à Dieu avec tes propres mots !")),
+  zone.append(h("div", { class: "texte center" }, h("p", {}, "Touche une prière pour l'écouter, puis dis-la avec ta famille."), h("p", { class: "muted small" }, "Tu peux aussi parler à Dieu avec tes propres mots !")),
     h("div", { class: "prieres" }, PRIERES.map(x => {
       const b = h("button", { class: "priere", style: `background:${grad(x.c)}`, "aria-expanded": "false" },
         h("span", { class: "em" }, x.em), h("span", { class: "col" }, h("span", { class: "t" }, x.titre), h("span", { class: "txt" }, x.texte)));
@@ -1269,9 +1269,9 @@ function pagePriere(hist, corps, bas, annonce, finir) {
   if (!F) return finir();
   corps.append(h("div", { class: "scene", "aria-hidden": "true" }, "🙏"),
     h("div", { class: "verset priere-h" }, h("p", { class: "muted small" }, "Prions ensemble"), h("q", {}, typo(F.priere)),
-      h("p", { class: "muted small" }, "Dis-la avec papa ou maman, ou parle à Dieu avec tes mots.")));
+      h("p", { class: "muted small" }, "Dis-la avec ta famille, ou parle à Dieu avec tes mots.")));
   annonce("Prions ensemble. " + F.priere);
-  bas.append(h("button", { class: "btn blanc", "aria-label": "Écouter la prière", onclick: () => { sfx.tap(); dire(F.priere, null, true); } }, "🔊"),
+  bas.append(h("button", { class: "btn blanc", "aria-label": "Écouter la prière", onclick: () => { sfx.tap(); dire(F.priere, null, true); } }, "🔊 Écouter"),
     h("button", { class: "btn violet", onclick: () => {
       p.prie = p.prie || {};
       if (!p.prie[hist.id]) { p.prie[hist.id] = 1; gagne(1); toast("🙏 Amen ! +1 ⭐"); }
@@ -1364,7 +1364,7 @@ function ficheEtape(x) {
   if (f.lu && estDu(p, x.id)) actions.push(h("button", { class: "btn rose", onclick: () => { fermerBoite(); revoirVersets([x.id]); } }, "💖 Revoir le verset"));
   boite(h("div", { class: "center", style: "font-size:3.2rem" }, x.emoji), h("h2", { class: "center" }, x.titre), h("p", { class: "center muted small" }, x.ref),
     liste,
-    f.lu && !f.parle && x.famille ? h("div", { class: "famille petite" }, h("p", { class: "muted small" }, "💬 À demander à papa ou maman"), h("p", {}, typo(x.famille)), boutonParle(x, () => { fermerBoite(); ficheEtape(x); })) : null,
+    f.lu && !f.parle && x.famille ? h("div", { class: "famille petite" }, h("p", { class: "muted small" }, "💬 À demander en famille"), h("p", {}, typo(x.famille)), boutonParle(x, () => { fermerBoite(); ficheEtape(x); })) : null,
     ...actions,
     h("button", { class: "btn blanc", onclick: fermerBoite }, "Fermer"));
   dire(x.titre, null);

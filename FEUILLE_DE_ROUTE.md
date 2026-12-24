@@ -29,6 +29,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (ton) : « papa ou maman » remplacé par « ta famille » / « un adulte de ta famille » (6 textes), pour les enfants qui vivent avec un seul parent, des grands-parents ou en famille d'accueil ; bouton « 🔊 Écouter » nommé sur la page de prière ; rendu du chemin vérifié sur tablette
 - Qualité (quiz) : 13 questions où la bonne réponse se repérait à sa longueur rééquilibrées (mauvaises réponses allongées, ton amusant gardé) ; relecture typographique des 951 textes (histoires, quiz, fiches) : aucune faute d'espace, de guillemet ni de majuscule
 - Qualité (chemin) : fête (confettis + message) dès qu'une histoire atteint ses 5 étapes, quelle que soit la dernière étape faite (verset revu, « On en a parlé ») ; annonce « Chapitre terminé » sur le bilan et à la révision ; vérifié hors connexion : chemin, 42 fiches, jeux
 - Qualité (illustrations) : derniers objets modernes remplacés dans les histoires : pneu 🛞 → cheval 🐎 (Éthiopien, Naaman), casques de chantier 👷 → 🧑, smoking 🤵 → 🧔, mégaphone 📣 → 🗣️, plage à parasol 🏖️ → 🏝️, pansement 🩹 → âne 🫏 et mains qui soignent 🤲 (Samaritain), cadenas 🔒 → porte 🚪, carton 📦 → ✨ (arche de l'alliance), enveloppe 📩 → rouleau 📜, loupe 🔍 → 👀, ville moderne 🌇 → 🌄, grimpeur équipé 🧗 → échelle 🪜
