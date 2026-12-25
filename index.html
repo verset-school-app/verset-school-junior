@@ -107,7 +107,8 @@ h2{font-size:1.3rem;font-weight:900}
 
 /* Verset */
 .verset{background:#fff;color:var(--fg);border-radius:var(--r);padding:24px;max-width:720px;box-shadow:0 8px 0 rgba(0,0,0,.15)}
-.verset q{display:block;font-family:var(--serif);font-size:clamp(1.3rem,5vw,1.8rem);line-height:1.4;font-weight:600;quotes:"« " " »"}
+.verset q{display:block;font-family:var(--serif);font-size:clamp(1.3rem,5vw,1.8rem);line-height:1.4;font-weight:600;quotes:"«\00a0" "\00a0»";text-wrap:balance}
+q{quotes:"«\00a0" "\00a0»"}
 .verset .ref{margin-top:10px;color:var(--violet);font-weight:900}
 
 /* Quiz */
@@ -469,7 +470,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .tuile.verrou{filter:saturate(.5) brightness(.94)}
 .tuile.verrou .badge{background:linear-gradient(#FFE58A,#F5B800)}
 /* Le verset : un parchemin */
-.verset{background:linear-gradient(#FFFDF5,#FFF1D0);border:3px solid #F2CF7A;box-shadow:0 8px 0 rgba(0,0,0,.12),0 0 0 8px rgba(255,255,255,.18)}
+.verset{background:linear-gradient(#FFFDF5,#FFF1D0);border:3px solid #F2CF7A;box-shadow:0 8px 0 rgba(0,0,0,.12),0 0 40px rgba(255,214,102,.5)}
 .verset q{font-family:var(--serif)}
 .verset .ref{display:inline-block;background:#6440E8;color:#fff;border-radius:999px;padding:4px 14px}
 @media (max-height:500px){.corps:has(.verset){gap:10px}.corps:has(.verset) .scene{font-size:3.4rem}.verset{padding:12px 18px;box-shadow:0 5px 0 rgba(0,0,0,.12)}.verset .ref{margin-top:6px;padding:2px 12px}.verset q{font-size:clamp(1.05rem,3.6vh + .4rem,1.4rem);line-height:1.3}}
@@ -696,6 +697,8 @@ const $ = (s, r = document) => r.querySelector(s);
 function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
+    // Les attributs aria-* attendent le texte "true"/"false" : un booléen n'y est jamais ignoré ni vidé.
+    if (k.startsWith("aria-") && typeof v === "boolean") { el.setAttribute(k, String(v)); continue; }
     if (v == null || v === false) continue;
     if (k.startsWith("on")) el[k] = v; else if (k === "html") el.innerHTML = v; else el.setAttribute(k, v === true ? "" : v);
   }
@@ -1576,7 +1579,7 @@ function ecranVersets() {
       const jours = Math.round((new Date(c.d + "T12:00") - new Date(today() + "T12:00")) / 864e5);
       return h("button", { class: "ligne-coeur", "aria-label": `${x.titre}, ${x.verset.ref}, ${c.n} cœurs sur 5`, onclick: () => revoirVersets([x.id], !du) },
         h("span", { class: "em", "aria-hidden": "true" }, x.emoji),
-        h("span", { class: "col" }, h("span", { class: "v" }, "« " + vt(x.verset.texte) + " »"), h("span", { class: "r" }, x.verset.ref),
+        h("span", { class: "col" }, h("span", { class: "v" }, "«\u00A0" + vt(x.verset.texte) + "\u00A0»"), h("span", { class: "r" }, x.verset.ref),
           h("span", { class: "row" }, cinqCoeurs(c.n), h("small", { class: du ? "du" : "" }, c.n >= 5 && !du ? "✨ Gravé" : du ? "À revoir" : jours === 1 ? "Demain" : `Dans ${jours} jours`))));
     })));
   dire(dus.length ? "Les versets de mon cœur. " + pluriel(dus.length, "verset t'attend", "versets t'attendent") + " aujourd'hui." : "Bravo, tous tes versets sont revus pour aujourd'hui !", null);
@@ -1677,7 +1680,7 @@ function ouvrirFiche(x) {
   boite(h("div", { class: "fiche" },
     h("div", { class: "fiche-tete", style: `background:${grad(x.ciel)}` }, h("span", { class: "em", "aria-hidden": "true" }, x.emoji), h("div", {}, h("h2", {}, x.titre), h("p", { class: "small" }, x.ref))),
     F.message ? bloc("💡 Le message", h("p", {}, typo(F.message))) : null,
-    bloc("📜 Le verset à retenir", h("p", { style: "font-family:var(--serif);font-weight:600" }, "« " + vt(x.verset.texte) + " »"), h("p", { class: "small", style: "color:var(--violet-d);font-weight:800" }, x.verset.ref)),
+    bloc("📜 Le verset à retenir", h("p", { style: "font-family:var(--serif);font-weight:600" }, "«\u00A0" + vt(x.verset.texte) + "\u00A0»"), h("p", { class: "small", style: "color:var(--violet-d);font-weight:800" }, x.verset.ref)),
     x.famille ? bloc("💬 La question à poser", h("p", {}, typo(x.famille))) : null,
     F.priere ? bloc("🙏 La prière à dire ensemble", h("p", {}, h("i", {}, typo(F.priere)))) : null,
     F.activite ? bloc("🏡 Une activité sans écran", h("p", {}, typo(F.activite))) : null,
@@ -2094,7 +2097,7 @@ function jeuVraiFaux() {
       };
       const msg = h("p", { class: "small", style: "min-height:1.5em;font-weight:900" });
       zone.innerHTML = "";
-      zone.append(h("div", { class: "texte center" }, h("p", { class: "muted small" }, `${x.emoji} ${x.titre} · ${t + 1} / ${qs.length}`), h("p", {}, typo(q.q)), h("p", { style: "margin-top:10px;color:var(--violet-d);font-size:1.4em" }, typo(/^«/.test(propose) ? propose : "« " + propose + " »")), msg),
+      zone.append(h("div", { class: "texte center" }, h("p", { class: "muted small" }, `${x.emoji} ${x.titre} · ${t + 1} / ${qs.length}`), h("p", {}, typo(q.q)), h("p", { style: "margin-top:10px;color:var(--violet-d);font-size:1.4em" }, typo(/^«/.test(propose) ? propose : "«\u00A0" + propose + "\u00A0»")), msg),
         h("div", { class: "vf" }, h("button", { class: "btn vert", "data-v": "true", onclick: () => reponse(true) }, "👍 Vrai"), h("button", { class: "btn", "data-v": "false", style: "background:var(--rouge);box-shadow:0 6px 0 #B83232", onclick: () => reponse(false) }, "👎 Faux")));
       dire(q.q + " Réponse : " + propose + ". Vrai ou faux ?");
     }
@@ -2296,7 +2299,7 @@ function vueTresors() {
         versetsDus(p).length ? h("button", { class: "btn rose", onclick: ecranVersets }, `💖 Revoir mes versets (${versetsDus(p).length})`) : null,
         ...appris.map(x => h("button", { class: "row", style: "text-align:left;padding:8px 0;border-bottom:2px dashed var(--line)", "aria-label": x.titre + ", " + x.verset.ref + ", " + ((coeurs(p)[x.id] || {}).n || 0) + " cœurs sur 5. Écouter.", onclick: () => dire(x.verset.texte + " " + x.verset.ref.replace(":", ", verset "), null, true) },
           h("span", { style: "font-size:2rem", "aria-hidden": "true" }, (coeurs(p)[x.id] || {}).n >= 5 ? "✨" : p.versets[x.id] ? "🏅" : x.emoji),
-          h("span", { "aria-hidden": "true" }, h("span", { style: "font-family:var(--serif);font-weight:600" }, "« " + vt(x.verset.texte) + " »"), h("br"),
+          h("span", { "aria-hidden": "true" }, h("span", { style: "font-family:var(--serif);font-weight:600" }, "«\u00A0" + vt(x.verset.texte) + "\u00A0»"), h("br"),
             h("span", { class: "muted small" }, x.verset.ref, " 🔊 "), cinqCoeurs((coeurs(p)[x.id] || {}).n || 0))))]
         : h("p", { class: "muted" }, "Lis ta première histoire pour découvrir ton premier verset !"))
   ];
