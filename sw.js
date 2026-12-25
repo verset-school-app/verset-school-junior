@@ -1,10 +1,10 @@
 // Verset School Junior : fonctionne hors connexion (en voiture, en avion…) et se met à jour dès qu'internet revient.
 // Les voix du conteur (audio/) sont gardées dans un cache à part, au fur et à mesure qu'elles sont écoutées
 // (ou toutes d'un coup depuis l'espace parents). Ce cache n'est pas effacé à chaque nouvelle version.
-const CACHE = "vs-junior-v56";
+const CACHE = "vs-junior-v57";
 // À la mise en ligne des voix réenregistrées (A_REENREGISTRER), passer à "vs-junior-audio-2" pour remplacer les anciennes.
 const AUDIO = "vs-junior-audio-1";
-const FILES = ["./", "./index.html", "./config.js", "./histoires.js", "./fiches.js", "./app.js", "./manifest.json", "./logo.svg", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./confidentialite.html", "./conditions.html", "./fonts/nunito-latin.woff2", "./fonts/literata-latin.woff2"];
+const FILES = ["./", "./index.html", "./config.js", "./histoires.js", "./fiches.js", "./app.js", "./manifest.json", "./logo.svg", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./confidentialite.html", "./conditions.html", "./mentions-legales.html", "./credits.html", "./fonts/nunito-latin.woff2", "./fonts/literata-latin.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("vs-junior") && x !== CACHE && x !== AUDIO).map(x => caches.delete(x)))).then(() => self.clients.claim()));

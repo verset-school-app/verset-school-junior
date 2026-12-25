@@ -18,11 +18,11 @@ Un tour par heure, validé et mis en ligne en autonomie. Axes : amélioration co
 - [ ] En-têtes impossibles sur GitHub Pages (HSTS, X-Frame-Options) : documenter, et anti-intégration en cadre par script
 
 ## À faire – juridique (projets à faire valider par un professionnel du droit avant la vente)
-- [ ] Mentions légales (LCEN art. 6) : page dédiée ; champs à compléter par le propriétaire (nom ou raison sociale, statut, SIRET, adresse, directeur de publication)
+- [x] Mentions légales (LCEN, loi n° 2004-575 du 21 juin 2004) : page mentions-legales.html, champs [À COMPLÉTER] — tour 46
 - [ ] CGV : identité du vendeur, prix TTC, durée, renouvellement (aucun renouvellement automatique tant que le paiement n'est pas branché), rétractation pour contenu numérique (art. L221-28 13° : accord exprès + renoncement), garanties légales de conformité (L224-25-12 et s. pour les contenus numériques), médiateur de la consommation (obligatoire, L612-1), plateforme RLL
 - [ ] CGU : usage familial, pas d'usage commercial, propriété intellectuelle, responsabilité, contenu biblique (Segond 1910, domaine public), suspension, droit applicable
 - [ ] Confidentialité (RGPD) : enfants (art. 8 RGPD, âge 15 ans en France), aucune collecte, données sur l'appareil, sous-traitants (hébergeur GitHub, prestataire de paiement), droits, contact, CNIL
-- [ ] Propriété intellectuelle : page « Crédits et licences » (police Nunito et Literata OFL, voix ElevenLabs offre commerciale, émojis du système, texte Segond 1910 domaine public) ; mention de droit d'auteur © Witness Factory
+- [x] Propriété intellectuelle : page credits.html (Nunito et Literata OFL, voix ElevenLabs offre commerciale, émojis du système, Segond 1910 domaine public) + paragraphe droit d'auteur dans les mentions légales — tour 46
 - [ ] Case à cocher d'acceptation des CGV + renoncement à la rétractation au moment de l'achat (prévu dans l'écran d'achat, inactif tant que le paiement n'est pas branché)
 - [ ] Note au propriétaire : dépôt de la marque « Verset School » (INPI), assurance responsabilité civile professionnelle, statut juridique — décisions et frais pour lui
 - [ ] Accessibilité : déclaration simple (niveau visé, contact)
@@ -52,11 +52,13 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Joseph : l'émoji 🧥 ressemble à un manteau moderne ; à remplacer par une vraie tunique de plusieurs couleurs dans l'illustration (aucun émoji d'époque ne convient)
 
 ## Attend le propriétaire
+- Mentions légales (mentions-legales.html) et CGV (conditions.html) : nom ou raison sociale, forme juridique, adresse, SIREN/SIRET, TVA éventuelle, capital et RCS si société, téléphone, directeur de la publication ; prestataire de paiement (confidentialite.html) ; médiateur de la consommation (conditions.html)
 - [ ] Liens de paiement, `demo: false`, `modeCreateur: false`
 - [ ] Pages légales complétées (identité, SIRET, médiateur)
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Juridique (tour 46) : nouvelle page Mentions légales (éditeur, directeur de la publication, hébergeur, propriété intellectuelle, signalement) ; nouvelle page Crédits et licences ; confidentialité mise à jour (voix du conteur enregistrée, rien n'est envoyé) ; liens Mentions légales et Crédits dans l'espace parents et en bas de chaque page légale ; pages gardées hors connexion
 - Sécurité (tour 45) : code déplacé de index.html vers app.js ; CSP stricte (scripts du site seulement, aucun cadre, aucune connexion extérieure, aucun formulaire) sur l'appli et les pages légales ; no-referrer ; mémoire hors connexion : seules les réponses 200 du site sont gardées, sons seulement si ce sont des sons, adresses gardées sans paramètre (un lien d'activation ne reste pas en mémoire) ; couleurs du coloriage filtrées (seuls les codes #RRGGBB entrent dans le dessin) ; prénom et animal vérifiés au chargement ; champ d'activation limité à 2000 caractères. Test c2/csp45.js : 0 violation CSP, injection neutralisée, hors connexion OK
 - Qualité (finition) : carte du verset en fin d'histoire avec un halo doré diffus au lieu d'un double cadre translucide ; guillemets français liés au mot par une espace insécable (plus de « » » seul sur sa ligne) et lignes des versets équilibrées ; la fonction qui crée les éléments écrit désormais toujours true/false pour les attributs aria (le bug du coloriage ne peut plus revenir) ; contrôle des zones à toucher sur 18 écrans : toutes ≥ 44 px
 - Qualité (versets + coloriage) : police de livre Literata (licence OFL, 39 Ko, embarquée et gardée hors connexion) pour tous les versets, à la place de Georgia/Times qui changeait selon le téléphone ; coloriage — bug corrigé (la couleur de départ n'était pas mise en évidence avant le premier toucher, idem pour l'animal choisi côté lecteur d'écran), couleur choisie entourée et soulevée, palette en 2 rangées de 6, dessin à gauche et outils à droite en paysage, grand dessin sur tablette, bouton « J'ai fini ! » plus jamais écrasé
