@@ -19,6 +19,7 @@
 --bg:#FFF7EC;--card:#FFFFFF;--soft:#FFEBD2;--fg:#2B2147;--muted:#6E6688;--line:#F1DFC7;
 --orange:#FF8A3D;--orange-d:#D9661B;--violet:#7B5CFF;--violet-d:#5A3BE0;--vert:#22B573;--vert-d:#168A55;
 --rouge:#F0504F;--jaune:#FFC93C;--bleu:#2FA8F5;--rose:#FF6FA8;
+--serif:"Literata",Georgia,"Times New Roman",serif;
 --font:"Nunito",ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Varela Round",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 --r:24px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none}
@@ -106,7 +107,7 @@ h2{font-size:1.3rem;font-weight:900}
 
 /* Verset */
 .verset{background:#fff;color:var(--fg);border-radius:var(--r);padding:24px;max-width:720px;box-shadow:0 8px 0 rgba(0,0,0,.15)}
-.verset q{display:block;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.3rem,5vw,1.8rem);line-height:1.4;font-weight:600;quotes:"« " " »"}
+.verset q{display:block;font-family:var(--serif);font-size:clamp(1.3rem,5vw,1.8rem);line-height:1.4;font-weight:600;quotes:"« " " »"}
 .verset .ref{margin-top:10px;color:var(--violet);font-weight:900}
 
 /* Quiz */
@@ -129,7 +130,7 @@ h2{font-size:1.3rem;font-weight:900}
 .carteM.ouverte>span,.carteM.trouvee>span{transform:rotateY(180deg)}
 .carteM.trouvee{opacity:.65}
 
-.puzzle-zone{min-height:120px;width:100%;max-width:720px;background:#fff;border-radius:var(--r);padding:16px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;box-shadow:0 6px 0 var(--line);font-family:Georgia,serif;font-size:1.3rem;font-weight:600}
+.puzzle-zone{min-height:120px;width:100%;max-width:720px;background:#fff;border-radius:var(--r);padding:16px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;box-shadow:0 6px 0 var(--line);font-family:var(--serif);font-size:1.3rem;font-weight:600}
 .mots{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:720px}
 .puzzle-tete{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
 .puzzle-ecoute{min-height:0;padding:10px 16px;font-size:1rem;box-shadow:0 4px 0 var(--line)}
@@ -145,15 +146,20 @@ h2{font-size:1.3rem;font-weight:900}
 }
 .mot{background:var(--jaune);color:var(--fg);border-radius:16px;padding:12px 16px;font-size:1.15rem;font-weight:900;box-shadow:0 5px 0 #D9A21E}
 .mot:active{transform:translateY(4px);box-shadow:0 1px 0 #D9A21E}
-.mot.place{background:var(--soft);box-shadow:none;font-family:Georgia,serif;font-weight:600;padding:6px 10px}
+.mot.place{background:var(--soft);box-shadow:none;font-family:var(--serif);font-weight:600;padding:6px 10px}
 
 /* Coloriage */
 .color-svg{width:100%;max-width:560px;aspect-ratio:1;background:#fff;border-radius:var(--r);box-shadow:0 6px 0 var(--line);touch-action:manipulation}
 .color-mini .z{stroke:#2B2147;stroke-width:7;stroke-linejoin:round}
 .color-svg .z{stroke:#2B2147;stroke-width:3;stroke-linejoin:round;cursor:pointer;transition:fill .15s}
-.palette{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:600px}
-.pot{width:52px;height:52px;border-radius:50%;box-shadow:0 4px 0 rgba(0,0,0,.18);border:4px solid #fff}
-.pot[aria-pressed="true"]{transform:scale(1.18);border-color:var(--fg)}
+.palette{display:grid;grid-template-columns:repeat(6,minmax(0,52px));gap:12px 10px;justify-content:center;width:100%;max-width:600px;padding:6px 0}
+.pot{width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 4px 0 rgba(0,0,0,.18);border:4px solid #fff;transition:transform .15s,box-shadow .15s}
+.pot[aria-pressed="true"]{transform:scale(1.15) translateY(-3px);box-shadow:0 0 0 3px var(--fg),0 7px 0 rgba(0,0,0,.18)}
+.col-jeu{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+.col-outils{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+.col-outils .row{flex-wrap:nowrap}.col-outils .btn{white-space:nowrap}
+@media (orientation:landscape) and (min-width:600px){.col-jeu{flex-direction:row;justify-content:center;gap:28px}.col-jeu>div:first-child{width:auto!important;flex:none}.col-jeu .color-svg{width:min(560px,calc(100vh - 120px));max-width:none}.col-outils{width:auto}}
+@media (orientation:landscape) and (max-height:520px){.palette{grid-template-columns:repeat(4,44px);width:auto;gap:10px}.col-outils{gap:12px}}
 
 /* Trésors */
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
@@ -255,6 +261,7 @@ a{color:var(--violet-d)}
 @keyframes hop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-40px) scale(1.2,.9) rotate(-10deg)}70%{transform:translateY(0) scale(.9,1.15)}100%{transform:none}}
 
 @font-face{font-family:"Nunito";src:url(fonts/nunito-latin.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Literata";src:url(fonts/literata-latin.woff2) format("woff2");font-weight:500 700;font-display:swap}
 /* ===== Ouverture animée : le livre magique ===== */
 .intro{position:fixed;inset:0;z-index:90;overflow:hidden;background:#1B1546;transition:opacity .6s;touch-action:manipulation;user-select:none;-webkit-user-select:none;--S:min(92vw,54vh,460px)}
 .intro.sort{opacity:0}
@@ -463,7 +470,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .tuile.verrou .badge{background:linear-gradient(#FFE58A,#F5B800)}
 /* Le verset : un parchemin */
 .verset{background:linear-gradient(#FFFDF5,#FFF1D0);border:3px solid #F2CF7A;box-shadow:0 8px 0 rgba(0,0,0,.12),0 0 0 8px rgba(255,255,255,.18)}
-.verset q{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif}
+.verset q{font-family:var(--serif)}
 .verset .ref{display:inline-block;background:#6440E8;color:#fff;border-radius:999px;padding:4px 14px}
 @media (max-height:500px){.corps:has(.verset){gap:10px}.corps:has(.verset) .scene{font-size:3.4rem}.verset{padding:12px 18px;box-shadow:0 5px 0 rgba(0,0,0,.12)}.verset .ref{margin-top:6px;padding:2px 12px}.verset q{font-size:clamp(1.05rem,3.6vh + .4rem,1.4rem);line-height:1.3}}
 /* Accueil : filtres sur une ligne, bouton hasard discret */
@@ -648,7 +655,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .ligne-coeur{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;color:var(--fg);border-radius:20px;padding:12px 14px;box-shadow:0 5px 0 rgba(0,0,0,.12)}
 .ligne-coeur .em{font-size:2rem}
 .ligne-coeur .col{display:flex;flex-direction:column;gap:3px;flex:1}
-.ligne-coeur .v{font-family:Georgia,serif;font-weight:600;line-height:1.3}
+.ligne-coeur .v{font-family:var(--serif);font-weight:600;line-height:1.3}
 .ligne-coeur .r{color:var(--violet-d);font-weight:900;font-size:.85rem}
 .ligne-coeur .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .ligne-coeur small{font-weight:800;color:#6B7280}.ligne-coeur small.du{color:#BE185D}
@@ -963,7 +970,7 @@ addEventListener("popstate", e => {
 function ecranBienvenue() {
   let avatar = AVATARS[0];
   const nom = h("input", { class: "champ", placeholder: "Ton prénom", maxlength: 16, autocomplete: "off", style: "font-size:1.3rem;text-align:center" });
-  const avs = h("div", { class: "row wrap", style: "justify-content:center" }, AVATARS.map((a, k) => h("button", { class: "avatar", "aria-label": NOMS_AVATARS[k], "aria-pressed": a === avatar, style: a === avatar ? "outline:4px solid var(--violet)" : "", onclick: e => { avatar = a; sfx.tap(); avs.querySelectorAll(".avatar").forEach(b => { b.style.outline = ""; b.setAttribute("aria-pressed", "false"); }); e.currentTarget.style.outline = "4px solid var(--violet)"; e.currentTarget.setAttribute("aria-pressed", "true"); } }, a)));
+  const avs = h("div", { class: "row wrap", style: "justify-content:center" }, AVATARS.map((a, k) => h("button", { class: "avatar", "aria-label": NOMS_AVATARS[k], "aria-pressed": String(a === avatar), style: a === avatar ? "outline:4px solid var(--violet)" : "", onclick: e => { avatar = a; sfx.tap(); avs.querySelectorAll(".avatar").forEach(b => { b.style.outline = ""; b.setAttribute("aria-pressed", "false"); }); e.currentTarget.style.outline = "4px solid var(--violet)"; e.currentTarget.setAttribute("aria-pressed", "true"); } }, a)));
   return h("main", { class: "page full", style: "align-items:center;justify-content:center;text-align:center;max-width:560px" },
     h("div", { html: MASCOTTE, class: "saute" }),
     h("h1", {}, "Bienvenue dans Verset School Junior !"),
@@ -1670,7 +1677,7 @@ function ouvrirFiche(x) {
   boite(h("div", { class: "fiche" },
     h("div", { class: "fiche-tete", style: `background:${grad(x.ciel)}` }, h("span", { class: "em", "aria-hidden": "true" }, x.emoji), h("div", {}, h("h2", {}, x.titre), h("p", { class: "small" }, x.ref))),
     F.message ? bloc("💡 Le message", h("p", {}, typo(F.message))) : null,
-    bloc("📜 Le verset à retenir", h("p", { style: "font-family:Georgia,serif;font-weight:600" }, "« " + vt(x.verset.texte) + " »"), h("p", { class: "small", style: "color:var(--violet-d);font-weight:800" }, x.verset.ref)),
+    bloc("📜 Le verset à retenir", h("p", { style: "font-family:var(--serif);font-weight:600" }, "« " + vt(x.verset.texte) + " »"), h("p", { class: "small", style: "color:var(--violet-d);font-weight:800" }, x.verset.ref)),
     x.famille ? bloc("💬 La question à poser", h("p", {}, typo(x.famille))) : null,
     F.priere ? bloc("🙏 La prière à dire ensemble", h("p", {}, h("i", {}, typo(F.priere)))) : null,
     F.activite ? bloc("🏡 Une activité sans écran", h("p", {}, typo(F.activite))) : null,
@@ -2263,11 +2270,11 @@ function jeuColoriage() {
       if (z.getAttribute("fill") === "none") return;
       z.addEventListener("click", () => { z.setAttribute("fill", pot); enreg[+z.dataset.k] = pot; p.coloriages[d.id] = enreg; save(); bip([500 + Math.random() * 300], "sine", .05, .08); });
     });
-    const pal = h("div", { class: "palette" }, COULEURS.map(c => h("button", { class: "pot", style: `background:${c}`, "aria-label": NOMS_COULEURS[COULEURS.indexOf(c)], "aria-pressed": c === pot, onclick: e => { pot = c; sfx.tap(); pal.querySelectorAll(".pot").forEach(b => b.setAttribute("aria-pressed", "false")); e.currentTarget.setAttribute("aria-pressed", "true"); } })));
+    const pal = h("div", { class: "palette" }, COULEURS.map(c => h("button", { class: "pot", style: `background:${c}`, "aria-label": NOMS_COULEURS[COULEURS.indexOf(c)], "aria-pressed": String(c === pot), onclick: e => { pot = c; sfx.tap(); pal.querySelectorAll(".pot").forEach(b => b.setAttribute("aria-pressed", "false")); e.currentTarget.setAttribute("aria-pressed", "true"); } })));
     zone.innerHTML = "";
-    zone.append(box, pal, h("div", { class: "row" },
+    zone.append(h("div", { class: "col-jeu" }, box, h("div", { class: "col-outils" }, pal, h("div", { class: "row" },
       h("button", { class: "btn blanc", onclick: choix }, chev("g", 22), "Dessins"),
-      h("button", { class: "btn vert", onclick: () => { if (!Object.keys(enreg).length) { toast("Colorie un peu le dessin d'abord 🖍️"); dire("Colorie un peu le dessin d'abord !"); return; } if (!p.jeux["col_" + d.id]) { p.jeux["col_" + d.id] = 1; gagne(2); toast("Magnifique ! +2 ⭐"); confettis(); sfx.bravo(); } else { toast("Magnifique ! 🎨"); sfx.bon(); } } }, "J'ai fini ! ✅")));
+      h("button", { class: "btn vert", onclick: () => { if (!Object.keys(enreg).length) { toast("Colorie un peu le dessin d'abord 🖍️"); dire("Colorie un peu le dessin d'abord !"); return; } if (!p.jeux["col_" + d.id]) { p.jeux["col_" + d.id] = 1; gagne(2); toast("Magnifique ! +2 ⭐"); confettis(); sfx.bravo(); } else { toast("Magnifique ! 🎨"); sfx.bon(); } } }, "J'ai fini ! ✅")))));
   }
   choix();
 }
@@ -2289,7 +2296,7 @@ function vueTresors() {
         versetsDus(p).length ? h("button", { class: "btn rose", onclick: ecranVersets }, `💖 Revoir mes versets (${versetsDus(p).length})`) : null,
         ...appris.map(x => h("button", { class: "row", style: "text-align:left;padding:8px 0;border-bottom:2px dashed var(--line)", "aria-label": x.titre + ", " + x.verset.ref + ", " + ((coeurs(p)[x.id] || {}).n || 0) + " cœurs sur 5. Écouter.", onclick: () => dire(x.verset.texte + " " + x.verset.ref.replace(":", ", verset "), null, true) },
           h("span", { style: "font-size:2rem", "aria-hidden": "true" }, (coeurs(p)[x.id] || {}).n >= 5 ? "✨" : p.versets[x.id] ? "🏅" : x.emoji),
-          h("span", { "aria-hidden": "true" }, h("span", { style: "font-family:Georgia,serif;font-weight:600" }, "« " + vt(x.verset.texte) + " »"), h("br"),
+          h("span", { "aria-hidden": "true" }, h("span", { style: "font-family:var(--serif);font-weight:600" }, "« " + vt(x.verset.texte) + " »"), h("br"),
             h("span", { class: "muted small" }, x.verset.ref, " 🔊 "), cinqCoeurs((coeurs(p)[x.id] || {}).n || 0))))]
         : h("p", { class: "muted" }, "Lis ta première histoire pour découvrir ton premier verset !"))
   ];
