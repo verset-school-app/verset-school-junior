@@ -40,7 +40,8 @@ Pas de publicité, pas de compte, pas de traceur : c'est un argument de vente fo
 
 ## Fichiers
 
-- `index.html` : l'application.
+- `index.html` : la page de l'application (écrans et styles) et sa politique de sécurité (CSP).
+- `app.js` : le code de l'application. Il est dans un fichier à part pour que la politique de sécurité n'autorise que les scripts du site.
 - `histoires.js` : tout le contenu. Pour ajouter une histoire, copiez un bloc et changez-le. `gratuit: true` la rend gratuite.
 - `config.js` : **le seul fichier à modifier pour vendre** (prix, liens de paiement, clé publique, mode démo, mode créateur).
 - `logo.svg` : le logo (les icônes PNG en sont tirées).
@@ -97,7 +98,7 @@ Chaque lien est signé : personne ne peut en fabriquer un faux. Un lien doit êt
 Cette version vend en direct (vous gardez ~97 % du prix, contre 70 à 85 % sur les magasins d'applications). Pour être visible dans les magasins et proposer un vrai abonnement à renouvellement automatique :
 
 1. Emballer l'application avec **Capacitor** (elle est déjà prête : un seul dossier, sans dépendance).
-2. Remplacer l'activation par code par les achats intégrés, via **RevenueCat** (gère Google Play et Apple ensemble). Le point d'entrée est la fonction `acheter()` dans `index.html`.
+2. Remplacer l'activation par code par les achats intégrés, via **RevenueCat** (gère Google Play et Apple ensemble). Le point d'entrée est la fonction `acheter()` dans `app.js`.
 3. Compter 25 $ une fois pour Google Play et 99 $ par an pour Apple. Les applications pour enfants y suivent des règles strictes (catégorie « Famille » / « Enfants ») ; l'absence de publicité et de traceur est déjà conforme.
 
 Limite à connaître de la vente directe : un parent peut partager son lien d'activation. Le risque reste faible pour ce type de produit ; les magasins d'applications le suppriment.

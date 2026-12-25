@@ -6,9 +6,9 @@ Un tour d'amélioration toutes les heures (depuis le 23/12 à 11 h 45 UTC, avant
 Un tour par heure, validé et mis en ligne en autonomie. Axes : amélioration continue, SÉCURITÉ, et CADRE JURIDIQUE (protéger le propriétaire et l'application). Pas de nouvelles histoires ni de nouveaux jeux.
 
 ## À faire – sécurité
-- [ ] Politique de sécurité du contenu (CSP) en balise meta : bloquer tout script, cadre ou connexion venant d'ailleurs ; vérifier que rien ne casse (voix, polices, licences)
-- [ ] Référent : `referrer` no-referrer ; liens externes en `rel="noopener noreferrer"`
-- [ ] Service worker : ne mettre en cache que les réponses du même site, valides (status 200, type basic) ; refuser tout le reste
+- [x] Politique de sécurité du contenu (CSP) en balise meta : bloquer tout script, cadre ou connexion venant d'ailleurs ; vérifier que rien ne casse (voix, polices, licences) — tour 45
+- [x] Référent : `referrer` no-referrer ; liens externes en `rel="noopener noreferrer"` — tour 45
+- [x] Service worker : ne mettre en cache que les réponses du même site, valides (status 200, type basic) ; refuser tout le reste — tour 45 (et l'adresse est gardée sans ?code=…)
 - [ ] Licences Premium : relire licence.mjs et la vérification dans l'appli (signature, date d'expiration, appareil), cas limites (lien trafiqué, date système modifiée, code collé avec espaces)
 - [ ] Données locales : lecture de localStorage robuste (JSON abîmé, valeurs inattendues, quota plein) sans jamais planter ni perdre les progrès
 - [ ] Champs de saisie (prénom, code d'activation) : longueur limitée, aucun HTML injecté possible (pas d'innerHTML avec du texte saisi)
@@ -45,7 +45,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Nouvelles histoires possibles (fidèles à la Bible, verset vérifié) : Élisée et la Sunamite, Lydie, Timothée, Abigaïl
 
 ## Attend la recharge ElevenLabs (14/01/2027) ou des crédits en plus
-- [ ] Réenregistrer les 27 passages corrigés (liste `A_REENREGISTRER` dans index.html, texte prêt dans `outils/a_reenregistrer.txt`, ordre dans `outils/a_reenregistrer_ordre.json`) puis vider la liste
+- [ ] Réenregistrer les 27 passages corrigés (liste `A_REENREGISTRER` dans app.js, texte prêt dans `outils/a_reenregistrer.txt`, ordre dans `outils/a_reenregistrer_ordre.json`) puis vider la liste
 - [ ] Voix des nouvelles histoires : jericho, peche, marthe, babel, jacob, pentecote, prison, fournaise, temple, naaman, veuve, nehemie, josias, ethiopien, emmaus, toit, magdala (liste `SANS_VOIX` dans index.html ; d'ici là : voix de l'appareil)
 
 ## Pour les vraies illustrations (janvier)
@@ -57,6 +57,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Sécurité (tour 45) : code déplacé de index.html vers app.js ; CSP stricte (scripts du site seulement, aucun cadre, aucune connexion extérieure, aucun formulaire) sur l'appli et les pages légales ; no-referrer ; mémoire hors connexion : seules les réponses 200 du site sont gardées, sons seulement si ce sont des sons, adresses gardées sans paramètre (un lien d'activation ne reste pas en mémoire) ; couleurs du coloriage filtrées (seuls les codes #RRGGBB entrent dans le dessin) ; prénom et animal vérifiés au chargement ; champ d'activation limité à 2000 caractères. Test c2/csp45.js : 0 violation CSP, injection neutralisée, hors connexion OK
 - Qualité (finition) : carte du verset en fin d'histoire avec un halo doré diffus au lieu d'un double cadre translucide ; guillemets français liés au mot par une espace insécable (plus de « » » seul sur sa ligne) et lignes des versets équilibrées ; la fonction qui crée les éléments écrit désormais toujours true/false pour les attributs aria (le bug du coloriage ne peut plus revenir) ; contrôle des zones à toucher sur 18 écrans : toutes ≥ 44 px
 - Qualité (versets + coloriage) : police de livre Literata (licence OFL, 39 Ko, embarquée et gardée hors connexion) pour tous les versets, à la place de Georgia/Times qui changeait selon le téléphone ; coloriage — bug corrigé (la couleur de départ n'était pas mise en évidence avant le premier toucher, idem pour l'animal choisi côté lecteur d'écran), couleur choisie entourée et soulevée, palette en 2 rangées de 6, dessin à gauche et outils à droite en paysage, grand dessin sur tablette, bouton « J'ai fini ! » plus jamais écrasé
 - Qualité (prières + album) : boutons « Le matin », « Merci », « Avant de manger » et « Pardon » plus foncés (texte blanc lisible) ; album d'autocollants refait — autocollant gagné aux couleurs du ciel de son histoire, bord blanc, ombre douce et légèrement penché ; place vide en pointillés au lieu d'un rond blanc délavé ; Trésors et histoire du soir vérifiés sur téléphone et tablette
