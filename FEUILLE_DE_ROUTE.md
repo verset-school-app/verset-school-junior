@@ -2,6 +2,31 @@
 
 Un tour d'amélioration toutes les heures (depuis le 23/12 à 11 h 45 UTC, avant toutes les 2 h), mis en ligne à chaque tour (accord du propriétaire du 23/12 ; il valide au réveil). Points pour le pasteur : `PASTEUR.md`.
 
+## Consigne du propriétaire (25/12) : jusqu'au 14/01/2027
+Un tour par heure, validé et mis en ligne en autonomie. Axes : amélioration continue, SÉCURITÉ, et CADRE JURIDIQUE (protéger le propriétaire et l'application). Pas de nouvelles histoires ni de nouveaux jeux.
+
+## À faire – sécurité
+- [ ] Politique de sécurité du contenu (CSP) en balise meta : bloquer tout script, cadre ou connexion venant d'ailleurs ; vérifier que rien ne casse (voix, polices, licences)
+- [ ] Référent : `referrer` no-referrer ; liens externes en `rel="noopener noreferrer"`
+- [ ] Service worker : ne mettre en cache que les réponses du même site, valides (status 200, type basic) ; refuser tout le reste
+- [ ] Licences Premium : relire licence.mjs et la vérification dans l'appli (signature, date d'expiration, appareil), cas limites (lien trafiqué, date système modifiée, code collé avec espaces)
+- [ ] Données locales : lecture de localStorage robuste (JSON abîmé, valeurs inattendues, quota plein) sans jamais planter ni perdre les progrès
+- [ ] Champs de saisie (prénom, code d'activation) : longueur limitée, aucun HTML injecté possible (pas d'innerHTML avec du texte saisi)
+- [ ] Code parent : stocké haché, limitation des essais vérifiée, pas de contournement par l'URL
+- [ ] Fichier `.well-known/security.txt` (contact pour signaler une faille) + `SECURITE.md`
+- [ ] Revue des dépendances et des fichiers publics du dépôt : aucun secret, aucune clé privée, .gitignore à jour
+- [ ] En-têtes impossibles sur GitHub Pages (HSTS, X-Frame-Options) : documenter, et anti-intégration en cadre par script
+
+## À faire – juridique (projets à faire valider par un professionnel du droit avant la vente)
+- [ ] Mentions légales (LCEN art. 6) : page dédiée ; champs à compléter par le propriétaire (nom ou raison sociale, statut, SIRET, adresse, directeur de publication)
+- [ ] CGV : identité du vendeur, prix TTC, durée, renouvellement (aucun renouvellement automatique tant que le paiement n'est pas branché), rétractation pour contenu numérique (art. L221-28 13° : accord exprès + renoncement), garanties légales de conformité (L224-25-12 et s. pour les contenus numériques), médiateur de la consommation (obligatoire, L612-1), plateforme RLL
+- [ ] CGU : usage familial, pas d'usage commercial, propriété intellectuelle, responsabilité, contenu biblique (Segond 1910, domaine public), suspension, droit applicable
+- [ ] Confidentialité (RGPD) : enfants (art. 8 RGPD, âge 15 ans en France), aucune collecte, données sur l'appareil, sous-traitants (hébergeur GitHub, prestataire de paiement), droits, contact, CNIL
+- [ ] Propriété intellectuelle : page « Crédits et licences » (police Nunito et Literata OFL, voix ElevenLabs offre commerciale, émojis du système, texte Segond 1910 domaine public) ; mention de droit d'auteur © Witness Factory
+- [ ] Case à cocher d'acceptation des CGV + renoncement à la rétractation au moment de l'achat (prévu dans l'écran d'achat, inactif tant que le paiement n'est pas branché)
+- [ ] Note au propriétaire : dépôt de la marque « Verset School » (INPI), assurance responsabilité civile professionnelle, statut juridique — décisions et frais pour lui
+- [ ] Accessibilité : déclaration simple (niveau visé, contact)
+
 ## Audits (faits le 23/12)
 - [x] Contenu biblique : corrections appliquées (tour 1)
 - [x] Bugs : bloquants et gênants corrigés (tour 2)
