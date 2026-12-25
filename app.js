@@ -328,8 +328,18 @@ function points() { return h("div", { class: "points", "aria-hidden": "true" }, 
 const majPoints = (pts, n) => [...pts.children].forEach((e, k) => e.classList.toggle("on", k < n));
 function secoue(el, puis) { sfx.faux(); el.classList.add("secoue"); setTimeout(() => { el.classList.remove("secoue"); puis && puis(); }, 450); }
 
+// Le code parent n'est jamais gardé en clair : seule son empreinte (SHA-256) est enregistrée.
+async function empreinte(code) {
+  const t = "vsjunior-pin:" + code;
+  if (window.crypto && crypto.subtle) return [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(x => x.toString(16).padStart(2, "0")).join("");
+  let h1 = 2166136261; for (const c of t) h1 = Math.imul(h1 ^ c.charCodeAt(0), 16777619); return "f" + (h1 >>> 0).toString(16);
+}
+async function codeEstBon(saisie) {
+  if (S.pin) { const bon = saisie === S.pin; if (bon) { S.pinH = await empreinte(saisie); delete S.pin; save(); } return bon; }
+  return !!S.pinH && (await empreinte(saisie)) === S.pinH;
+}
 function porteParents(ok) {
-  if (!S.pin) return questionAdulte(() => nouveauCode(ok), "Première visite : créons votre code parent.");
+  if (!S.pin && !S.pinH) return questionAdulte(() => nouveauCode(ok), "Première visite : créons votre code parent.");
   let saisie = "";
   const pts = points(), msg = h("p", { class: "center small", role: "status", style: "min-height:1.4em;color:var(--rouge)" });
   const bloque = () => { const r = (S.pinBloque || 0) - Date.now(); msg.textContent = r > 0 ? `Trop d'essais. Réessayez dans ${Math.ceil(r / 1000)} secondes.` : ""; return r > 0; };
@@ -339,11 +349,12 @@ function porteParents(ok) {
     if (saisie.length >= 4) return;
     saisie += v; majPoints(pts, saisie.length);
     if (saisie.length < 4) return;
-    setTimeout(() => {
+    setTimeout(async () => {
       if (!pts.isConnected) return;
-      if (saisie === S.pin) { S.pinErreurs = 0; save(); fermerBoite(); ok(); return; }
+      if (await codeEstBon(saisie)) { S.pinErreurs = 0; S.pinBlocages = 0; save(); fermerBoite(); ok(); return; }
       S.pinErreurs = (S.pinErreurs || 0) + 1;
-      if (S.pinErreurs >= 3) { S.pinErreurs = 0; S.pinBloque = Date.now() + 30000; }
+      // 3 erreurs : blocage de 30 s, puis 1 min, 2 min… jusqu'à 4 min.
+      if (S.pinErreurs >= 3) { S.pinErreurs = 0; S.pinBlocages = (S.pinBlocages || 0) + 1; S.pinBloque = Date.now() + 30000 * Math.min(8, 2 ** (S.pinBlocages - 1)); }
       save(); secoue(pts, () => { saisie = ""; majPoints(pts, 0); bloque(); });
     }, 150);
   });
@@ -377,13 +388,13 @@ function nouveauCode(ok, etape = 1, premier = "") {
       if (saisie.length >= 4) return;
       saisie += v; majPoints(pts, saisie.length);
       if (saisie.length < 4) return;
-      setTimeout(() => {
+      setTimeout(async () => {
         if (etape === 1) {
           if (/^(\d)\1{3}$/.test(saisie) || "0123456789".includes(saisie) || "9876543210".includes(saisie)) { msg.textContent = "Ce code est trop facile à deviner, choisissez-en un autre."; return secoue(pts, () => { saisie = ""; majPoints(pts, 0); }); }
           return nouveauCode(ok, 2, saisie);
         }
         if (saisie !== premier) { msg.textContent = "Les deux codes ne sont pas pareils. On recommence."; return secoue(pts, () => setTimeout(() => pts.isConnected && nouveauCode(ok), 900)); }
-        S.pin = saisie; S.pinErreurs = 0; S.pinBloque = 0; save(); fermerBoite(); sfx.bravo(); toast("Code parent enregistré 🔑"); ok && ok();
+        S.pinH = await empreinte(saisie); delete S.pin; S.pinErreurs = 0; S.pinBloque = 0; S.pinBlocages = 0; save(); fermerBoite(); sfx.bravo(); toast("Code parent enregistré 🔑"); ok && ok();
       }, 150);
     })]));
 }
@@ -1653,8 +1664,9 @@ function prochainTitre(n) {
 /* ============ Licences (activation de Premium) ============ */
 // Un code est signé avec la clé privée du vendeur ; l'application vérifie la signature avec la clé publique de config.js.
 const b64u = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
-async function activerLicence(code) {
-  code = (code || "").trim().replace(/^.*[#?&]licence=/, "");
+// Vérifie un code signé et renvoie son contenu ; refuse tout code abîmé, trafiqué ou mal formé.
+async function lireCode(code) {
+  code = (code || "").trim().replace(/^.*[#?&]licence=/, "").replace(/\s+/g, "");
   const [charge, sig] = code.split(".");
   if (!charge || !sig) throw new Error("Code incomplet. Copiez le lien ou le code en entier.");
   if (!CFG.clePublique) throw new Error("La vente n'est pas encore configurée.");
@@ -1663,12 +1675,35 @@ async function activerLicence(code) {
   const ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, cle, b64u(sig), new TextEncoder().encode(charge)).catch(() => false);
   if (!ok) throw new Error("Ce code n'est pas valide.");
   let L; try { L = JSON.parse(new TextDecoder().decode(b64u(charge))); } catch { throw new Error("Ce code n'est pas valide."); }
+  if (!L || typeof L.id !== "string" || !/^[0-9a-f]{6,32}$/.test(L.id) || !Number.isInteger(L.j) || L.j < 1 || L.j > 400 || typeof L.av !== "number") throw new Error("Ce code n'est pas valide.");
+  return { L, code: charge + "." + sig };
+}
+// Premium est recalculé à partir des codes signés gardés sur l'appareil : modifier la date de fin
+// enregistrée ne sert à rien. Une activation ne compte qu'à partir d'une date antérieure à sa limite d'activation.
+async function recalculePremium() {
+  const avant = JSON.stringify(S.premium || null);
+  if (S.premium && S.premium.source === "demo" && !CFG.demo) S.premium = null;
+  if (!(S.premium && S.premium.source === "demo")) {
+    let fin = 0, offre = null;
+    const acts = (Array.isArray(S.activations) ? S.activations : []).filter(a => a && typeof a.c === "string" && typeof a.t === "number").sort((a, b) => a.t - b.t);
+    for (const a of acts) {
+      try { const { L } = await lireCode(a.c); const t = Math.min(a.t, L.av, Date.now()); fin = Math.max(t, fin) + L.j * 864e5; offre = L.o; } catch {}
+    }
+    S.premium = fin ? { jusqua: fin, offre, source: "licence" } : null;
+  }
+  if (JSON.stringify(S.premium || null) !== avant) { save(); return true; }
+  return false;
+}
+async function activerLicence(code) {
+  const { L, code: propre } = await lireCode(code);
   if (L.av && Date.now() > L.av) throw new Error("Ce code a expiré : il fallait l'activer avant le " + new Date(L.av).toLocaleDateString("fr-FR") + ".");
-  S.licences = S.licences || [];
+  S.licences = Array.isArray(S.licences) ? S.licences : [];
+  S.activations = Array.isArray(S.activations) ? S.activations : [];
   if (S.licences.includes(L.id)) throw new Error("Ce code est déjà activé sur cet appareil.");
-  const depart = Math.max(Date.now(), licenceActive() ? S.premium.jusqua : 0);
-  S.premium = { jusqua: depart + L.j * 864e5, offre: L.o, source: "licence" };
-  S.licences.push(L.id); save();
+  if (S.premium && S.premium.source === "demo") S.premium = null;
+  S.activations.push({ c: propre, t: Date.now() });
+  S.licences.push(L.id);
+  await recalculePremium(); save();
   return S.premium;
 }
 async function licenceDansLien() {
@@ -1998,6 +2033,7 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) tais(
 if (S.profils.length && limiteAtteinte()) pause();
 try { if (history.state && history.state.couche) history.replaceState({ garde: 1 }, ""); else garde(); } catch {}
 if (S.reglages.intro !== false) intro(() => {});
+recalculePremium().then(change => { if (change) rendre(); }).catch(() => {});
 licenceDansLien();
 addEventListener("hashchange", licenceDansLien);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
