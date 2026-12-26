@@ -697,6 +697,8 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 @media (max-height:760px){.corps:has(>.famille){gap:12px}.corps:has(>.famille)>.scene{display:none}.corps:has(>.famille) .etoile-res{font-size:36px}}
 @media (max-height:660px) and (orientation:portrait){.corps:has(>.famille){padding-top:2px;padding-bottom:2px}.corps:has(>.famille) h1{font-size:1.5rem;margin:0}.corps:has(>.famille) .etoile-res{font-size:30px}.corps:has(>.famille) .texte p,.corps:has(>.famille)>.famille p{font-size:.95rem;line-height:1.3}.corps:has(>.famille)>.texte,.corps:has(>.famille)>.famille{padding-top:10px;padding-bottom:10px}.corps:has(>.famille)>.famille .btn{padding-top:8px;padding-bottom:8px}}
 @media (max-height:500px) and (orientation:landscape){.lecteur .corps:has(>.famille){flex-direction:row!important;align-items:center;gap:14px}.corps:has(>.famille)>.texte,.corps:has(>.famille)>.famille{flex:1 1 0;min-width:0;max-width:none}}
+/* Mon chemin : l'écran défile jusqu'à l'étape en cours ; la barre du haut (✖) reste visible */
+.chemin-couche>.haut{position:sticky;top:0;z-index:5;background:linear-gradient(#38BDF8 75%,rgba(56,189,248,0))}
 </style>
 </head>
 <body>
