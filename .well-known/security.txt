@@ -1,0 +1,6 @@
+# Signaler une faille de sécurité dans Verset School Junior
+Contact: mailto:witnessfactory.brand@gmail.com
+Expires: 2027-12-25T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://verset-school-app.github.io/verset-school-junior/.well-known/security.txt
+Policy: https://github.com/verset-school-app/verset-school-junior/blob/main/SECURITE.md

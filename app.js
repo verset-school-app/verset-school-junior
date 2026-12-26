@@ -33,7 +33,12 @@ function normalise(x) {
   return x;
 }
 let S = normalise((() => { try { return JSON.parse(localStorage.getItem(CLE)); } catch { return null; } })());
-const save = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch {} };
+// Si le téléphone refuse d'enregistrer (mémoire pleine, navigation privée), on prévient une fois au lieu de perdre les progrès sans rien dire.
+let memoirePleine = false;
+const save = () => {
+  try { localStorage.setItem(CLE, JSON.stringify(S)); memoirePleine = false; }
+  catch { if (!memoirePleine) { memoirePleine = true; setTimeout(() => toast("Attention : le téléphone n'a pas pu enregistrer les progrès (mémoire pleine ou navigation privée)."), 0); } }
+};
 const P = () => S.profils.find(p => p.id === S.actif) || S.profils[0];
 // Histoires préférées (cœur dans le lecteur, filtre « ❤️ » dans la liste)
 const estFav = id => !!(P() && P().fav && P().fav[id]);

@@ -13,9 +13,9 @@ Un tour par heure, validé et mis en ligne en autonomie. Axes : amélioration co
 - [x] Données locales : lecture robuste (déjà en place) + prénom, animal et étoiles vérifiés — tour 45
 - [x] Champs de saisie : longueurs limitées, textes saisis jamais insérés en HTML, couleurs filtrées — tour 45
 - [x] Code parent — tour 47 : gardé en empreinte SHA-256 (ancien code en clair converti au premier usage), blocage progressif 30 s → 4 min
-- [ ] Fichier `.well-known/security.txt` (contact pour signaler une faille) + `SECURITE.md`
-- [ ] Revue des dépendances et des fichiers publics du dépôt : aucun secret, aucune clé privée, .gitignore à jour
-- [ ] En-têtes impossibles sur GitHub Pages (HSTS, X-Frame-Options) : documenter, et anti-intégration en cadre par script
+- [x] `.well-known/security.txt` (RFC 9116, expire le 25/12/2027 : à renouveler) + `SECURITE.md` (modèle de sécurité, limites connues, conseils au propriétaire) — tour 50
+- [x] Revue du dépôt et de tout son historique : aucune clé privée ni aucun secret, aucune dépendance, .gitignore à jour — tour 50
+- [x] En-têtes impossibles sur GitHub Pages : documentés dans SECURITE.md ; pas d'anti-cadre par script (la page de test s'affiche dans un cadre) — tour 50
 
 ## À faire – juridique (projets à faire valider par un professionnel du droit avant la vente)
 - [x] Mentions légales (LCEN, loi n° 2004-575 du 21 juin 2004) : page mentions-legales.html, champs [À COMPLÉTER] — tour 46
@@ -58,6 +58,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Sécurité (tour 50) : security.txt + SECURITE.md, audit des secrets de tout l'historique, avertissement si le téléphone ne peut plus enregistrer les progrès (au lieu d'une perte silencieuse), taille des données vérifiée (74 Ko au pire pour 4 profils) — c2/memoire50.js
 - Qualité (tour 49) : audit d'accessibilité de tous les écrans et des 11 jeux (c2/a11y49.js, c2/clic49.js) : tous les boutons ont un nom lisible par les lecteurs d'écran, aucun élément cliquable inaccessible au clavier, contour de focus présent ; seul défaut trouvé et corrigé : le champ du code d'activation n'avait pas de nom. Chargement local : environ 0,2 s
 - Juridique (tour 48) : CGV complètes, accord CGV à l'achat, renonciation explicite à la rétractation à l'activation
 - Sécurité (tour 47) : licences Premium recalculées depuis les codes signés (tests c2/licence47.js : 10 cas, dont date trafiquée, code d'une autre clé, durée aberrante, champ piégé, démo coupée) ; code parent gardé en empreinte et blocage progressif (c2/pin47.js)
