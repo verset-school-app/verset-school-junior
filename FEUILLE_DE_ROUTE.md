@@ -21,7 +21,7 @@ Un tour par heure, validé et mis en ligne en autonomie. Axes : amélioration co
 - [x] Mentions légales (LCEN, loi n° 2004-575 du 21 juin 2004) : page mentions-legales.html, champs [À COMPLÉTER] — tour 46
 - [x] CGV réécrites (14 articles) — tour 48 : vendeur, achat réservé aux adultes, offre et compatibilité, prix TTC sans renouvellement automatique, conclusion du contrat, activation, rétractation (L221-18) et renonciation (L221-28 13°), garantie de conformité du contenu numérique (L224-25-12 et s.), responsabilité, propriété intellectuelle, données, médiation (L612-1), modification, droit applicable
 - [ ] CGU : usage familial, pas d'usage commercial, propriété intellectuelle, responsabilité, contenu biblique (Segond 1910, domaine public), suspension, droit applicable
-- [ ] Confidentialité (RGPD) : enfants (art. 8 RGPD, âge 15 ans en France), aucune collecte, données sur l'appareil, sous-traitants (hébergeur GitHub, prestataire de paiement), droits, contact, CNIL
+- [x] Confidentialité réécrite (9 parties) — tour 51 : responsable, enfants (RGPD art. 8 + loi Informatique et Libertés, 15 ans, aucune collecte), liste exacte des données gardées sur l'appareil (stockage local, pas de cookie), voix, données d'achat avec finalité / base légale (art. 6) / durée, sous-traitants (GitHub, paiement, Gmail) et transferts hors UE, droits (réponse sous un mois, CNIL), sécurité, modifications ; tableau lisible sur téléphone
 - [x] Propriété intellectuelle : page credits.html (Nunito et Literata OFL, voix ElevenLabs offre commerciale, émojis du système, Segond 1910 domaine public) + paragraphe droit d'auteur dans les mentions légales — tour 46
 - [x] Cases à cocher — tour 48 : acceptation des CGV avant d'ouvrir le paiement (bouton « Payer » grisé sans la case) ; renonciation à la rétractation demandée à l'activation seulement si l'achat a moins de 14 jours, avec « Pas maintenant » (c2/accord48.js)
 - [ ] Note au propriétaire : dépôt de la marque « Verset School » (INPI), assurance responsabilité civile professionnelle, statut juridique — décisions et frais pour lui
@@ -53,11 +53,13 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 
 ## Attend le propriétaire
 - Mentions légales (mentions-legales.html) et CGV (conditions.html) : nom ou raison sociale, forme juridique, adresse, SIREN/SIRET, TVA éventuelle, capital et RCS si société, téléphone, directeur de la publication ; prestataire de paiement (confidentialite.html) ; médiateur de la consommation (conditions.html) ; CGV : nom du prestataire de paiement, médiateur de la consommation
+- Confidentialité : valider les durées de conservation proposées (3 ans après la relation, 10 ans pour les factures) et vérifier les garanties de transfert hors UE de chaque prestataire (GitHub, paiement, Google)
 - [ ] Liens de paiement, `demo: false`, `modeCreateur: false`
 - [ ] Pages légales complétées (identité, SIRET, médiateur)
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Juridique (tour 51) : politique de confidentialité complète RGPD / enfants (c2/conf51.js : aucun débordement sur téléphone)
 - Sécurité (tour 50) : security.txt + SECURITE.md, audit des secrets de tout l'historique, avertissement si le téléphone ne peut plus enregistrer les progrès (au lieu d'une perte silencieuse), taille des données vérifiée (74 Ko au pire pour 4 profils) — c2/memoire50.js
 - Qualité (tour 49) : audit d'accessibilité de tous les écrans et des 11 jeux (c2/a11y49.js, c2/clic49.js) : tous les boutons ont un nom lisible par les lecteurs d'écran, aucun élément cliquable inaccessible au clavier, contour de focus présent ; seul défaut trouvé et corrigé : le champ du code d'activation n'avait pas de nom. Chargement local : environ 0,2 s
 - Juridique (tour 48) : CGV complètes, accord CGV à l'achat, renonciation explicite à la rétractation à l'activation
