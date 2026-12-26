@@ -17,6 +17,7 @@ Fichier standard : [`.well-known/security.txt`](.well-known/security.txt).
 - Un code d'activation partagé peut être activé sur plusieurs appareils (chaque appareil ne l'accepte qu'une fois). Les codes sont personnels (voir les conditions de vente).
 - L'hébergeur (GitHub Pages) ne permet pas d'envoyer des en-têtes HTTP de sécurité personnalisés ; la CSP est donc déclarée dans les pages. La page n'empêche pas d'être affichée dans un cadre (la page de test en a besoin) ; elle ne contient de toute façon aucun formulaire sensible.
 - Le code parent protège contre un enfant curieux, pas contre un adulte qui a l'appareil en main.
+- « Code oublié ? » demande une multiplication de deux nombres à deux chiffres (une calculatrice suffit à un adulte) ; si le code a été remplacé ainsi, l'espace parents l'indique pendant 30 jours.
 - L'espace parents se referme tout seul après 5 minutes sans toucher l'écran, ou si l'on revient dans l'appli plus d'une minute après l'avoir quittée : un enfant qui récupère l'appareil retombe sur le code parent.
 
 ## Pour le propriétaire

@@ -36,3 +36,5 @@ Pour chacune des 42 histoires, trois textes originaux (ce ne sont pas des verset
 
 ## 24. Petite phrase du jeu « L'arche de Noé » (tour 55)
 Quand l'enfant touche deux animaux différents, le conteur dit par exemple : « Les lions et les moutons, ce n'est pas pareil ! Cherche deux animaux pareils. » (phrase de jeu, sans contenu biblique)
+
+- (tour 71) Espace parents, textes pour les adultes : « Vous pouvez utiliser une calculatrice. » et « ⚠️ Le code a été remplacé avec « Code oublié ? » le [date]. Si ce n'était pas vous, choisissez un nouveau code. »

@@ -364,24 +364,28 @@ function porteParents(ok) {
     }, 150);
   });
   boite(...deuxCol([h("h2", { class: "center" }, "🔒 Espace parents"), h("p", { class: "center muted" }, "Entrez votre code parent."), pts, msg], [pave,
-    h("button", { class: "small", style: "color:var(--violet-d);font-weight:800;padding:8px", onclick: () => questionAdulte(() => nouveauCode(ok), "Code oublié : répondez à cette question pour en choisir un nouveau.") }, "Code oublié ?")]));
+    h("button", { class: "small", style: "color:var(--violet-d);font-weight:800;padding:8px", onclick: () => questionAdulte(() => nouveauCode(() => { S.pinReinit = Date.now(); save(); ok(); }), "Code oublié : répondez à cette question pour en choisir un nouveau.", true) }, "Code oublié ?")]));
   bloque();
 }
-function questionAdulte(ok, intro) {
-  const a = 12 + Math.floor(Math.random() * 38), b = 3 + Math.floor(Math.random() * 7);
+// Avertit le parent pendant 30 jours si le code a été remplacé par « Code oublié ? ».
+const reinitRecente = () => Number.isFinite(S.pinReinit) && S.pinReinit <= Date.now() && Date.now() - S.pinReinit < 30 * 864e5;
+// « difficile » (Code oublié) : deux nombres à deux chiffres — facile avec une calculatrice, hors de portée d'un enfant de 3 à 9 ans.
+function questionAdulte(ok, intro, difficile = false) {
+  const a = difficile ? 21 + Math.floor(Math.random() * 78) : 12 + Math.floor(Math.random() * 38), b = difficile ? 13 + Math.floor(Math.random() * 37) : 3 + Math.floor(Math.random() * 7);
   let saisie = "";
   const ecran = h("div", { class: "ecran-code" }, " ");
   const maj = () => { ecran.textContent = saisie || " "; };
   boite(...deuxCol([h("h2", { class: "center" }, "🔒 Question pour les grands"), h("p", { class: "center muted small" }, intro),
     h("p", { class: "center" }, "Combien font :"), h("p", { class: "center", style: "font-size:1.3rem;font-weight:900" }, `${enLettres(a)} fois ${enLettres(b)} ?`),
-    ecran], [clavier(v => { if (v === "⌫") saisie = saisie.slice(0, -1); else if (saisie.length < 3) saisie += v; maj(); }),
+    difficile ? h("p", { class: "center muted small" }, "Vous pouvez utiliser une calculatrice.") : null,
+    ecran], [clavier(v => { if (v === "⌫") saisie = saisie.slice(0, -1); else if (saisie.length < (difficile ? 4 : 3)) saisie += v; maj(); }),
     h("button", { class: "btn vert large", onclick: () => {
       const r = (S.pinBloque || 0) - Date.now();
       if (r > 0) return toast(`Trop d'essais. Réessayez dans ${Math.ceil(r / 1000)} secondes.`);
       if (+saisie === a * b) { S.qErreurs = 0; save(); return ok(); }
       S.qErreurs = (S.qErreurs || 0) + 1;
       if (S.qErreurs >= 3) { S.pinBloque = Date.now() + 30000 * Math.min(8, 2 ** ((S.qBlocages = (S.qBlocages || 0) + 1) - 1)); S.qErreurs = 0; }
-      save(); secoue(ecran, () => ecran.isConnected && questionAdulte(ok, intro)); } }, "Valider")]));
+      save(); secoue(ecran, () => ecran.isConnected && questionAdulte(ok, intro, difficile)); } }, "Valider")]));
 }
 function nouveauCode(ok, etape = 1, premier = "") {
   let saisie = "";
@@ -1872,7 +1876,8 @@ function carteReglages(maj) {
     h("div", {}, h("p", { style: "font-weight:800" }, "Temps d'écran par jour"), h("p", { class: "muted small" }, "Une pause est demandée quand la limite est atteinte. Elle se lève avec le code parent."),
       h("div", { class: "seg", style: "margin-top:8px" }, [0, 15, 30, 45, 60].map(m => h("button", { "aria-pressed": String(S.reglages.limite === m), onclick: () => { S.reglages.limite = m; save(); maj(); } }, m ? m + " min" : "Aucune")))),
     h("div", {}, h("p", { style: "font-weight:800" }, "Code parent"), h("p", { class: "muted small" }, "Il protège cet espace, les achats et la limite de temps d'écran."),
-      h("button", { class: "btn blanc", style: "margin-top:8px", onclick: () => nouveauCode(() => maj()) }, "🔑 Changer le code")));
+      reinitRecente() ? h("p", { class: "small", role: "status", style: "color:var(--rouge);font-weight:700;margin-top:6px" }, `⚠️ Le code a été remplacé avec « Code oublié ? » le ${new Date(S.pinReinit).toLocaleDateString("fr-FR")}. Si ce n'était pas vous, choisissez un nouveau code.`) : null,
+      h("button", { class: "btn blanc", style: "margin-top:8px", onclick: () => nouveauCode(() => { delete S.pinReinit; save(); maj(); }) }, "🔑 Changer le code")));
 }
 /* Voix du conteur hors connexion : on peut tout garder sur l'appareil avant un trajet */
 function fichiersVoix() {
