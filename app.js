@@ -1223,7 +1223,13 @@ function jeuArche() {
         SONS.pop(Math.random() * 6);
         if (!premier) { premier = b; b.classList.add("choisi"); return; }
         const a = premier; premier = null; a.classList.remove("choisi");
-        if (a.textContent !== em) { erreurs++; secoue(b); secoue(a); return; }
+        if (a.textContent !== em) {
+          // Un seul son d'erreur (et non deux en même temps) et une phrase dite à voix haute pour les petits qui ne lisent pas encore.
+          erreurs++; sfx.faux();
+          [a, b].forEach(x => { x.classList.add("secoue"); apres(450, () => x.classList.remove("secoue")); });
+          dire(NOMS_ANIMAUX[a.textContent] + " et " + NOMS_ANIMAUX[em].toLowerCase() + ", ce n'est pas pareil ! Cherche deux animaux pareils.");
+          return;
+        }
         [a, b].forEach(x => {
           const r = x.getBoundingClientRect(), ra = arche.getBoundingClientRect();
           const vol = h("div", { style: `position:fixed;z-index:60;left:${r.left}px;top:${r.top}px;font-size:3rem;pointer-events:none` }, em);

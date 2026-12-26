@@ -33,3 +33,6 @@ Pour chacune des 42 histoires, trois textes originaux (ce ne sont pas des verset
 
 À vérifier en priorité : que chaque message reste fidèle au texte biblique, et que les prières restent simples et justes. Exemple à regarder : Pentecôte, « Seigneur, donne-moi ton Esprit, et du courage pour parler de Jésus ».
 
+
+## 24. Petite phrase du jeu « L'arche de Noé » (tour 55)
+Quand l'enfant touche deux animaux différents, le conteur dit par exemple : « Les lions et les moutons, ce n'est pas pareil ! Cherche deux animaux pareils. » (phrase de jeu, sans contenu biblique)

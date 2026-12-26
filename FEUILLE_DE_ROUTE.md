@@ -59,6 +59,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (tour 55) : revue des réactions aux erreurs dans tous les jeux ; « L'arche de Noé » jouait deux sons d'erreur superposés et ne disait rien : maintenant un seul son et une phrase dite par le conteur pour les petits qui ne lisent pas (« Les moutons et les vaches, ce n'est pas pareil ! ») — ajoutée à PASTEUR.md (§ 24) ; c2/arche55.js
 - Juridique (tour 54) : conditions d'utilisation (cgu.html) ; espaces insécables devant ; : ! ? » dans les 5 pages légales (plus de ponctuation seule en début de ligne) — c2/cgu54.js, legal46 étendu
 - Sécurité (tour 53) : nouvel audit — toutes les insertions de HTML relues (uniquement des dessins fixes ou des couleurs filtrées, jamais de texte saisi), service worker relu (même origine seulement) ; bug trouvé et corrigé : « Tout effacer » oubliait la liste des activations, donc Premium payé disparaissait à la réouverture depuis le tour 47 (aucun acheteur touché : vente pas ouverte) — c2/effacer53.js
 - Qualité (tour 52) : revue en images des 11 jeux ; « Qui suis-je ? » : l'arche dessinée était trop large et coupait le nom « Noé », et sur petit téléphone (320 px) « Marthe » et « Pierre » étaient coupés → arche réduite, image au-dessus du nom sur écran étroit (c2/qui52.js) ; recherche de textes coupés dans tous les jeux sur 5 tailles d'écran : plus rien (c2/coupe52.js)
