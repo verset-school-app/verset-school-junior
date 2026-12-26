@@ -62,6 +62,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Note (tour 64) : GitHub Pages a republié l'ancienne version (efa56f6) après l'envoi de c77ab26 ; republication relancée par cette note. Si ça se reproduit : vérifier dans Actions que le dernier « pages build and deployment » porte bien le dernier commit
 - Qualité (tour 64) : écrans principaux vérifiés sur tablette en hauteur (768×1024) ; typographie française étendue à tous les textes de l'appli (espace fine insécable avant ? ! : ; » et après «) — plus de « ? » ou « ! » seul en début de ligne (ex. « Vrai ou faux ? », « Dans l'ordre ! » sur la grille des jeux) ; l'aide de « Verset en désordre » vérifiée avec un verset contenant « ? » (c2/typo64.js)
 - Juridique (tour 63) : crédits relus contre les fichiers réellement livrés (polices + licences OFL, 25 dossiers de voix, logo, icônes) : exacts ; ajout de la section « Créations propres à l'application » (© Witness Factory, renvoi à l'article 10 des CGU) pour protéger logo, dessins, récits adaptés, quiz et fiches
 - Sécurité (tour 62) : audit des insertions HTML (16 endroits : uniquement des dessins fixes de l'appli ou des couleurs filtrées) + test d'attaque par la mémoire partagée avec Verset School (prénom, avatar, couleurs, activations, réglages piégés) : aucun code exécuté, prénom affiché comme simple texte, pas de Premium obtenu, aucune erreur (c2/attaque62.js) — rien à corriger
