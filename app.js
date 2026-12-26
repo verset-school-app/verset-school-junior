@@ -1788,9 +1788,11 @@ function carteAbonnement(maj) {
 }
 function acheter(o) {
   const lien = (CFG.liensPaiement || {})[o.id];
-  if (!lien) return toast("Le paiement en ligne arrive bientôt !");
+  // Seul un vrai lien sécurisé (https://…) est ouvert : une faute de frappe ou un lien piégé dans config.js n'ouvre rien.
+  const sur = typeof lien === "string" && /^https:\/\/[^\s"'<>]+$/i.test(lien.trim());
+  if (!sur) return toast("Le paiement en ligne arrive bientôt !");
   const [lab, c] = caseAccord("J'ai lu et j'accepte les ", h("a", { href: "conditions.html", target: "_blank", rel: "noopener noreferrer" }, "conditions générales de vente"), ".");
-  const go = h("button", { class: "btn vert large", disabled: true, onclick: () => { fermerBoite(); window.open(lien, "_blank", "noopener,noreferrer"); } }, `Payer ${o.prix}`);
+  const go = h("button", { class: "btn vert large", disabled: true, onclick: () => { fermerBoite(); window.open(lien.trim(), "_blank", "noopener,noreferrer"); } }, `Payer ${o.prix}`);
   c.onchange = () => { go.disabled = !c.checked; };
   boite(h("h2", { class: "center" }, o.titre), h("p", { class: "center small" }, `${o.prix}, payé une seule fois. Pas de renouvellement automatique.`), lab, go,
     h("button", { class: "btn blanc large", onclick: fermerBoite }, "Annuler"));
