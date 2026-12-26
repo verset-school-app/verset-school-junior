@@ -1694,6 +1694,28 @@ async function recalculePremium() {
   if (JSON.stringify(S.premium || null) !== avant) { save(); return true; }
   return false;
 }
+// Case à cocher grand format (pour les adultes), avec un lien éventuel.
+function caseAccord(...texte) {
+  const c = h("input", { type: "checkbox", class: "case" });
+  return [h("label", { class: "accord" }, c, h("span", {}, ...texte)), c];
+}
+// Renonciation au droit de rétractation : demandée seulement si l'achat date de moins de 14 jours
+// (le code doit être activé dans les 90 jours suivant l'achat : achat = limite − 90 jours).
+async function accordActivation(code) {
+  const { L } = await lireCode(code);
+  if (Date.now() >= L.av - 76 * 864e5) return true;
+  return new Promise(fin => {
+    const [lab, c] = caseAccord("Je demande à profiter de Premium tout de suite et je renonce à mon droit de rétractation de 14 jours (", h("a", { href: "conditions.html#retractation", target: "_blank", rel: "noopener noreferrer" }, "en savoir plus"), ").");
+    const go = h("button", { class: "btn violet large", disabled: true, onclick: () => { fermerBoite(); fin(true); } }, "Activer Premium");
+    c.onchange = () => { go.disabled = !c.checked; };
+    boite(h("h2", { class: "center" }, "Avant d'activer"), h("p", { class: "small" }, "Vous avez acheté Premium il y a moins de 14 jours. Tant que vous ne l'activez pas, vous pouvez encore changer d'avis et être remboursé."), lab, go,
+      h("button", { class: "btn blanc large", onclick: () => { fermerBoite(); fin(false); } }, "Pas maintenant"));
+  });
+}
+async function activerAvecAccord(code) {
+  if (!(await accordActivation(code))) throw new Error("Activation annulée : vous pourrez activer plus tard avec le même lien.");
+  return activerLicence(code);
+}
 async function activerLicence(code) {
   const { L, code: propre } = await lireCode(code);
   if (L.av && Date.now() > L.av) throw new Error("Ce code a expiré : il fallait l'activer avant le " + new Date(L.av).toLocaleDateString("fr-FR") + ".");
@@ -1711,7 +1733,7 @@ async function licenceDansLien() {
   if (!m) return;
   await new Promise(ok => { const t = setInterval(() => { if (!document.querySelector(".intro")) { clearInterval(t); ok(); } }, 300); });
   history.replaceState(null, "", location.pathname + location.search);
-  try { const pr = await activerLicence(m[1]); sfx.bravo(); confettis(); rendre(); boite(h("div", { class: "center", style: "font-size:4rem" }, "🎉"), h("h2", { class: "center" }, "Premium est activé !"), h("p", { class: "center" }, "Toutes les histoires et tous les jeux sont débloqués jusqu'au " + new Date(pr.jusqua).toLocaleDateString("fr-FR") + "."), h("button", { class: "btn vert large", onclick: fermerBoite }, "Super !")); }
+  try { const pr = await activerAvecAccord(m[1]); sfx.bravo(); confettis(); rendre(); boite(h("div", { class: "center", style: "font-size:4rem" }, "🎉"), h("h2", { class: "center" }, "Premium est activé !"), h("p", { class: "center" }, "Toutes les histoires et tous les jeux sont débloqués jusqu'au " + new Date(pr.jusqua).toLocaleDateString("fr-FR") + "."), h("button", { class: "btn vert large", onclick: fermerBoite }, "Super !")); }
   catch (e) { boite(h("h2", { class: "center" }, "Activation impossible"), h("p", { class: "center" }, e.message), h("button", { class: "btn blanc large", onclick: fermerBoite }, "Fermer")); }
 }
 
@@ -1750,13 +1772,17 @@ function carteAbonnement(maj) {
       h("span", { class: "prix" }, o.prix))),
     h("p", { class: "muted small" }, "Après le paiement, vous recevez par e-mail un lien d'activation. Ouvrez-le sur cet appareil, ou collez-le ci-dessous."),
     champ, message,
-    h("button", { class: "btn violet", onclick: async () => { message.textContent = "Vérification…"; try { const pr = await activerLicence(champ.value); sfx.bravo(); confettis(); toast("Premium activé jusqu'au " + new Date(pr.jusqua).toLocaleDateString("fr-FR")); maj(); } catch (e) { message.textContent = "❌ " + e.message; sfx.faux(); } } }, "Activer mon code"),
+    h("button", { class: "btn violet", onclick: async () => { message.textContent = "Vérification…"; try { const pr = await activerAvecAccord(champ.value); sfx.bravo(); confettis(); toast("Premium activé jusqu'au " + new Date(pr.jusqua).toLocaleDateString("fr-FR")); maj(); } catch (e) { message.textContent = "❌ " + e.message; sfx.faux(); } } }, "Activer mon code"),
     CFG.demo && !(licenceActive() && S.premium.source === "licence") ? h("button", { class: "btn blanc", onclick: () => { if (licenceActive() && S.premium.source === "demo") S.premium = null; else S.premium = { jusqua: Date.now() + 7 * 864e5, offre: "demo", source: "demo" }; save(); maj(); } }, licenceActive() && S.premium.source === "demo" ? "Arrêter la démo Premium" : "Essayer Premium (démo 7 jours)") : null);
 }
 function acheter(o) {
   const lien = (CFG.liensPaiement || {})[o.id];
   if (!lien) return toast("Le paiement en ligne arrive bientôt !");
-  window.open(lien, "_blank", "noopener,noreferrer");
+  const [lab, c] = caseAccord("J'ai lu et j'accepte les ", h("a", { href: "conditions.html", target: "_blank", rel: "noopener noreferrer" }, "conditions générales de vente"), ".");
+  const go = h("button", { class: "btn vert large", disabled: true, onclick: () => { fermerBoite(); window.open(lien, "_blank", "noopener,noreferrer"); } }, `Payer ${o.prix}`);
+  c.onchange = () => { go.disabled = !c.checked; };
+  boite(h("h2", { class: "center" }, o.titre), h("p", { class: "center small" }, `${o.prix}, payé une seule fois. Pas de renouvellement automatique.`), lab, go,
+    h("button", { class: "btn blanc large", onclick: fermerBoite }, "Annuler"));
 }
 // Journal des 14 derniers jours (minutes et histoires lues), pour le résumé de la semaine des parents.
 const dateLocale = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
