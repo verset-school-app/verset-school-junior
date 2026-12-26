@@ -1777,9 +1777,9 @@ function carteAbonnement(maj) {
     h("h2", {}, "✨ Junior Premium"),
     actif ? h("p", {}, "✅ Premium est actif jusqu'au ", h("b", {}, new Date(S.premium.jusqua).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })), S.premium.source === "demo" ? " (démo)" : "", ".")
       : h("p", {}, `Version gratuite : ${HIST.filter(x => x.gratuit).length} histoires sur ${HIST.length}. Premium débloque toutes les histoires, tous les niveaux de jeux, les personnages et les coloriages.`),
-    h("ul", { style: "margin:0;padding-left:1.2em" }, h("li", {}, `${HIST.length} histoires de la Bible animées et lues à voix haute, et de nouvelles histoires ajoutées régulièrement`), h("li", {}, "Tous les jeux et tous les niveaux : Puzzle image, Vrai ou faux, grands labyrinthes, arche à 8 paires, Memory difficile, Qui suis-je ?, versets, coloriages"), h("li", {}, "Jusqu'à 4 profils enfants"), h("li", {}, "Sans publicité, sans compte, données gardées sur l'appareil")),
+    h("ul", { style: "margin:0;padding-left:1.2em" }, h("li", {}, `${HIST.length} histoires de la Bible animées et lues à voix haute`), h("li", {}, "Tous les jeux et tous les niveaux : Puzzle image, Vrai ou faux, grands labyrinthes, arche à 8 paires, Memory difficile, Qui suis-je ?, versets, coloriages"), h("li", {}, "Jusqu'à 4 profils enfants"), h("li", {}, "Sans publicité, sans compte, données gardées sur l'appareil")),
     CFG.offres.map(o => h("button", { class: "offre" + (o.conseille ? " conseille" : ""), onclick: () => acheter(o) },
-      h("div", {}, h("p", { style: "font-weight:900" }, o.titre, " ", o.conseille ? h("span", { class: "tag" }, "Le plus choisi") : null), h("p", { class: "muted small" }, o.detail)),
+      h("div", {}, h("p", { style: "font-weight:900" }, o.titre, " ", o.conseille ? h("span", { class: "tag" }, "Conseillé") : null), h("p", { class: "muted small" }, o.detail)),
       h("span", { class: "prix" }, o.prix))),
     h("p", { class: "muted small" }, "Après le paiement, vous recevez par e-mail un lien d'activation. Ouvrez-le sur cet appareil, ou collez-le ci-dessous."),
     champ, message,

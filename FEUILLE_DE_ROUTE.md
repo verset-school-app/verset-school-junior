@@ -52,6 +52,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Joseph : l'émoji 🧥 ressemble à un manteau moderne ; à remplacer par une vraie tunique de plusieurs couleurs dans l'illustration (aucun émoji d'époque ne convient)
 
 ## Attend le propriétaire
+- Promesse « nouvelles histoires ajoutées régulièrement » retirée de l'écran Premium (tour 60) : à remettre seulement si tu t'engages sur un rythme réel (sinon risque de pratique commerciale trompeuse)
 - Lire A_SAVOIR_AVANT_DE_VENDRE.md : statut, marque, médiateur, assurance, prestataire de paiement
 - Mentions légales (mentions-legales.html) et CGV (conditions.html) : nom ou raison sociale, forme juridique, adresse, SIREN/SIRET, TVA éventuelle, capital et RCS si société, téléphone, directeur de la publication ; prestataire de paiement (confidentialite.html) ; médiateur de la consommation (conditions.html) ; CGV : nom du prestataire de paiement, médiateur de la consommation
 - Confidentialité : valider les durées de conservation proposées (3 ans après la relation, 10 ans pour les factures) et vérifier les garanties de transfert hors UE de chaque prestataire (GitHub, paiement, Google)
@@ -60,6 +61,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Juridique (tour 60) : relecture croisée pages légales / application — profils (4), durée d'activation (90 jours), prix TTC, sans renouvellement, Memory difficile, « aucune donnée envoyée » : conformes ; retiré « de nouvelles histoires ajoutées régulièrement » de l'écran Premium (promesse non garantie) et remplacé le badge « Le plus choisi » par « Conseillé » (aucune vente encore : affirmation non vérifiable)
 - Sécurité (tour 59) : outil de licences (outils/licence.mjs) relu et testé de bout en bout sur une copie — création de clé (refuse d'écraser une clé existante), lien annuel, ouverture du lien, accord du parent, Premium actif 1 an, code effacé de l'adresse ; corrigé : dossier de la clé verrouillé (700) même s'il existait déjà, durée « jours » limitée à 1–400 (l'application refuse au-delà)
 - Qualité (tour 58) : histoires sur tablette en largeur — la scène était limitée à 46 % de la largeur, ses images rapetissaient à ~71 px sur un écran de tablette ; maintenant 56 % et une taille plus grande (~86 px, +20 %), vérifié sans débordement ni chevauchement du texte sur les 42 histoires et 3 tailles de tablette (c2/scene58.js)
 - Juridique (tour 57) : déclaration d'accessibilité + note « À savoir avant de vendre » pour le propriétaire
