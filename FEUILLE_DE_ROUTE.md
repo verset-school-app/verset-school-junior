@@ -60,6 +60,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (tour 58) : histoires sur tablette en largeur — la scène était limitée à 46 % de la largeur, ses images rapetissaient à ~71 px sur un écran de tablette ; maintenant 56 % et une taille plus grande (~86 px, +20 %), vérifié sans débordement ni chevauchement du texte sur les 42 histoires et 3 tailles de tablette (c2/scene58.js)
 - Juridique (tour 57) : déclaration d'accessibilité + note « À savoir avant de vendre » pour le propriétaire
 - Sécurité (tour 56) : audit des contournements par un enfant — mode créateur impossible à activer sans le fichier de configuration, espace parents et achats toujours derrière le code, pause du temps d'écran qui résiste au bouton retour, à Échap, au rechargement et aux changements de profil (compteur commun à l'appareil) — c2/pause56.js ; rien à corriger, rien publié
 - Qualité (tour 55) : revue des réactions aux erreurs dans tous les jeux ; « L'arche de Noé » jouait deux sons d'erreur superposés et ne disait rien : maintenant un seul son et une phrase dite par le conteur pour les petits qui ne lisent pas (« Les moutons et les vaches, ce n'est pas pareil ! ») — ajoutée à PASTEUR.md (§ 24) ; c2/arche55.js

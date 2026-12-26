@@ -576,6 +576,8 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .corps:has(.choix),.corps:has(.relie),.corps:has(.ordre-g),.corps:has(.prieres),.corps:has(.famille),.corps:has(.pads),.corps:has(.memo){flex-direction:column!important}
 .corps .scene{white-space:nowrap}
 @media (orientation:landscape) and (min-width:700px){.corps:has(.choix,.relie,.ordre-g,.prieres,.famille,.pads,.grille,.memo,.mots,.vf) .texte{flex:none}.corps:has(.grille){flex-direction:column}.corps .scene{font-size:clamp(3.5rem,9vw,7rem)}}
+/* Tablette en largeur : la scène profite de la place (ajusteScene réduit si elle a beaucoup d'images) */
+@media (orientation:landscape) and (min-width:900px) and (min-height:600px){.corps .scene{font-size:clamp(4rem,11vw,9rem);max-width:56%}}
 .lecteur .haut,.bas{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .choix .rep{justify-content:space-between;text-align:left}
 .rep .ecoute{margin-left:auto}
