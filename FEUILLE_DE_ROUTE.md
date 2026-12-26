@@ -62,6 +62,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Juridique (tour 69) : confidentialité relue contre le fonctionnement réel — corrigé : « Tout effacer » garde l'accès Premium (depuis le tour 53), la page le dit maintenant ; ajouté : la copie hors connexion (pages, images, voix, sans donnée personnelle) dans la liste de ce qui reste sur l'appareil ; mention cookies / stockage local déjà juste
 - Sécurité (tour 68) : l'espace parents restait ouvert indéfiniment — il se referme maintenant après 5 min sans toucher l'écran ou au retour dans l'appli après plus d'1 min d'absence (fenêtre éventuelle refermée aussi) ; testé avec horloge simulée, 4 cas (c2/garde68.js). Revus aussi : service worker limité à Junior, affichage dans un cadre (limite connue, rien de sensible)
 - Qualité (tour 67) : fin de quiz avec « Pour en parler en famille » — sur les téléphones peu hauts les boutons 🏠 et « Prions » sortaient de l'écran (il fallait faire défiler) ; écran compacté (scène masquée, étoiles et textes resserrés) et cartes côte à côte en paysage : tout tient sans défiler sur 6 formats, 4 histoires (c2/fin67.js)
 - Juridique (tour 66) : CGV — ajout de l'annexe « modèle de formulaire de rétractation » (annexe à l'article R221-1 du Code de la consommation), reliée depuis l'article 7 ; adresse postale de l'éditeur laissée [À COMPLÉTER]
