@@ -52,6 +52,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Joseph : l'émoji 🧥 ressemble à un manteau moderne ; à remplacer par une vraie tunique de plusieurs couleurs dans l'illustration (aucun émoji d'époque ne convient)
 
 ## Attend le propriétaire
+- Crédits (tour 63) : la page indique « © 2026 Witness Factory » pour les créations de l'appli — à corriger si le titulaire des droits est une autre personne ou société. À savoir : une partie des textes et dessins a été produite avec l'aide d'une IA ; leur protection par le droit d'auteur est discutée, d'où l'intérêt de déposer la marque « Verset School » à l'INPI (voir A_SAVOIR_AVANT_DE_VENDRE.md)
 - Promesse « nouvelles histoires ajoutées régulièrement » retirée de l'écran Premium (tour 60) : à remettre seulement si tu t'engages sur un rythme réel (sinon risque de pratique commerciale trompeuse)
 - Lire A_SAVOIR_AVANT_DE_VENDRE.md : statut, marque, médiateur, assurance, prestataire de paiement
 - Mentions légales (mentions-legales.html) et CGV (conditions.html) : nom ou raison sociale, forme juridique, adresse, SIREN/SIRET, TVA éventuelle, capital et RCS si société, téléphone, directeur de la publication ; prestataire de paiement (confidentialite.html) ; médiateur de la consommation (conditions.html) ; CGV : nom du prestataire de paiement, médiateur de la consommation
@@ -61,6 +62,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Juridique (tour 63) : crédits relus contre les fichiers réellement livrés (polices + licences OFL, 25 dossiers de voix, logo, icônes) : exacts ; ajout de la section « Créations propres à l'application » (© Witness Factory, renvoi à l'article 10 des CGU) pour protéger logo, dessins, récits adaptés, quiz et fiches
 - Sécurité (tour 62) : audit des insertions HTML (16 endroits : uniquement des dessins fixes de l'appli ou des couleurs filtrées) + test d'attaque par la mémoire partagée avec Verset School (prénom, avatar, couleurs, activations, réglages piégés) : aucun code exécuté, prénom affiché comme simple texte, pas de Premium obtenu, aucune erreur (c2/attaque62.js) — rien à corriger
 - Qualité (tour 61) : audit des 11 jeux sur petit téléphone (320 px) ; « Verset en désordre » — la zone du verset vide montre un repère pointillé « ✨ Le verset se construit ici » (disparaît au 1er mot), et en paysage elle n'est plus écrasée (120 px → la moitié de l'écran) ; descriptions de l'appli (manifest, page) relues : exactes
 - Juridique (tour 60) : relecture croisée pages légales / application — profils (4), durée d'activation (90 jours), prix TTC, sans renouvellement, Memory difficile, « aucune donnée envoyée » : conformes ; retiré « de nouvelles histoires ajoutées régulièrement » de l'écran Premium (promesse non garantie) et remplacé le badge « Le plus choisi » par « Conseillé » (aucune vente encore : affirmation non vérifiable)
