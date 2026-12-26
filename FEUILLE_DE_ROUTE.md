@@ -60,6 +60,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Sécurité (tour 59) : outil de licences (outils/licence.mjs) relu et testé de bout en bout sur une copie — création de clé (refuse d'écraser une clé existante), lien annuel, ouverture du lien, accord du parent, Premium actif 1 an, code effacé de l'adresse ; corrigé : dossier de la clé verrouillé (700) même s'il existait déjà, durée « jours » limitée à 1–400 (l'application refuse au-delà)
 - Qualité (tour 58) : histoires sur tablette en largeur — la scène était limitée à 46 % de la largeur, ses images rapetissaient à ~71 px sur un écran de tablette ; maintenant 56 % et une taille plus grande (~86 px, +20 %), vérifié sans débordement ni chevauchement du texte sur les 42 histoires et 3 tailles de tablette (c2/scene58.js)
 - Juridique (tour 57) : déclaration d'accessibilité + note « À savoir avant de vendre » pour le propriétaire
 - Sécurité (tour 56) : audit des contournements par un enfant — mode créateur impossible à activer sans le fichier de configuration, espace parents et achats toujours derrière le code, pause du temps d'écran qui résiste au bouton retour, à Échap, au rechargement et aux changements de profil (compteur commun à l'appareil) — c2/pause56.js ; rien à corriger, rien publié

@@ -10,7 +10,7 @@
 // Sauvegardez ce fichier (clé USB, gestionnaire de mots de passe) : sans lui, vous ne pourrez plus créer de codes.
 // Ne le publiez jamais : avec lui, n'importe qui pourrait fabriquer des accès Premium.
 import { generateKeyPairSync, createPrivateKey, sign, randomBytes } from "node:crypto";
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, chmodSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -29,6 +29,7 @@ if (cmd === "init") {
   if (existsSync(fichierCle)) { console.error(`Une clé existe déjà : ${fichierCle}\nSupprimez-la d'abord si vous voulez vraiment la remplacer (les anciens codes ne marcheront plus).`); process.exit(1); }
   const { publicKey, privateKey } = generateKeyPairSync("ec", { namedCurve: "P-256" });
   mkdirSync(dossierCle, { recursive: true, mode: 0o700 });
+  try { chmodSync(dossierCle, 0o700); } catch {} // même si le dossier existait déjà : lisible par vous seul
   writeFileSync(fichierCle, privateKey.export({ type: "pkcs8", format: "pem" }), { mode: 0o600 });
   const pub = publicKey.export({ type: "spki", format: "der" }).toString("base64");
   const cfg = readFileSync(fichierConfig, "utf8").replace(/clePublique:\s*"[^"]*"/, `clePublique: "${pub}"`);
@@ -39,6 +40,8 @@ if (cmd === "init") {
 }
 
 const jours = DUREES[cmd] || (cmd === "jours" ? parseInt(arg, 10) : 0);
+// L'application refuse les codes de plus de 400 jours : inutile d'en fabriquer.
+if (cmd === "jours" && !(jours >= 1 && jours <= 400)) { console.error("Le nombre de jours doit être entre 1 et 400."); process.exit(1); }
 if (!jours) {
   console.log("Usage : node outils/licence.mjs init | annuel [nombre] | mensuel [nombre] | jours <n>");
   process.exit(1);
