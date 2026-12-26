@@ -1749,11 +1749,26 @@ async function licenceDansLien() {
 }
 
 /* ============ Espace parents ============ */
+// L'espace parents se referme tout seul : après 5 minutes sans toucher l'écran, ou si l'on revient dans l'appli
+// plus d'une minute après l'avoir quittée. Un enfant qui récupère l'appareil retombe donc sur le code parent.
+const PARENTS_INACTIF = 5 * 60e3, PARENTS_ABSENT = 60e3;
+function gardeParents(c) {
+  let vu = Date.now(), parti = 0;
+  const evs = ["pointerdown", "keydown", "wheel", "touchmove"];
+  const bouge = () => { vu = Date.now(); };
+  const ferme = () => { stop(); if (!c.isConnected) return; fermerBoite(); fermerCouche(); rendre(); toast("🔒 Espace parents refermé"); };
+  const vis = () => { if (document.hidden) parti = Date.now(); else { if (parti && Date.now() - parti > PARENTS_ABSENT) ferme(); parti = 0; } };
+  const iv = setInterval(() => { if (!c.isConnected) stop(); else if (Date.now() - vu > PARENTS_INACTIF) ferme(); }, 10e3);
+  function stop() { clearInterval(iv); document.removeEventListener("visibilitychange", vis); evs.forEach(ev => document.removeEventListener(ev, bouge, true)); }
+  evs.forEach(ev => document.addEventListener(ev, bouge, true));
+  document.addEventListener("visibilitychange", vis);
+}
 function ouvrirParents(section) {
   const c = h("div", { class: "lecteur", style: "background:var(--bg);color:var(--fg);overflow:auto" });
   const page = h("div", { class: "page full parents", style: "padding-top:0" });
   c.append(h("div", { class: "haut", style: "position:sticky;top:0;background:var(--bg);z-index:2" }, h("button", { class: "rond", "aria-label": "Fermer", onclick: () => { fermerCouche(); rendre(); } }, "✖"), h("h2", { style: "flex:1" }, "Espace parents")), page);
   ouvrirCouche(c);
+  gardeParents(c);
   function maj() {
     page.innerHTML = "";
     page.append(...(CFG.modeCreateur ? [carteCreateur(maj)] : []), carteAbonnement(maj), carteEnfants(maj), carteFiches(), carteReglages(maj), carteHorsLigne(), carteInfos(maj));
