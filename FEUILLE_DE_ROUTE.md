@@ -58,6 +58,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (tour 49) : audit d'accessibilité de tous les écrans et des 11 jeux (c2/a11y49.js, c2/clic49.js) : tous les boutons ont un nom lisible par les lecteurs d'écran, aucun élément cliquable inaccessible au clavier, contour de focus présent ; seul défaut trouvé et corrigé : le champ du code d'activation n'avait pas de nom. Chargement local : environ 0,2 s
 - Juridique (tour 48) : CGV complètes, accord CGV à l'achat, renonciation explicite à la rétractation à l'activation
 - Sécurité (tour 47) : licences Premium recalculées depuis les codes signés (tests c2/licence47.js : 10 cas, dont date trafiquée, code d'une autre clé, durée aberrante, champ piégé, démo coupée) ; code parent gardé en empreinte et blocage progressif (c2/pin47.js)
 - Juridique (tour 46) : nouvelle page Mentions légales (éditeur, directeur de la publication, hébergeur, propriété intellectuelle, signalement) ; nouvelle page Crédits et licences ; confidentialité mise à jour (voix du conteur enregistrée, rien n'est envoyé) ; liens Mentions légales et Crédits dans l'espace parents et en bas de chaque page légale ; pages gardées hors connexion

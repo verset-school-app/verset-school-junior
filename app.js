@@ -1760,7 +1760,7 @@ function carteCreateur(maj) {
 }
 function carteAbonnement(maj) {
   const actif = licenceActive();
-  const champ = h("input", { class: "champ", placeholder: "Collez ici votre code ou lien d'activation", maxlength: 2000, autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
+  const champ = h("input", { class: "champ", placeholder: "Collez ici votre code ou lien d'activation", maxlength: 2000, "aria-label": "Code ou lien d'activation Premium", autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
   const message = h("p", { class: "small", role: "status" });
   return h("section", { class: "carte", id: "abonnement" },
     h("h2", {}, "✨ Junior Premium"),
