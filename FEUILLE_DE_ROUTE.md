@@ -59,6 +59,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (tour 52) : revue en images des 11 jeux ; « Qui suis-je ? » : l'arche dessinée était trop large et coupait le nom « Noé », et sur petit téléphone (320 px) « Marthe » et « Pierre » étaient coupés → arche réduite, image au-dessus du nom sur écran étroit (c2/qui52.js) ; recherche de textes coupés dans tous les jeux sur 5 tailles d'écran : plus rien (c2/coupe52.js)
 - Juridique (tour 51) : politique de confidentialité complète RGPD / enfants (c2/conf51.js : aucun débordement sur téléphone)
 - Sécurité (tour 50) : security.txt + SECURITE.md, audit des secrets de tout l'historique, avertissement si le téléphone ne peut plus enregistrer les progrès (au lieu d'une perte silencieuse), taille des données vérifiée (74 Ko au pire pour 4 profils) — c2/memoire50.js
 - Qualité (tour 49) : audit d'accessibilité de tous les écrans et des 11 jeux (c2/a11y49.js, c2/clic49.js) : tous les boutons ont un nom lisible par les lecteurs d'écran, aucun élément cliquable inaccessible au clavier, contour de focus présent ; seul défaut trouvé et corrigé : le champ du code d'activation n'avait pas de nom. Chargement local : environ 0,2 s
