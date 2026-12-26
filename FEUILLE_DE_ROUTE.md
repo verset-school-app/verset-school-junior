@@ -62,6 +62,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (tour 67) : fin de quiz avec « Pour en parler en famille » — sur les téléphones peu hauts les boutons 🏠 et « Prions » sortaient de l'écran (il fallait faire défiler) ; écran compacté (scène masquée, étoiles et textes resserrés) et cartes côte à côte en paysage : tout tient sans défiler sur 6 formats, 4 histoires (c2/fin67.js)
 - Juridique (tour 66) : CGV — ajout de l'annexe « modèle de formulaire de rétractation » (annexe à l'article R221-1 du Code de la consommation), reliée depuis l'article 7 ; adresse postale de l'éditeur laissée [À COMPLÉTER]
 - Sécurité (tour 65) : liens sortants relus (paiement, CGV, confidentialité : nouvel onglet isolé noopener/noreferrer) ; l'appli n'ouvre plus qu'un lien de paiement https:// valide — un lien http, javascript: ou mal formé dans config.js n'ouvre rien (c2/lien65.js, 6 cas)
 - Note (tour 64) : GitHub Pages a republié l'ancienne version (efa56f6) après l'envoi de c77ab26 ; republication relancée par cette note. Si ça se reproduit : vérifier dans Actions que le dernier « pages build and deployment » porte bien le dernier commit

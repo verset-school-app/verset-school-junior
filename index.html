@@ -693,6 +693,10 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .fiche-bloc p{margin:2px 0;line-height:1.4}
 @media (max-width:370px){.carte-cr{padding:12px 10px 10px;min-height:110px}.carte-cr .t{font-size:1.05rem}.carte-cr .em{font-size:1.9rem}.pastilles{gap:3px}.carte-cr .pastilles i{width:21px;height:21px;font-size:.7rem}}
 @media (prefers-reduced-motion:reduce){.noeud.ici .rond-n,.moi,.pastille-du,.trou.actif{animation:none}}
+/* Fin du quiz avec la question « en famille » : sur les écrans peu hauts, tout tient sans défiler */
+@media (max-height:760px){.corps:has(>.famille){gap:12px}.corps:has(>.famille)>.scene{display:none}.corps:has(>.famille) .etoile-res{font-size:36px}}
+@media (max-height:660px) and (orientation:portrait){.corps:has(>.famille){padding-top:2px;padding-bottom:2px}.corps:has(>.famille) h1{font-size:1.5rem;margin:0}.corps:has(>.famille) .etoile-res{font-size:30px}.corps:has(>.famille) .texte p,.corps:has(>.famille)>.famille p{font-size:.95rem;line-height:1.3}.corps:has(>.famille)>.texte,.corps:has(>.famille)>.famille{padding-top:10px;padding-bottom:10px}.corps:has(>.famille)>.famille .btn{padding-top:8px;padding-bottom:8px}}
+@media (max-height:500px) and (orientation:landscape){.lecteur .corps:has(>.famille){flex-direction:row!important;align-items:center;gap:14px}.corps:has(>.famille)>.texte,.corps:has(>.famille)>.famille{flex:1 1 0;min-width:0;max-width:none}}
 </style>
 </head>
 <body>
