@@ -24,8 +24,8 @@ Un tour par heure, validé et mis en ligne en autonomie. Axes : amélioration co
 - [x] Confidentialité réécrite (9 parties) — tour 51 : responsable, enfants (RGPD art. 8 + loi Informatique et Libertés, 15 ans, aucune collecte), liste exacte des données gardées sur l'appareil (stockage local, pas de cookie), voix, données d'achat avec finalité / base légale (art. 6) / durée, sous-traitants (GitHub, paiement, Gmail) et transferts hors UE, droits (réponse sous un mois, CNIL), sécurité, modifications ; tableau lisible sur téléphone
 - [x] Propriété intellectuelle : page credits.html (Nunito et Literata OFL, voix ElevenLabs offre commerciale, émojis du système, Segond 1910 domaine public) + paragraphe droit d'auteur dans les mentions légales — tour 46
 - [x] Cases à cocher — tour 48 : acceptation des CGV avant d'ouvrir le paiement (bouton « Payer » grisé sans la case) ; renonciation à la rétractation demandée à l'activation seulement si l'achat a moins de 14 jours, avec « Pas maintenant » (c2/accord48.js)
-- [ ] Note au propriétaire : dépôt de la marque « Verset School » (INPI), assurance responsabilité civile professionnelle, statut juridique — décisions et frais pour lui
-- [ ] Accessibilité : déclaration simple (niveau visé, contact)
+- [x] Note au propriétaire — tour 57 : A_SAVOIR_AVANT_DE_VENDRE.md (statut et SIRET, marque à l'INPI, médiateur obligatoire, assurance RC Pro, choix du prestataire de paiement)
+- [x] Déclaration d'accessibilité — tour 57 : accessibilite.html (ce qui est en place, limites connues, contact), liens dans l'espace parents et les mentions légales, gardée hors connexion
 
 ## Audits (faits le 23/12)
 - [x] Contenu biblique : corrections appliquées (tour 1)
@@ -52,6 +52,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Joseph : l'émoji 🧥 ressemble à un manteau moderne ; à remplacer par une vraie tunique de plusieurs couleurs dans l'illustration (aucun émoji d'époque ne convient)
 
 ## Attend le propriétaire
+- Lire A_SAVOIR_AVANT_DE_VENDRE.md : statut, marque, médiateur, assurance, prestataire de paiement
 - Mentions légales (mentions-legales.html) et CGV (conditions.html) : nom ou raison sociale, forme juridique, adresse, SIREN/SIRET, TVA éventuelle, capital et RCS si société, téléphone, directeur de la publication ; prestataire de paiement (confidentialite.html) ; médiateur de la consommation (conditions.html) ; CGV : nom du prestataire de paiement, médiateur de la consommation
 - Confidentialité : valider les durées de conservation proposées (3 ans après la relation, 10 ans pour les factures) et vérifier les garanties de transfert hors UE de chaque prestataire (GitHub, paiement, Google)
 - [ ] Liens de paiement, `demo: false`, `modeCreateur: false`
@@ -59,6 +60,8 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Juridique (tour 57) : déclaration d'accessibilité + note « À savoir avant de vendre » pour le propriétaire
+- Sécurité (tour 56) : audit des contournements par un enfant — mode créateur impossible à activer sans le fichier de configuration, espace parents et achats toujours derrière le code, pause du temps d'écran qui résiste au bouton retour, à Échap, au rechargement et aux changements de profil (compteur commun à l'appareil) — c2/pause56.js ; rien à corriger, rien publié
 - Qualité (tour 55) : revue des réactions aux erreurs dans tous les jeux ; « L'arche de Noé » jouait deux sons d'erreur superposés et ne disait rien : maintenant un seul son et une phrase dite par le conteur pour les petits qui ne lisent pas (« Les moutons et les vaches, ce n'est pas pareil ! ») — ajoutée à PASTEUR.md (§ 24) ; c2/arche55.js
 - Juridique (tour 54) : conditions d'utilisation (cgu.html) ; espaces insécables devant ; : ! ? » dans les 5 pages légales (plus de ponctuation seule en début de ligne) — c2/cgu54.js, legal46 étendu
 - Sécurité (tour 53) : nouvel audit — toutes les insertions de HTML relues (uniquement des dessins fixes ou des couleurs filtrées, jamais de texte saisi), service worker relu (même origine seulement) ; bug trouvé et corrigé : « Tout effacer » oubliait la liste des activations, donc Premium payé disparaissait à la réouverture depuis le tour 47 (aucun acheteur touché : vente pas ouverte) — c2/effacer53.js
