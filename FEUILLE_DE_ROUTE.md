@@ -62,6 +62,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (tour 64) : écrans principaux vérifiés sur tablette en hauteur (768×1024) ; typographie française étendue à tous les textes de l'appli (espace fine insécable avant ? ! : ; » et après «) — plus de « ? » ou « ! » seul en début de ligne (ex. « Vrai ou faux ? », « Dans l'ordre ! » sur la grille des jeux) ; l'aide de « Verset en désordre » vérifiée avec un verset contenant « ? » (c2/typo64.js)
 - Juridique (tour 63) : crédits relus contre les fichiers réellement livrés (polices + licences OFL, 25 dossiers de voix, logo, icônes) : exacts ; ajout de la section « Créations propres à l'application » (© Witness Factory, renvoi à l'article 10 des CGU) pour protéger logo, dessins, récits adaptés, quiz et fiches
 - Sécurité (tour 62) : audit des insertions HTML (16 endroits : uniquement des dessins fixes de l'appli ou des couleurs filtrées) + test d'attaque par la mémoire partagée avec Verset School (prénom, avatar, couleurs, activations, réglages piégés) : aucun code exécuté, prénom affiché comme simple texte, pas de Premium obtenu, aucune erreur (c2/attaque62.js) — rien à corriger
 - Qualité (tour 61) : audit des 11 jeux sur petit téléphone (320 px) ; « Verset en désordre » — la zone du verset vide montre un repère pointillé « ✨ Le verset se construit ici » (disparaît au 1er mot), et en paysage elle n'est plus écrasée (120 px → la moitié de l'écran) ; descriptions de l'appli (manifest, page) relues : exactes

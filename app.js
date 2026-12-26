@@ -9,7 +9,7 @@ function h(tag, attrs, ...kids) {
     if (v == null || v === false) continue;
     if (k.startsWith("on")) el[k] = v; else if (k === "html") el.innerHTML = v; else el.setAttribute(k, v === true ? "" : v);
   }
-  for (const k of kids.flat(9)) if (k != null && k !== false) el.append(k.nodeType ? k : String(k));
+  for (const k of kids.flat(9)) if (k != null && k !== false) el.append(k.nodeType ? k : typo(String(k))); // typo : espaces insécables à la française (voir plus bas)
   return el;
 }
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1148,7 +1148,7 @@ function jeuPuzzle() {
     const morceaux = []; for (let k = 0; k < mots.length; k += taille) morceaux.push(mots.slice(k, k + taille).join(" "));
     let pos = 0, erreurs = 0, rates = 0;
     const cible = h("div", { class: "puzzle-zone", "aria-live": "polite" });
-    const aide = () => { tas.querySelectorAll(".mot").forEach(o => o.classList.toggle("indice", rates >= 2 && o.textContent === morceaux[pos])); };
+    const aide = () => { tas.querySelectorAll(".mot").forEach(o => o.classList.toggle("indice", rates >= 2 && o.textContent === typo(morceaux[pos]))); };
     const tas = h("div", { class: "mots" });
     shuffle(morceaux.map((m, k) => ({ m, k }))).forEach(({ m, k }) => {
       const b = h("button", { class: "mot" }, m);
