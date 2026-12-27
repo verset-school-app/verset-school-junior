@@ -1064,7 +1064,8 @@ function cartesNiveau(root) {
 new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && (n.matches?.(".choix") || n.querySelector?.(".choix"))) { cartesNiveau(n.parentNode || document); return; } }).observe(document.body, { childList: true, subtree: true });
 function coucheJeu(titre, couleurs, contenu) {
   const c = h("div", { class: "lecteur", style: `background:${grad(couleurs)};overflow:auto` },
-    h("div", { class: "haut" }, h("button", { class: "rond", "aria-label": "Fermer", onclick: () => { fermerCouche(); rendre(); } }, "✖"), h("h2", { style: "flex:1;text-shadow:0 2px 0 rgba(0,0,0,.2)" }, titre)),
+    // La barre du haut (✖) reste visible quand on fait défiler une longue liste (ex. les 42 histoires du puzzle).
+    h("div", { class: "haut", style: `position:sticky;top:0;z-index:5;background:linear-gradient(${couleurs[0]} 72%,transparent)` }, h("button", { class: "rond", "aria-label": "Fermer", onclick: () => { fermerCouche(); rendre(); } }, "✖"), h("h2", { style: "flex:1;text-shadow:0 2px 0 rgba(0,0,0,.2)" }, titre)),
     contenu);
   ouvrirCouche(c);
   return c;
