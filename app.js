@@ -1931,15 +1931,25 @@ function carteInfos(maj) {
 }
 
 /* ============ Temps d'écran ============ */
+// Compté par tranches de 15 s, et la fraction de minute est enregistrée : recharger la page
+// avant chaque minute pleine ne remet plus le compteur à zéro.
+let tempsVu = Date.now();
+document.addEventListener("visibilitychange", () => { tempsVu = Date.now(); });
 setInterval(() => {
+  const maintenant = Date.now(), ecart = maintenant - tempsVu;
+  tempsVu = maintenant;
   if (document.hidden || !S.profils.length) return;
+  const reste = Number.isFinite(S.tempsReste) ? Math.min(Math.max(S.tempsReste, 0), 60e3) : 0;
+  S.tempsReste = reste + Math.min(Math.max(ecart, 0), 20e3); // au plus 20 s par tranche (veille, horloge déréglée)
+  if (S.tempsReste < 60e3) return save();
+  S.tempsReste -= 60e3;
   const p = P();
   if (p.temps.jour !== today()) p.temps = { jour: today(), min: 0 };
   p.temps.min++; p.totalMin = (p.totalMin || 0) + 1; journal(p).min++;
   if (S.temps.jour !== today()) S.temps = { jour: today(), min: 0 };
   S.temps.min++; save();
   if (limiteAtteinte() && !document.querySelector(".pause")) pause();
-}, 60000);
+}, 15000);
 // Temps d'écran de l'appareil aujourd'hui (tous les enfants ensemble).
 const limiteAtteinte = () => !!S.reglages.limite && S.pauseLevee !== today() && S.temps.jour === today() && S.temps.min >= S.reglages.limite;
 function pause() {
