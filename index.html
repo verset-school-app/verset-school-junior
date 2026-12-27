@@ -600,7 +600,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
   .lecteur .haut{padding-top:calc(6px + var(--safe-t))} .lecteur .rond{width:52px;height:52px}
   .corps{gap:12px;padding:4px 16px} .scene{font-size:clamp(2.6rem,24vh,6rem)}
   .texte{font-size:clamp(1rem,4.6vh,1.3rem);padding:12px 16px} .verset{padding:14px} .verset q{font-size:clamp(1.05rem,5vh,1.4rem)}
-  .choix{grid-template-columns:repeat(3,1fr)} .choix .btn{min-height:56px}
+  .choix{grid-template-columns:repeat(3,minmax(0,1fr))} .choix .btn{min-height:56px}
   .bas{padding-top:4px;padding-bottom:calc(6px + var(--safe-b))} .bas .btn{min-height:52px}
   .onglets{padding:4px 12px calc(4px + var(--safe-b))} .onglet{flex-direction:row;gap:8px} .onglet b{font-size:1.5rem}
   .page{padding-bottom:calc(70px + var(--safe-b))}
@@ -701,6 +701,8 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .chemin-couche>.haut{position:sticky;top:0;z-index:5;background:linear-gradient(#38BDF8 75%,rgba(56,189,248,0))}
 /* En-tête : un prénom long passe à la ligne au lieu de pousser les étoiles hors de l'écran */
 .entete .salut{flex:1 1 auto;min-width:0}.entete .salut h1{white-space:nowrap;line-height:1.1}.entete .salut h1.coupe{white-space:normal;overflow-wrap:anywhere}.entete .etoiles{flex:0 0 auto}@media (max-width:360px){.entete .etoiles{padding:8px 12px;gap:4px}}
+/* Quiz en paysage sur petit téléphone : les 3 réponses tiennent dans la largeur (le 🔊 passe sous le texte) */
+@media (max-height:500px) and (max-width:699px){.choix:not(.longues):not(.niveaux){gap:8px}.choix:not(.longues):not(.niveaux) .rep{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:8px 10px;font-size:1.05rem;overflow-wrap:break-word;hyphens:auto}.choix:not(.longues):not(.niveaux) .rep .ecoute{margin-left:0;min-height:36px;min-width:44px;font-size:1.2rem}}
 </style>
 </head>
 <body>
