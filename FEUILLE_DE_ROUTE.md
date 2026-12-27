@@ -65,6 +65,8 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Juridique (tour 90) : crédits et licences vérifiés contre les fichiers réellement fournis (Nunito et Literata en OFL 1.1, textes de licence présents et liés, copyrights identiques) ; émojis du système et sons générés : rien à créditer de plus. Rien à corriger
+- Sécurité (tour 89) : test d'attaque sur la mémoire de l'appareil (11 cas : données illisibles, types faux, prénom piégé en HTML, Premium trafiqué, code parent abîmé), en mode vente : l'appli démarre toujours, n'exécute rien, et un Premium falsifié n'est pas accepté. Rien à corriger (c2/memoire89.js ajouté à la suite)
 - Qualité (tour 88) : texte agrandi dans les jeux, l'accueil et l'espace parents (130 % et 160 %, 3 formats) : à 160 %, les onglets du bas débordaient (« Histoires » et « Parents » coupés) et, dans « Dans l'ordre », les cases d'images dépassaient l'écran sur petit téléphone. Tailles plafonnées sans rien changer à la taille normale (c2/grand88.js, c2/ordre88b.js)
 - Juridique (tour 87) : déclaration d'accessibilité mise à jour : « Texte agrandi » (tour 85) dans ce qui est en place ; limite ajoutée en toute transparence : zoom à deux doigts désactivé (choix du 24/12), avec le réglage de taille du texte comme solution
 - Sécurité (tour 86) : audit des endroits qui construisent de l'affichage (innerHTML) : contenus fixes ou filtrés (couleurs du coloriage). Rien à corriger
