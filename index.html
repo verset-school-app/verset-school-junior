@@ -703,6 +703,10 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 .entete .salut{flex:1 1 auto;min-width:0}.entete .salut h1{white-space:nowrap;line-height:1.1}.entete .salut h1.coupe{white-space:normal;overflow-wrap:anywhere}.entete .etoiles{flex:0 0 auto}@media (max-width:360px){.entete .etoiles{padding:8px 12px;gap:4px}}
 /* Quiz en paysage sur petit téléphone : les 3 réponses tiennent dans la largeur (le 🔊 passe sous le texte) */
 @media (max-height:500px) and (max-width:699px){.choix:not(.longues):not(.niveaux){gap:8px}.choix:not(.longues):not(.niveaux) .rep{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:8px 10px;font-size:1.05rem;overflow-wrap:break-word;hyphens:auto}.choix:not(.longues):not(.niveaux) .rep .ecoute{margin-left:0;min-height:36px;min-width:44px;font-size:1.2rem}}
+/* Arche de Noé : arche, consigne et animaux toujours empilés (en paysage large, la mise en ligne cachait l'arche et coupait des animaux) */
+.lecteur .corps:has(>.animaux),.corps:has(>.animaux){flex-direction:column!important;align-items:center}.corps:has(>.animaux)>.texte{flex:none!important;max-width:min(92vw,640px)}
+/* Arche de Noé en paysage sur petit téléphone : arche et consigne plus compactes pour laisser la place aux animaux */
+@media (max-height:420px) and (orientation:landscape){.corps:has(>.animaux) .arche{height:58px;width:min(40vw,220px)}.corps:has(>.animaux)>.texte{padding:6px 12px!important;font-size:.95rem!important}.corps:has(>.animaux){gap:8px}}
 </style>
 </head>
 <body>

@@ -1095,7 +1095,14 @@ function ajusteGrille(grille, n, sel, max = 150) {
     const g = 10, W = Math.min(innerWidth - 36, grille.parentElement.getBoundingClientRect().width - 8, 900), H = innerHeight - grille.getBoundingClientRect().top - 18;
     let best = null;
     for (let c = 2; c <= n; c++) { if (n % c) continue; const rg = n / c, t = Math.min((W - (c - 1) * g) / c, (H - (rg - 1) * g) / rg); if (!best || t > best.t) best = { c, t }; }
-    const t = Math.max(40, Math.min(max, Math.floor(best.t)));
+    let t = Math.max(40, Math.min(max, Math.floor(best.t)));
+    // Trop peu de hauteur (paysage sur petit téléphone) : on garde des cases de 40 px au moins, mais sans jamais
+    // dépasser la largeur de l'écran — mieux vaut faire défiler vers le bas que couper des cartes sur le côté.
+    if (best.c * t + (best.c - 1) * g > W) {
+      let c = best.c;
+      while (c > 2 && c * t + (c - 1) * g > W) { c--; while (c > 2 && n % c) c--; }
+      best = { c, t }; t = Math.max(40, Math.min(max, Math.floor((W - (c - 1) * g) / c)));
+    }
     grille.style.gridTemplateColumns = `repeat(${best.c}, ${t}px)`; grille.style.width = grille.style.maxWidth = (best.c * t + (best.c - 1) * g) + "px";
     grille.querySelectorAll(sel).forEach(a => a.style.fontSize = Math.round(t * .5) + "px");
   };
