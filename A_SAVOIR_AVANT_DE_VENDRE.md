@@ -21,3 +21,13 @@ Stripe ou Lemon Squeezy (ou équivalent) : leur nom va dans les conditions de ve
 
 ## 6. Ce qui est déjà prêt dans l'application
 Mentions légales, conditions de vente, conditions d'utilisation, confidentialité (RGPD, enfants), crédits et licences, accessibilité : il ne reste qu'à remplir les champs [À COMPLÉTER] et à faire relire le tout par un professionnel du droit.
+
+## L'e-mail envoyé après l'achat (à régler avec ton prestataire de paiement)
+La loi demande qu'après un achat en ligne, le client reçoive une confirmation écrite qu'il peut garder (un e-mail suffit). Pour un contenu numérique comme Premium, cette confirmation doit aussi rappeler qu'en l'activant tout de suite, il renonce à son droit de rétractation. Les conditions de vente promettent que l'e-mail d'activation le fait. Modèle à coller dans l'e-mail automatique :
+
+> Merci pour votre achat de Verset School Junior Premium (offre : …, prix : …).
+> Votre lien d'activation : … (à ouvrir sur l'appareil de l'enfant, dans les 90 jours).
+> Droit de rétractation : vous pouvez changer d'avis pendant 14 jours tant que vous n'avez pas activé Premium. Au moment d'activer, l'application vous demande de confirmer que vous voulez en profiter tout de suite et que vous renoncez à ce droit ; cet e-mail vous sert de confirmation écrite de cet accord.
+> Conditions de vente : https://verset-school-app.github.io/verset-school-junior/conditions.html
+
+À faire valider par un professionnel du droit, comme le reste.

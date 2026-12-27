@@ -52,6 +52,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Joseph : l'émoji 🧥 ressemble à un manteau moderne ; à remplacer par une vraie tunique de plusieurs couleurs dans l'illustration (aucun émoji d'époque ne convient)
 
 ## Attend le propriétaire
+- Régler l'e-mail automatique envoyé après l'achat chez le prestataire de paiement, avec le modèle de A_SAVOIR_AVANT_DE_VENDRE.md (confirmation écrite de la renonciation au droit de rétractation)
 - Mentions légales (tour 75) : la loi demande aussi le téléphone de l'hébergeur (GitHub) — champ [À COMPLÉTER] ajouté, à relever sur github.com (je ne l'invente pas)
 - CGV (tour 72) : décider combien d'appareils un achat Premium couvre. Aujourd'hui, techniquement, le même lien s'active sur autant d'appareils qu'on veut (sans serveur, l'appli ne peut pas compter) ; la durée part de la 1re activation sur chaque appareil, au plus tard 90 jours après la création du lien. « Tout le foyer » est le plus simple et honnête ; « 1 appareil » ne pourrait pas être contrôlé. Remplir le champ [À COMPLÉTER] de conditions.html, article Premium
 - Crédits (tour 63) : la page indique « © 2026 Witness Factory » pour les créations de l'appli — à corriger si le titulaire des droits est une autre personne ou société. À savoir : une partie des textes et dessins a été produite avec l'aide d'une IA ; leur protection par le droit d'auteur est discutée, d'où l'intérêt de déposer la marque « Verset School » à l'INPI (voir A_SAVOIR_AVANT_DE_VENDRE.md)
@@ -64,6 +65,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Juridique (tour 84) : CGV relues (prix cohérents avec config.js, pas de renouvellement automatique, rétractation, garantie, médiation). Ajout : l'e-mail d'activation sert de confirmation écrite de l'accord de renonciation (exigence de confirmation sur support durable) ; modèle d'e-mail pour le prestataire dans A_SAVOIR_AVANT_DE_VENDRE.md
 - Sécurité (tour 83) : security.txt valide (expire dans moins d'un an, comme recommandé) ; note : la norme le cherche à la racine du domaine (verset-school-app.github.io/.well-known/), qui n'appartient pas à ce dépôt — à placer là le jour d'un nom de domaine propre. SECURITE.md (public) réorganisé : phrase périmée sur l'affichage en cadre corrigée (protégé depuis le tour 80), doublon sur la date du téléphone fusionné et reformulé sans « mode d'emploi », protections des tours 68 à 80 rangées dans « Ce que l'application protège »
 - Qualité (tour 82) : listes longues des jeux (puzzle, puzzle image : 42 histoires ; coloriage) vérifiées sur 4 formats : tout s'atteint. Défaut : en descendant dans la liste, le bouton ✖ disparaissait (comme « Mon chemin » au tour 70) — la barre du haut reste maintenant visible dans tous les jeux (c2/listes82.js : ✖ visible et touchable en bas de liste)
 - Juridique (tour 81) : CGU article 5 « Ce qui est interdit » — ajout : afficher l'appli dans un autre site ou une autre application (cadre) ou la présenter comme sienne ; partager l'adresse officielle reste permis. Appuie la protection technique du tour 80
