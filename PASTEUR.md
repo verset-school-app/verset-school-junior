@@ -38,3 +38,5 @@ Pour chacune des 42 histoires, trois textes originaux (ce ne sont pas des verset
 Quand l'enfant touche deux animaux différents, le conteur dit par exemple : « Les lions et les moutons, ce n'est pas pareil ! Cherche deux animaux pareils. » (phrase de jeu, sans contenu biblique)
 
 - (tour 71) Espace parents, textes pour les adultes : « Vous pouvez utiliser une calculatrice. » et « ⚠️ Le code a été remplacé avec « Code oublié ? » le [date]. Si ce n'était pas vous, choisissez un nouveau code. »
+
+- (tour 75) Espace parents › Informations : « La voix du conteur est une voix de synthèse, créée par intelligence artificielle (ElevenLabs) : ce n'est pas une personne réelle. Les autres passages sont lus par la voix de l'appareil. »
