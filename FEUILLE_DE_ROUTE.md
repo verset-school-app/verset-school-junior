@@ -65,6 +65,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Sécurité (tour 95) : liens qui ouvrent un nouvel onglet (pages légales et appli) : tous protégés (noopener) ; le lien de paiement n'est ouvert que s'il commence par https:// ; manifest.json limité au site (scope, start_url, id relatifs), sans ressource externe. Rien à corriger
 - Qualité (tour 94) : téléphone en mode sombre avec l'assombrissement automatique des sites de Chrome : l'appli était assombrie de force (fond brun, bandeau illisible, couleurs des cartes faussées). Les 7 pages déclarent maintenant n'avoir qu'un thème clair (meta color-scheme « only light ») : elles gardent leurs vraies couleurs (c2/sombre94b.js)
 - Juridique (tour 93) : liens entre les 6 pages légales unifiés : chaque page renvoie à l'appli et aux 5 autres (avant, « Accessibilité » n'était accessible que depuis les mentions légales, et les crédits et l'accessibilité ne renvoyaient pas aux conditions de vente). Les 6 pages portent bien l'avertissement « Projet à faire valider » (c2/liens93.js)
 - Sécurité (tour 92) : relecture de la mémoire hors connexion (sw.js) : réponses gardées seulement si complètes et du site, jamais l'adresse avec un code d'activation, anciennes versions effacées, voix à part. Durci : une réponse obtenue après une redirection n'est plus gardée (Safari refuse de l'afficher ensuite). Test c2/redir92.js
