@@ -65,6 +65,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Sécurité (tour 92) : relecture de la mémoire hors connexion (sw.js) : réponses gardées seulement si complètes et du site, jamais l'adresse avec un code d'activation, anciennes versions effacées, voix à part. Durci : une réponse obtenue après une redirection n'est plus gardée (Safari refuse de l'afficher ensuite). Test c2/redir92.js
 - Qualité (tour 91) : chargement mesuré sur connexion mobile lente (1,6 Mb/s, 150 ms) : 375 Ko non compressés (environ 3 fois moins une fois compressés par GitHub Pages), appli visible en 3 s ; la police Literata n'est chargée qu'au besoin. Ouverture animée testée à 100 % et 160 % sur 3 formats : bouton « Passer » visible et touchable. Rien à corriger
 - Juridique (tour 90) : crédits et licences vérifiés contre les fichiers réellement fournis (Nunito et Literata en OFL 1.1, textes de licence présents et liés, copyrights identiques) ; émojis du système et sons générés : rien à créditer de plus. Rien à corriger
 - Sécurité (tour 89) : test d'attaque sur la mémoire de l'appareil (11 cas : données illisibles, types faux, prénom piégé en HTML, Premium trafiqué, code parent abîmé), en mode vente : l'appli démarre toujours, n'exécute rien, et un Premium falsifié n'est pas accepté. Rien à corriger (c2/memoire89.js ajouté à la suite)

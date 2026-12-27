@@ -1,7 +1,7 @@
 // Verset School Junior : fonctionne hors connexion (en voiture, en avion…) et se met à jour dès qu'internet revient.
 // Les voix du conteur (audio/) sont gardées dans un cache à part, au fur et à mesure qu'elles sont écoutées
 // (ou toutes d'un coup depuis l'espace parents). Ce cache n'est pas effacé à chaque nouvelle version.
-const CACHE = "vs-junior-v92";
+const CACHE = "vs-junior-v93";
 // À la mise en ligne des voix réenregistrées (A_REENREGISTRER), passer à "vs-junior-audio-2" pour remplacer les anciennes.
 const AUDIO = "vs-junior-audio-1";
 const FILES = ["./", "./index.html", "./config.js", "./histoires.js", "./fiches.js", "./app.js", "./manifest.json", "./logo.svg", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./confidentialite.html", "./conditions.html", "./mentions-legales.html", "./credits.html", "./cgu.html", "./accessibilite.html", "./fonts/nunito-latin.woff2", "./fonts/literata-latin.woff2"];
@@ -9,8 +9,9 @@ self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c =>
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("vs-junior") && x !== CACHE && x !== AUDIO).map(x => caches.delete(x)))).then(() => self.clients.claim()));
 });
-// Seules les réponses complètes et venant du site lui-même sont gardées.
-const bonne = r => r && r.status === 200 && r.type === "basic";
+// Seules les réponses complètes et venant du site lui-même sont gardées. Jamais une réponse obtenue après une
+// redirection : Safari (iPhone, iPad) refuse d'afficher une page servie ainsi depuis la mémoire hors connexion.
+const bonne = r => r && r.status === 200 && r.type === "basic" && !r.redirected;
 // Safari (iPhone, iPad) demande les sons par morceaux et exige une réponse 206 : on découpe le fichier gardé.
 async function morceau(r, plage) {
   const buf = await r.arrayBuffer(), len = buf.byteLength;
