@@ -2117,12 +2117,24 @@ async function telechargerVoix(bouton) {
 }
 
 /* ============ Démarrage ============ */
-rendre();
-document.addEventListener("visibilitychange", () => { if (document.hidden) tais(); });
-if (S.profils.length && limiteAtteinte()) pause();
-try { if (history.state && history.state.couche) history.replaceState({ garde: 1 }, ""); else garde(); } catch {}
-if (S.reglages.intro !== false) intro(() => {});
-recalculePremium().then(change => { if (change) rendre(); }).catch(() => {});
-licenceDansLien();
-addEventListener("hashchange", licenceDansLien);
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+// Affichée dans le cadre d'un autre site (iframe), l'appli refuse de démarrer : un site tiers ne peut ni la faire
+// passer pour la sienne, ni piéger un clic sur le code parent ou l'achat. GitHub Pages ne permet pas d'envoyer
+// l'en-tête qui l'interdit, d'où ce contrôle. Le mode créateur l'autorise pour la page de test.
+const dansUnCadre = (() => { try { return window.top !== window.self; } catch { return true; } })();
+if (dansUnCadre && !CFG.modeCreateur) {
+  app.replaceChildren(h("div", { class: "center", style: "min-height:100vh;padding:40px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;max-width:420px;margin:0 auto" },
+    h("div", { style: "font-size:4rem", "aria-hidden": "true" }, "🕊️"),
+    h("h1", {}, "Verset School Junior"),
+    h("p", {}, "Pour jouer en toute sécurité, ouvre l'application depuis son adresse officielle."),
+    h("a", { class: "btn violet large", style: "text-decoration:none;width:100%;max-width:340px;min-height:0", href: location.href.split("#")[0], target: "_top", rel: "noopener" }, "Ouvrir Verset School Junior")));
+} else {
+  rendre();
+  document.addEventListener("visibilitychange", () => { if (document.hidden) tais(); });
+  if (S.profils.length && limiteAtteinte()) pause();
+  try { if (history.state && history.state.couche) history.replaceState({ garde: 1 }, ""); else garde(); } catch {}
+  if (S.reglages.intro !== false) intro(() => {});
+  recalculePremium().then(change => { if (change) rendre(); }).catch(() => {});
+  licenceDansLien();
+  addEventListener("hashchange", licenceDansLien);
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+}

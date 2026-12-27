@@ -40,3 +40,5 @@ Quand l'enfant touche deux animaux différents, le conteur dit par exemple : « 
 - (tour 71) Espace parents, textes pour les adultes : « Vous pouvez utiliser une calculatrice. » et « ⚠️ Le code a été remplacé avec « Code oublié ? » le [date]. Si ce n'était pas vous, choisissez un nouveau code. »
 
 - (tour 75) Espace parents › Informations : « La voix du conteur est une voix de synthèse, créée par intelligence artificielle (ElevenLabs) : ce n'est pas une personne réelle. Les autres passages sont lus par la voix de l'appareil. »
+
+- (tour 80) Écran affiché seulement si l'appli est ouverte dans le cadre d'un autre site : « Pour jouer en toute sécurité, ouvre l'application depuis son adresse officielle. » / bouton « Ouvrir Verset School Junior »
