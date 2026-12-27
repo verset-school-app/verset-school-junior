@@ -52,6 +52,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Joseph : l'émoji 🧥 ressemble à un manteau moderne ; à remplacer par une vraie tunique de plusieurs couleurs dans l'illustration (aucun émoji d'époque ne convient)
 
 ## Attend le propriétaire
+- CGV (tour 72) : décider combien d'appareils un achat Premium couvre. Aujourd'hui, techniquement, le même lien s'active sur autant d'appareils qu'on veut (sans serveur, l'appli ne peut pas compter) ; la durée part de la 1re activation sur chaque appareil, au plus tard 90 jours après la création du lien. « Tout le foyer » est le plus simple et honnête ; « 1 appareil » ne pourrait pas être contrôlé. Remplir le champ [À COMPLÉTER] de conditions.html, article Premium
 - Crédits (tour 63) : la page indique « © 2026 Witness Factory » pour les créations de l'appli — à corriger si le titulaire des droits est une autre personne ou société. À savoir : une partie des textes et dessins a été produite avec l'aide d'une IA ; leur protection par le droit d'auteur est discutée, d'où l'intérêt de déposer la marque « Verset School » à l'INPI (voir A_SAVOIR_AVANT_DE_VENDRE.md)
 - Promesse « nouvelles histoires ajoutées régulièrement » retirée de l'écran Premium (tour 60) : à remettre seulement si tu t'engages sur un rythme réel (sinon risque de pratique commerciale trompeuse)
 - Lire A_SAVOIR_AVANT_DE_VENDRE.md : statut, marque, médiateur, assurance, prestataire de paiement
@@ -62,6 +63,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Juridique (tour 72) : CGV comparées au contenu réel (42 histoires dont 5 gratuites, personnages, coloriages, 4 profils : cohérent) ; manque : rien sur plusieurs appareils / changement d'appareil — paragraphe ajouté avec champ [À COMPLÉTER] (choix commercial du propriétaire)
 - Sécurité (tour 71) : « Code oublié ? » contournait le code parent avec la même petite multiplication que la première visite (ex. treize fois quatre) — maintenant deux nombres à deux chiffres (21–98 × 13–49, calculatrice permise) ; quand le code est remplacé ainsi, l'espace parents affiche un avertissement daté pendant 30 jours (« Si ce n'était pas vous… »), effacé quand le parent change le code (c2/oubli71.js)
 - Qualité (tour 70) : revue sur petit téléphone de Prières, Histoire du soir, Mon chemin, Mes versets ; « Mon chemin » défilait jusqu'à l'étape en cours et cachait le bouton ✖ (sur petit téléphone et en paysage) — barre du haut maintenant collée en haut (c2/chemin70.js, 4 formats). Versets commençant par une minuscule (Genèse 9:13, Luc 2:11…) : fidèles à la source UBS, laissés tels quels
 - Juridique (tour 69) : confidentialité relue contre le fonctionnement réel — corrigé : « Tout effacer » garde l'accès Premium (depuis le tour 53), la page le dit maintenant ; ajouté : la copie hors connexion (pages, images, voix, sans donnée personnelle) dans la liste de ce qui reste sur l'appareil ; mention cookies / stockage local déjà juste
