@@ -699,6 +699,8 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid rgba(123,92,2
 @media (max-height:500px) and (orientation:landscape){.lecteur .corps:has(>.famille){flex-direction:row!important;align-items:center;gap:14px}.corps:has(>.famille)>.texte,.corps:has(>.famille)>.famille{flex:1 1 0;min-width:0;max-width:none}}
 /* Mon chemin : l'écran défile jusqu'à l'étape en cours ; la barre du haut (✖) reste visible */
 .chemin-couche>.haut{position:sticky;top:0;z-index:5;background:linear-gradient(#38BDF8 75%,rgba(56,189,248,0))}
+/* En-tête : un prénom long passe à la ligne au lieu de pousser les étoiles hors de l'écran */
+.entete .salut{flex:1 1 auto;min-width:0}.entete .salut h1{white-space:nowrap;line-height:1.1}.entete .salut h1.coupe{white-space:normal;overflow-wrap:anywhere}.entete .etoiles{flex:0 0 auto}@media (max-width:360px){.entete .etoiles{padding:8px 12px;gap:4px}}
 </style>
 </head>
 <body>

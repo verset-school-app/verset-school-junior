@@ -245,10 +245,22 @@ function barre() {
 }
 function entete() {
   const p = P();
-  return h("header", { class: "entete" },
+  const e = h("header", { class: "entete" },
     h("button", { class: "avatar", "aria-label": "Changer d'enfant", onclick: choisirProfil }, p.avatar),
-    h("div", {}, h("p", { class: "muted small" }, "Bonjour"), h("h1", {}, p.nom + " !")),
+    h("div", { class: "salut" }, h("p", { class: "muted small" }, "Bonjour"), h("h1", {}, p.nom + " !")),
     h("div", { class: "etoiles", "aria-label": pluriel(p.etoiles, "étoile") }, "⭐ ", p.etoiles));
+  requestAnimationFrame(() => ajusteNom(e));
+  return e;
+}
+addEventListener("resize", () => { const e = document.querySelector(".entete"); if (e) ajusteNom(e); });
+// Un prénom long rétrécit pour tenir sur une ligne (jusqu'à 15 px) ; s'il ne tient toujours pas, il passe à la ligne.
+function ajusteNom(e) {
+  const t = e.querySelector(".salut h1");
+  if (!t || !t.isConnected) return;
+  t.style.fontSize = ""; t.classList.remove("coupe");
+  let px = Math.floor(parseFloat(getComputedStyle(t).fontSize));
+  while (t.scrollWidth > t.clientWidth + 1 && px > 15) { px -= 1; t.style.fontSize = px + "px"; }
+  if (t.scrollWidth > t.clientWidth + 1) t.classList.add("coupe");
 }
 // Couche plein écran (lecteur, jeux) : le bouton retour d'Android la ferme.
 // Chaque écran a sa « génération » : un minuteur lancé dans un écran fermé ne fait plus rien.
