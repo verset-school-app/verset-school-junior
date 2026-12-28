@@ -1,15 +1,16 @@
 // Verset School Junior : fonctionne hors connexion (en voiture, en avion…) et se met à jour dès qu'internet revient.
 // Les voix du conteur (audio/) sont gardées dans un cache à part, au fur et à mesure qu'elles sont écoutées
 // (ou toutes d'un coup depuis l'espace parents). Ce cache n'est pas effacé à chaque nouvelle version.
-const CACHE = "vs-junior-v103";
+const CACHE = "vs-junior-v105";
 // À la mise en ligne des voix réenregistrées (A_REENREGISTRER), passer à "vs-junior-audio-2" pour remplacer les anciennes.
 const AUDIO = "vs-junior-audio-1";
+const ILLUS = "vs-junior-illus-1";
 const FILES = ["./", "./index.html", "./config.js", "./histoires.js", "./fiches.js", "./app.js", "./manifest.json", "./logo.svg", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./confidentialite.html", "./conditions.html", "./mentions-legales.html", "./credits.html", "./cgu.html", "./accessibilite.html", "./fonts/nunito-latin.woff2", "./fonts/literata-latin.woff2"];
 // À l'installation d'une nouvelle version, les fichiers sont redemandés au site (cache: "reload") : jamais une copie
 // gardée par le navigateur (jusqu'à 10 minutes sur GitHub Pages), qui mélangerait ancienne et nouvelle version.
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u, { cache: "reload" }))))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("vs-junior") && x !== CACHE && x !== AUDIO).map(x => caches.delete(x)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("vs-junior") && x !== CACHE && x !== AUDIO && x !== ILLUS).map(x => caches.delete(x)))).then(() => self.clients.claim()));
 });
 // Seules les réponses complètes et venant du site lui-même sont gardées. Jamais une réponse obtenue après une
 // redirection : Safari (iPhone, iPad) refuse d'afficher une page servie ainsi depuis la mémoire hors connexion.
@@ -34,6 +35,12 @@ self.addEventListener("fetch", e => {
     const plage = req.headers.get("range");
     e.respondWith(caches.open(AUDIO).then(c => c.match(cle).then(m => m || fetch(cle).then(r => { if (bonne(r) && /^audio\//.test(r.headers.get("content-type") || "")) c.put(cle, r.clone()); return r; })))
       .then(r => plage && r.status === 200 ? morceau(r, plage) : r));
+    return;
+  }
+  if (url.pathname.includes("/illus/")) {
+    // Les illustrations ne changent pas : gardées à la première lecture, puis servies sans réseau.
+    const cle = url.origin + url.pathname;
+    e.respondWith(caches.open(ILLUS).then(c => c.match(cle).then(m => m || fetch(cle).then(r => { if (bonne(r) && /^image\//.test(r.headers.get("content-type") || "")) c.put(cle, r.clone()); return r; }))));
     return;
   }
   // Réseau d'abord (pour avoir la dernière version), mais si le réseau traîne plus de 3 secondes

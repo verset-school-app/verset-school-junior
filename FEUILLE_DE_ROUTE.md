@@ -48,8 +48,10 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Réenregistrer les 27 passages corrigés (liste `A_REENREGISTRER` dans app.js, texte prêt dans `outils/a_reenregistrer.txt`, ordre dans `outils/a_reenregistrer_ordre.json`) puis vider la liste
 - [ ] Voix des nouvelles histoires : jericho, peche, marthe, babel, jacob, pentecote, prison, fournaise, temple, naaman, veuve, nehemie, josias, ethiopien, emmaus, toit, magdala (liste `SANS_VOIX` dans index.html ; d'ici là : voix de l'appareil)
 
-## Pour les vraies illustrations (janvier)
-- [ ] Joseph : l'émoji 🧥 ressemble à un manteau moderne ; à remplacer par une vraie tunique de plusieurs couleurs dans l'illustration (aucun émoji d'époque ne convient)
+## Illustrations peintes (priorité du propriétaire depuis le 28/12)
+- Fait : les 5 histoires gratuites sont entièrement peintes (Création 6, Noé 6, David 5, Noël 5, Jésus et les enfants 5 : 27 images, `illus/<id>-<n>.webp`, 1200×800).
+- Méthode : flux ElevenLabs « Verset School Junior – illustrations », modèle gpt-image-2.5-sunburst 3:2, la page 1 de chaque histoire sert de modèle aux suivantes ; chaque image est regardée avant d'être gardée.
+- Ensuite : histoires Premium les plus lues (Moïse, Jonas, Daniel, Zachée, la brebis perdue…), puis couvertures de toutes les histoires, puis l'ouverture. Budget : environ 510 crédits par image ; recharge le 28/01.
 
 ## Attend le propriétaire
 - Accessibilité : faire confirmer par le juriste si l'éditeur relève de l'exemption « microentreprise » de la directive européenne sur l'accessibilité (accessibilite.html, « Cadre légal »)

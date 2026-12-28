@@ -42,3 +42,13 @@ Quand l'enfant touche deux animaux différents, le conteur dit par exemple : « 
 - (tour 75) Espace parents › Informations : « La voix du conteur est une voix de synthèse, créée par intelligence artificielle (ElevenLabs) : ce n'est pas une personne réelle. Les autres passages sont lus par la voix de l'appareil. »
 
 - (tour 80) Écran affiché seulement si l'appli est ouverte dans le cadre d'un autre site : « Pour jouer en toute sécurité, ouvre l'application depuis son adresse officielle. » / bouton « Ouvrir Verset School Junior »
+
+## 25. Illustrations peintes (nouveau, dossier `illus/`)
+Règle suivie : Dieu n'est jamais représenté en personne, seulement par la lumière (ou l'arc-en-ciel). Jésus est représenté (homme d'environ 30 ans, sans auréole).
+- **Création** (6 images) : page 5, Adam et Ève vus de loin, cachés jusqu'aux épaules par les plantes. Convient-il ?
+- **Noé** (6 images) : la famille de Noé = sa femme, ses 3 fils et leurs 3 femmes (Genèse 7:13).
+- Les histoires suivantes (David, Noël, Jésus et les enfants) : représentation de l'ange (jeune personne avec des ailes) et de Jésus à valider.
+- **David** (5 images) : page 5, Goliath tombe en arrière dans un nuage de poussière, sans blessure ni sang visibles. Page 3 : souvenir du lion et de l'ours dans une bulle.
+- **Noël** (5 images) : page 5, les mages trouvent Jésus petit enfant (environ 1 an) dans une maison (Matthieu 2:11), pas dans l'étable.
+- **Jésus et les enfants** (5 images) : page 5, enfants de toutes origines, avec une place libre à côté de Jésus pour l'enfant qui lit.
+

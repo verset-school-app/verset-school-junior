@@ -534,6 +534,18 @@ function ecranPrieres() {
 }
 
 // Une scène de 5 images ou plus ne doit jamais dépasser de l'écran : on réduit la taille juste ce qu'il faut.
+// Illustrations peintes : histoire → nombre de pages illustrées (fichiers illus/<id>-<page>.webp).
+// Une histoire absente de la liste garde ses émojis animés.
+const ILLUS = { creation: 6, noe: 6, david: 5, noel: 5, enfants: 5 };
+function illustration(id, i) {
+  if (!(i < (ILLUS[id] || 0))) return null;
+  const img = h("img", { src: `illus/${id}-${i + 1}.webp`, alt: "", decoding: "async", draggable: "false" });
+  // Si l'image ne se charge pas (hors connexion, jamais vue), on garde un cadre doux plutôt qu'une icône cassée.
+  img.onerror = () => img.parentElement && img.parentElement.classList.add("vide");
+  img.onload = () => img.parentElement && img.parentElement.classList.add("prete");
+  img.onclick = () => { img.classList.remove("hop"); void img.offsetWidth; img.classList.add("hop"); SONS.pop(2); };
+  return img;
+}
 function ajusteScene(sc) {
   const fit = () => {
     if (!sc.isConnected) return removeEventListener("resize", fit);
@@ -579,14 +591,15 @@ function lireHistoire(hist, soir = false) {
       const pg = hist.pages[i];
       changeFx(pg.anim);
       const jouerSon = () => pg.son && SONS[pg.son[1]] ? SONS[pg.son[1]]() : SONS.pop(Math.random() * 8);
-      const sc = h("div", { class: "scene" + (MOUVEMENT[pg.anim] ? " " + MOUVEMENT[pg.anim] : ""), "aria-hidden": "true" }, pg.scene.split(" ").map((e, k) => {
+      const illu = illustration(hist.id, i);
+      const sc = illu ? h("div", { class: "scene illu", "aria-hidden": "true" }, illu) : h("div", { class: "scene" + (MOUVEMENT[pg.anim] ? " " + MOUVEMENT[pg.anim] : ""), "aria-hidden": "true" }, pg.scene.split(" ").map((e, k) => {
         // L'arche de Noé : notre dessin en bois plutôt que l'émoji 🚢, qui s'affiche en paquebot moderne.
         const s = e === "🚢" ? h("span", { class: "em-arche", style: `animation-delay:${k * .12}s`, html: ARCHE_SVG }) : h("span", { style: `animation-delay:${k * .12}s` }, e);
         s.onclick = () => { s.classList.remove("hop"); void s.offsetWidth; s.classList.add("hop"); SONS.pop(k * 3); };
         return s;
       }));
       corps.append(sc, h("p", { class: "texte" }, typo(pg.texte)));
-      ajusteScene(sc);
+      if (!illu) ajusteScene(sc);
       texteCourant = (i === 0 ? hist.titre + ". " : "") + pg.texte;
       fichier = fichierConteur(hist.id, i);
       if (pg.son && !soir) {
