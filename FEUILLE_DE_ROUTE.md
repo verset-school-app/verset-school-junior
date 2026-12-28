@@ -67,6 +67,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (tour 115) : réglage « réduire les animations » du téléphone (avec animations et ouverture activées dans l'appli) : ouverture sautée, aucune animation à l'accueil, dans une histoire (5 pages) ni dans un jeu. Respecté, rien à corriger (c2/mouv115.js)
 - Juridique (tour 114) : confidentialité, données de l'acheteur relues : tableau données / finalité / base légale (article 6 du RGPD) / durée (e-mail : relation + 3 ans ; factures : 10 ans), paiement chez le prestataire (pas de numéro de carte), transferts hors UE encadrés (à vérifier par prestataire), droits (accès, rectification, effacement, limitation, opposition, portabilité), réponse sous un mois, réclamation CNIL. Complet, rien à corriger
 - Sécurité (tour 113) : contrôle de non-régression après les tours 96–112 : CSP inchangée (index.html : script-src 'self' ; 6 pages légales : script-src 'none'), aucun eval / new Function / document.write / insertAdjacentHTML / minuterie en texte, aucun gestionnaire en attribut HTML. Rien à corriger
 - Qualité (tour 112) : accessibilité clavier et lecteur d'écran : à la fermeture d'une fenêtre (Échap, bouton « Fermer », toucher le fond, fenêtre remplacée par une autre), le curseur revient sur le bouton qui l'avait ouverte, au lieu de repartir du haut de la page (c2/focus112.js)
