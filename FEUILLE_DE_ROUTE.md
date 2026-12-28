@@ -65,6 +65,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Sécurité (tour 98) : recherche de secrets dans le dépôt public, fichiers actuels et tout l'historique (clés privées, clés d'API ElevenLabs, paiement ou GitHub) : aucun. L'outil de licences range la clé privée dans le dossier personnel (~/.verset-junior, droits 600), hors du dépôt, et .gitignore bloque *.pem. Rien à corriger
 - Qualité (tour 97) : écran le plus étroit (téléphone pliant fermé, 280 px) et grande tablette (1366 px) : 42 histoires et tous les jeux sans débordement. Un seul défaut à 280 px : la 5e pastille de la carte « Mon chemin » était coupée ; pastilles un peu plus petites sous 300 px (c2/chemin97.js, 6 formats)
 - Juridique (tour 96) : confidentialité : « pas de traceur » et « ce ne sont pas des cookies » étaient inexacts au sens de la CNIL (le stockage local est un traceur). Reformulé : pas de traceur publicitaire ; stockage strictement nécessaire au service, exempté de consentement (article 82 de la loi Informatique et Libertés), d'où l'absence de bandeau cookies
 - Sécurité (tour 95) : liens qui ouvrent un nouvel onglet (pages légales et appli) : tous protégés (noopener) ; le lien de paiement n'est ouvert que s'il commence par https:// ; manifest.json limité au site (scope, start_url, id relatifs), sans ressource externe. Rien à corriger
