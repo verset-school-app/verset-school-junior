@@ -52,6 +52,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Joseph : l'émoji 🧥 ressemble à un manteau moderne ; à remplacer par une vraie tunique de plusieurs couleurs dans l'illustration (aucun émoji d'époque ne convient)
 
 ## Attend le propriétaire
+- Accessibilité : faire confirmer par le juriste si l'éditeur relève de l'exemption « microentreprise » de la directive européenne sur l'accessibilité (accessibilite.html, « Cadre légal »)
 - Voix ElevenLabs : garder les factures des mois de génération ; vérifier sur la fiche de « Florian – Le Narrateur » l'usage commercial et le préavis de retrait (voir A_SAVOIR_AVANT_DE_VENDRE.md)
 - Régler l'e-mail automatique envoyé après l'achat chez le prestataire de paiement, avec le modèle de A_SAVOIR_AVANT_DE_VENDRE.md (confirmation écrite de la renonciation au droit de rétractation)
 - Mentions légales (tour 75) : la loi demande aussi le téléphone de l'hébergeur (GitHub) — champ [À COMPLÉTER] ajouté, à relever sur github.com (je ne l'invente pas)
@@ -66,6 +67,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Juridique (tour 111) : cohérence des 6 pages légales (éditeur, e-mail, mention « projet », dates) : bonne. Accessibilité : ajout d'un paragraphe « Cadre légal » (éditeur nommé ; directive européenne sur l'accessibilité applicable depuis le 28 juin 2025, exemption des microentreprises de services ; mesures appliquées volontairement) avec point à vérifier par le juriste
 - Sécurité (tour 110) : stockage partagé avec Verset School (même adresse de site) rempli jusqu'à la limite : Junior continue (histoire jusqu'au bout, aucune erreur) et affiche une seule fois « le téléphone n'a pas pu enregistrer les progrès » (c2/plein110.js). Partage du stockage entre les deux applications documenté dans SECURITE.md
 - Qualité (tour 109) : longue séance (3 fois : 14 histoires feuilletées et tous les jeux ouverts puis fermés, sons et animations actifs) : éléments de la page (199) et minuteries actives (1) identiques au départ et à la fin, aucune erreur. Pas de fuite, rien à corriger (c2/fuite109.js)
 - Juridique (tour 108) : crédits : la voix du conteur est une voix de la bibliothèque partagée d'ElevenLabs (créée par un tiers), pas une voix « créée avec ElevenLabs » pour l'éditeur ; formulation corrigée. A_SAVOIR : garder les factures ElevenLabs, lire la fiche de la voix (usage commercial, préavis de retrait), envisager une voix propre pour l'avenir
