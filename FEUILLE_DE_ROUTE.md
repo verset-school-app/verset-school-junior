@@ -67,6 +67,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Juridique (tour 114) : confidentialité, données de l'acheteur relues : tableau données / finalité / base légale (article 6 du RGPD) / durée (e-mail : relation + 3 ans ; factures : 10 ans), paiement chez le prestataire (pas de numéro de carte), transferts hors UE encadrés (à vérifier par prestataire), droits (accès, rectification, effacement, limitation, opposition, portabilité), réponse sous un mois, réclamation CNIL. Complet, rien à corriger
 - Sécurité (tour 113) : contrôle de non-régression après les tours 96–112 : CSP inchangée (index.html : script-src 'self' ; 6 pages légales : script-src 'none'), aucun eval / new Function / document.write / insertAdjacentHTML / minuterie en texte, aucun gestionnaire en attribut HTML. Rien à corriger
 - Qualité (tour 112) : accessibilité clavier et lecteur d'écran : à la fermeture d'une fenêtre (Échap, bouton « Fermer », toucher le fond, fenêtre remplacée par une autre), le curseur revient sur le bouton qui l'avait ouverte, au lieu de repartir du haut de la page (c2/focus112.js)
 - Juridique (tour 111) : cohérence des 6 pages légales (éditeur, e-mail, mention « projet », dates) : bonne. Accessibilité : ajout d'un paragraphe « Cadre légal » (éditeur nommé ; directive européenne sur l'accessibilité applicable depuis le 28 juin 2025, exemption des microentreprises de services ; mesures appliquées volontairement) avec point à vérifier par le juriste
