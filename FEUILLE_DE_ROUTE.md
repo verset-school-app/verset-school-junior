@@ -67,6 +67,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Juridique (tour 117) : clauses de litige des CGV (§14) et CGU (§12) : droit français, pas de tribunal imposé (« tribunaux désignés par la loi »), protection du pays de résidence du consommateur conservée, solution amiable puis médiateur de la consommation (article L612-1, nom à compléter). Aucune clause abusive, rien à corriger
 - Sécurité (tour 116) : code parent face au « je ferme et je rouvre » : compteur d'erreurs et blocage enregistrés dans le stockage (S.pinErreurs, S.pinBloque), donc conservés au rechargement ; attente doublée à chaque blocage (30 s → 4 min au plus) ; même règle pour la question de « Code oublié ? ». Essayer les 10 000 codes demanderait environ 9 jours sans arrêt. Rien à corriger
 - Qualité (tour 115) : réglage « réduire les animations » du téléphone (avec animations et ouverture activées dans l'appli) : ouverture sautée, aucune animation à l'accueil, dans une histoire (5 pages) ni dans un jeu. Respecté, rien à corriger (c2/mouv115.js)
 - Juridique (tour 114) : confidentialité, données de l'acheteur relues : tableau données / finalité / base légale (article 6 du RGPD) / durée (e-mail : relation + 3 ans ; factures : 10 ans), paiement chez le prestataire (pas de numéro de carte), transferts hors UE encadrés (à vérifier par prestataire), droits (accès, rectification, effacement, limitation, opposition, portabilité), réponse sous un mois, réclamation CNIL. Complet, rien à corriger
