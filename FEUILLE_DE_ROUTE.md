@@ -66,6 +66,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Sécurité (tour 110) : stockage partagé avec Verset School (même adresse de site) rempli jusqu'à la limite : Junior continue (histoire jusqu'au bout, aucune erreur) et affiche une seule fois « le téléphone n'a pas pu enregistrer les progrès » (c2/plein110.js). Partage du stockage entre les deux applications documenté dans SECURITE.md
 - Qualité (tour 109) : longue séance (3 fois : 14 histoires feuilletées et tous les jeux ouverts puis fermés, sons et animations actifs) : éléments de la page (199) et minuteries actives (1) identiques au départ et à la fin, aucune erreur. Pas de fuite, rien à corriger (c2/fuite109.js)
 - Juridique (tour 108) : crédits : la voix du conteur est une voix de la bibliothèque partagée d'ElevenLabs (créée par un tiers), pas une voix « créée avec ElevenLabs » pour l'éditeur ; formulation corrigée. A_SAVOIR : garder les factures ElevenLabs, lire la fiche de la voix (usage commercial, préavis de retrait), envisager une voix propre pour l'avenir
 - Sécurité (tour 107) : arrivée des correctifs chez les familles : nouvelle version installée et active tout de suite (skipWaiting, clients.claim), réseau d'abord. Défaut corrigé : à l'installation, les fichiers pouvaient venir du cache du navigateur (jusqu'à 10 min sur GitHub Pages), d'où un mélange possible ancienne/nouvelle version juste après une mise en ligne ; ils sont maintenant redemandés au site (cache: "reload") (c2/reload107.js)
