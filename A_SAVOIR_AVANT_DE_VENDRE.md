@@ -31,3 +31,11 @@ La loi demande qu'après un achat en ligne, le client reçoive une confirmation 
 > Conditions de vente : https://verset-school-app.github.io/verset-school-junior/conditions.html
 
 À faire valider par un professionnel du droit, comme le reste.
+
+## La voix du conteur (ElevenLabs)
+
+La voix « Florian – Le Narrateur » vient de la bibliothèque de voix partagées d'ElevenLabs : elle a été créée par un membre de leur communauté, pas par toi.
+
+- **Garde tes factures ElevenLabs** des mois où les voix ont été générées : elles prouvent que tu avais une offre payante (usage commercial) à ce moment-là.
+- **Lis la fiche de la voix** dans ElevenLabs (bibliothèque de voix) : vérifie qu'elle n'interdit pas l'usage commercial et note son « délai de préavis » (le temps pendant lequel la voix reste disponible si son créateur la retire).
+- Si la voix disparaît un jour de la bibliothèque, tu ne pourras plus enregistrer de nouvelles histoires avec elle : pour les futures voix, une voix créée pour toi (« Voice Design » d'ElevenLabs) t'éviterait cette dépendance.

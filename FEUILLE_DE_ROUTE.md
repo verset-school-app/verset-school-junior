@@ -52,6 +52,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Joseph : l'émoji 🧥 ressemble à un manteau moderne ; à remplacer par une vraie tunique de plusieurs couleurs dans l'illustration (aucun émoji d'époque ne convient)
 
 ## Attend le propriétaire
+- Voix ElevenLabs : garder les factures des mois de génération ; vérifier sur la fiche de « Florian – Le Narrateur » l'usage commercial et le préavis de retrait (voir A_SAVOIR_AVANT_DE_VENDRE.md)
 - Régler l'e-mail automatique envoyé après l'achat chez le prestataire de paiement, avec le modèle de A_SAVOIR_AVANT_DE_VENDRE.md (confirmation écrite de la renonciation au droit de rétractation)
 - Mentions légales (tour 75) : la loi demande aussi le téléphone de l'hébergeur (GitHub) — champ [À COMPLÉTER] ajouté, à relever sur github.com (je ne l'invente pas)
 - CGV (tour 72) : décider combien d'appareils un achat Premium couvre. Aujourd'hui, techniquement, le même lien s'active sur autant d'appareils qu'on veut (sans serveur, l'appli ne peut pas compter) ; la durée part de la 1re activation sur chaque appareil, au plus tard 90 jours après la création du lien. « Tout le foyer » est le plus simple et honnête ; « 1 appareil » ne pourrait pas être contrôlé. Remplir le champ [À COMPLÉTER] de conditions.html, article Premium
@@ -65,6 +66,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Juridique (tour 108) : crédits : la voix du conteur est une voix de la bibliothèque partagée d'ElevenLabs (créée par un tiers), pas une voix « créée avec ElevenLabs » pour l'éditeur ; formulation corrigée. A_SAVOIR : garder les factures ElevenLabs, lire la fiche de la voix (usage commercial, préavis de retrait), envisager une voix propre pour l'avenir
 - Sécurité (tour 107) : arrivée des correctifs chez les familles : nouvelle version installée et active tout de suite (skipWaiting, clients.claim), réseau d'abord. Défaut corrigé : à l'installation, les fichiers pouvaient venir du cache du navigateur (jusqu'à 10 min sur GitHub Pages), d'où un mélange possible ancienne/nouvelle version juste après une mise en ligne ; ils sont maintenant redemandés au site (cache: "reload") (c2/reload107.js)
 - Qualité (tour 106) : compatibilité des iPhone et iPad anciens (antérieurs à iOS 15.4), relue dans le code car les moteurs Safari et Firefox ne sont pas installables ici. Défaut trouvé : l'unité svh, inconnue de ces appareils, aurait fait perdre leur taille au labyrinthe (en paysage) et aux cases de « Qui va avec quoi ? ». Valeurs de secours en vh ajoutées ; tailles identiques avec et sans svh (c2/vieux106.js, 3 formats). Les règles :has() ne servent qu'à des finitions (barre collante) et se dégradent sans casse
 - Juridique (tour 105) : information avant achat sur la compatibilité : les CGV §3 l'indiquent (navigateur récent, téléphone, tablette ou ordinateur, hors connexion une fois chargée) et conseillent d'essayer la version gratuite avant d'acheter. Aucune page ne renvoie à la plateforme européenne de règlement des litiges en ligne (ODR), fermée en juillet 2025 : rien de périmé. Rien à corriger
