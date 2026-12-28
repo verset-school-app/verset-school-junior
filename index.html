@@ -349,7 +349,8 @@ a{color:var(--violet-d)}
 .fleches .btn{min-height:0;padding:0;font-size:1.6rem}
 @media (orientation:landscape) and (max-height:600px){
   .laby-jeu{flex-direction:row;gap:28px;justify-content:center}
-  .labyrinthe{--taille:min(calc(100svh - 96px),56vw)}
+  .labyrinthe{--taille:min(calc(100vh - 96px),56vw)}
+  @supports (height:1svh){.labyrinthe{--taille:min(calc(100svh - 96px),56vw)}}
   .laby-aide{display:none}
 }
 .vf{display:flex;gap:14px;width:100%;max-width:560px}
@@ -399,8 +400,8 @@ a{color:var(--violet-d)}
 .barre span{font-size:.7rem;font-weight:800;color:var(--muted)}
 .relie{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:640px}
 .relie-col{display:flex;flex-direction:column;gap:10px}
-.relie-n{min-height:clamp(58px,9svh,84px);font-size:1.15rem}
-.relie-o{min-height:clamp(58px,9svh,84px);font-size:clamp(2rem,6svh,2.8rem);padding:6px}
+.relie-n{min-height:clamp(58px,9vh,84px);min-height:clamp(58px,9svh,84px);font-size:1.15rem}
+.relie-o{min-height:clamp(58px,9vh,84px);min-height:clamp(58px,9svh,84px);font-size:clamp(2rem,6vh,2.8rem);font-size:clamp(2rem,6svh,2.8rem);padding:6px}
 .texte .em-arche svg{height:1.2em;width:auto;vertical-align:-.25em}
 .qui-em.em-arche svg{width:1.45em;height:auto;vertical-align:-.05em}
 @media (max-height:640px){
