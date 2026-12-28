@@ -65,6 +65,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Juridique (tour 102) : cohérence CGV / appli sur la durée : CGV « pas de renouvellement automatique », « la durée commence le jour de l'activation », lien à activer sous 90 jours ; l'appli affiche avant l'achat « payé une seule fois. Pas de renouvellement automatique », puis la date de fin (« jusqu'au … ») à l'activation et dans l'Espace parents ; un code périmé est refusé avec sa date. Tout concorde, rien à corriger
 - Sécurité (tour 101) : saisies piégées en mode vente (texte de 5 millions de caractères, balise HTML, lien étranger, caractères nuls, faux code, tentative __proto__) dans le champ d'activation : refus propre en moins de 0,3 s, Premium jamais débloqué ; prénom piégé affiché comme du texte. Rien à corriger (c2/saisie101.js)
 - Qualité (tour 100) : voix du conteur impossible à charger (hors connexion avant téléchargement, ou réseau très lent, 6 s puis échec) : chaque page est lue par la voix du téléphone, l'enfant avance sans blocage ni erreur. Rien à corriger (c2/voix100.js)
 - Juridique (tour 99) : mentions légales, hébergeur : adresse de GitHub confirmée sur sa politique de confidentialité officielle ; GitHub ne publie aucun numéro de téléphone (« We do not offer telephone support ») : le champ « à relever sur le site de GitHub » était impossible à remplir, remplacé par une mention exacte + point à vérifier avec le juriste
