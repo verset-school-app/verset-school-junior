@@ -67,6 +67,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Qualité (tour 112) : accessibilité clavier et lecteur d'écran : à la fermeture d'une fenêtre (Échap, bouton « Fermer », toucher le fond, fenêtre remplacée par une autre), le curseur revient sur le bouton qui l'avait ouverte, au lieu de repartir du haut de la page (c2/focus112.js)
 - Juridique (tour 111) : cohérence des 6 pages légales (éditeur, e-mail, mention « projet », dates) : bonne. Accessibilité : ajout d'un paragraphe « Cadre légal » (éditeur nommé ; directive européenne sur l'accessibilité applicable depuis le 28 juin 2025, exemption des microentreprises de services ; mesures appliquées volontairement) avec point à vérifier par le juriste
 - Sécurité (tour 110) : stockage partagé avec Verset School (même adresse de site) rempli jusqu'à la limite : Junior continue (histoire jusqu'au bout, aucune erreur) et affiche une seule fois « le téléphone n'a pas pu enregistrer les progrès » (c2/plein110.js). Partage du stockage entre les deux applications documenté dans SECURITE.md
 - Qualité (tour 109) : longue séance (3 fois : 14 histoires feuilletées et tous les jeux ouverts puis fermés, sons et animations actifs) : éléments de la page (199) et minuteries actives (1) identiques au départ et à la fin, aucune erreur. Pas de fuite, rien à corriger (c2/fuite109.js)

@@ -316,11 +316,12 @@ function choisirProfil() {
 }
 
 /* ============ Fenêtres ============ */
-function boite(...kids) { fermerBoite(); const v = h("div", { class: "voile", onclick: e => { if (e.target === v) fermerBoite(); } }, h("div", { class: "boite", role: "dialog", "aria-modal": "true" }, ...kids)); document.body.append(v); [...document.body.children].forEach(el => { if (el !== v && !el.inert && !el.classList.contains("voile") && !el.classList.contains("intro")) { el.inert = true; el.dataset.inerte = "1"; } }); v.onkeydown = e => { if (e.key === "Escape") fermerBoite(); }; requestAnimationFrame(() => v.querySelector("input,button")?.focus({ preventScroll: true })); return v; }
+function boite(...kids) { const ae = document.activeElement, dedans = ae && ae.closest && ae.closest(".voile"); const avant = dedans ? dedans._avant : ae; fermerBoite(true); const v = h("div", { class: "voile", onclick: e => { if (e.target === v) fermerBoite(); } }, h("div", { class: "boite", role: "dialog", "aria-modal": "true" }, ...kids)); document.body.append(v); [...document.body.children].forEach(el => { if (el !== v && !el.inert && !el.classList.contains("voile") && !el.classList.contains("intro")) { el.inert = true; el.dataset.inerte = "1"; } }); v.onkeydown = e => { if (e.key === "Escape") fermerBoite(); }; v._avant = avant; requestAnimationFrame(() => v.querySelector("input,button")?.focus({ preventScroll: true })); return v; }
 // Pendant qu'une fenêtre est ouverte, la page derrière est inerte (le lecteur d'écran et le clavier restent dans la fenêtre).
 // Fenêtre en deux parties : en paysage sur téléphone, le titre à gauche et les boutons à droite (rien de caché en bas).
 const deuxCol = (g, d) => [h("div", { class: "boite-g" }, ...g), h("div", { class: "boite-d" }, ...d)];
-function fermerBoite() { document.querySelectorAll(".voile:not(.pause)").forEach(v => v.remove()); document.querySelectorAll("[data-inerte]").forEach(el => { el.inert = false; delete el.dataset.inerte; }); }
+// À la fermeture, le clavier et le lecteur d'écran reviennent sur le bouton qui avait ouvert la fenêtre (s'il est encore là).
+function fermerBoite(remplace) { remplace = remplace === true; let avant = null; document.querySelectorAll(".voile:not(.pause)").forEach(v => { avant = v._avant || avant; v.remove(); }); document.querySelectorAll("[data-inerte]").forEach(el => { el.inert = false; delete el.dataset.inerte; }); if (!remplace && avant && avant.isConnected && avant !== document.body && !avant.closest(".voile")) try { avant.focus({ preventScroll: true }); } catch {} }
 
 /* Porte parentale : un code à 4 chiffres choisi par le parent.
    Pour le créer (ou le retrouver), une multiplication écrite en toutes lettres, trop difficile pour un enfant. */
