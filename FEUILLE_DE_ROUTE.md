@@ -65,6 +65,7 @@ Plus de nouveautés : corriger et améliorer l'existant, rendu haut de gamme.
 - [ ] Relecture par le pasteur (`PASTEUR.md`)
 
 ## Fait
+- Juridique (tour 96) : confidentialité : « pas de traceur » et « ce ne sont pas des cookies » étaient inexacts au sens de la CNIL (le stockage local est un traceur). Reformulé : pas de traceur publicitaire ; stockage strictement nécessaire au service, exempté de consentement (article 82 de la loi Informatique et Libertés), d'où l'absence de bandeau cookies
 - Sécurité (tour 95) : liens qui ouvrent un nouvel onglet (pages légales et appli) : tous protégés (noopener) ; le lien de paiement n'est ouvert que s'il commence par https:// ; manifest.json limité au site (scope, start_url, id relatifs), sans ressource externe. Rien à corriger
 - Qualité (tour 94) : téléphone en mode sombre avec l'assombrissement automatique des sites de Chrome : l'appli était assombrie de force (fond brun, bandeau illisible, couleurs des cartes faussées). Les 7 pages déclarent maintenant n'avoir qu'un thème clair (meta color-scheme « only light ») : elles gardent leurs vraies couleurs (c2/sombre94b.js)
 - Juridique (tour 93) : liens entre les 6 pages légales unifiés : chaque page renvoie à l'appli et aux 5 autres (avant, « Accessibilité » n'était accessible que depuis les mentions légales, et les crédits et l'accessibilité ne renvoyaient pas aux conditions de vente). Les 6 pages portent bien l'avertissement « Projet à faire valider » (c2/liens93.js)
